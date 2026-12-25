@@ -1,0 +1,67 @@
+event_id,media_id,travel_type,travelers,origin_earth,origin_year,destination_earth,destination_year,method,is_post_credits
+trv-001,mcu-037,multiverse,Victor von Doom,earth-828,1968,earth-828,1968,unknown,true
+trv-002,fox-xmen-002,both,Logan,earth-10005,2023,earth-10005-revised,1973,kittys_power,false
+trv-003,mcu-xmen97-001,time,Bishop|Cable,earth-92131,unknown,earth-92131,1997,temporal_tech,false
+trv-004,mcu-xmen97-001,time,Cyclops|Jean Grey,earth-92131,1997,earth-92131,-3000,time_portal,false
+trv-005,mcu-xmen97-001,time,Rogue|Nightcrawler|Beast|Magneto|Charles Xavier,earth-92131,1997,earth-92131,3960,time_portal,false
+trv-006,mcu-xmen97-002,time,Bishop|Cyclops|Jean Grey,earth-92131,-3000,earth-92131,1997,temporal_tech,false
+trv-007,mcu-xmen97-002,time,Forge|Wolverine|Storm|Morph|Cyclops|Jean Grey,earth-92131,3960,earth-92131,1997,temporal_tech,false
+trv-008,mcu-dplus-yfnsm-001,both,Doctor Strange|Symbiote,earth-86445,2016,earth-86445,2016,causal_loop,false
+trv-009,mcu-018,time,Doctor Strange|Dormammu,earth-616,2017,dark-dimension,outside_time,time_stone,false
+trv-010,hulu-run-003,time,Chase Stein|Runaways,earth-616-alt-2028,2028,earth-616,2018,time_portal,false
+trv-011,abc-aos-005,time,Phil Coulson|Daisy Johnson|Jemma Simmons|Alphonso Mackenzie|Yo-Yo Rodriguez|Melinda May,earth-616,2017,earth-616-alt-2091,2091,time_monolith,false
+trv-012,abc-aos-005,time,Phil Coulson|Daisy Johnson|Jemma Simmons|Deke Shaw|Melinda May|Alphonso Mackenzie|Yo-Yo Rodriguez,earth-616-alt-2091,2091,earth-616,2018,time_monolith,false
+trv-013,mcu-021,time,Thanos|Vision,earth-616,2018,earth-616,2018,time_stone,false
+trv-014,fox-xmen-012,time,Cable,earth-10005-revised,2068,earth-10005-revised,2018,cables_device,false
+trv-015,fox-xmen-012,both,Deadpool,earth-10005-revised,2018,earth-10005,2009,cables_device,true
+trv-016,fox-xmen-012,time,Deadpool,earth-10005-revised,2018,earth-10005-revised,2018,cables_device,true
+trv-017,abc-aos-006,both,S.H.I.E.L.D. Team|Chronicoms,earth-616,2019,earth-19859,1931,zephyr_time_drive,false
+trv-018,abc-aos-007,time,S.H.I.E.L.D. Team|Daniel Sousa|Chronicoms,earth-19859,1931,earth-19859,1983,zephyr_time_drive,false
+trv-019,abc-aos-007,both,S.H.I.E.L.D. Team|Leo Fitz|Jemma Simmons|Daniel Sousa|Chronicoms,earth-19859,1983,earth-616,2019,quantum_realm,false
+trv-020,sony-venom-002,multiverse,Eddie Brock|Venom,earth-688,2021,earth-616,2024,hive_mind_spell,true
+trv-021,mcu-022,both,Tony Stark|Steve Rogers|Bruce Banner|Scott Lang,earth-616,2023,earth-616-alt-2012,2012,quantum_realm,false
+trv-022,mcu-022,both,Tony Stark|Steve Rogers,earth-616-alt-2012,2012,earth-616-alt-1970,1970,quantum_realm,false
+trv-023,mcu-022,both,Thor|Rocket,earth-616,2023,earth-616-alt-2013,2013,quantum_realm,false
+trv-024,mcu-022,both,Natasha Romanoff|Clint Barton|James Rhodes|Nebula,earth-616,2023,earth-616-alt-2014,2014,quantum_realm,false
+trv-025,mcu-022,both,Thanos|Gamora|Nebula|Black Order|Outriders,earth-616-alt-2014,2014,earth-616,2023,quantum_realm,false
+trv-026,mcu-022,both,Steve Rogers,earth-616,2023,earth-616-alt-1940s,1945,quantum_realm,false
+trv-027,mcu-dplus-loki-001,multiverse,Loki,earth-616-alt-2012,2012,tva,outside_time,tva_tempad,false
+trv-028,mcu-dplus-loki-001,both,Loki|Mobius|Sylvie,tva,outside_time,void,outside_time,tva_tempad,false
+trv-029,mcu-dplus-loki-001,multiverse,Loki|Sylvie,void,outside_time,citadel-end-of-time,outside_time,tva_tempad,false
+trv-030,mcu-dplus-loki-002,both,Loki,tva,outside_time,tva,outside_time,time_slipping,false
+trv-031,mcu-dplus-loki-002,both,Loki|Mobius|Victor Timely,earth-616-alt-1893,1893,tva,outside_time,tva_tempad,false
+trv-032,mcu-dplus-loki-002,multiverse,Loki,tva,outside_time,yggdrasil,outside_time,time_slipping,false
+trv-033,mcu-dplus-whatif-001,multiverse,Infinity Ultron|The Watcher,earth-29929,outside_time,nexus-of-realities,outside_time,infinity_ultron,false
+trv-034,mcu-dplus-whatif-001,multiverse,Captain Carter|Star-Lord T'Challa|Party Thor|Gamora|Killmonger|Strange Supreme,earth-multiverse,outside_time,earth-29929,outside_time,watcher_portal,false
+trv-035,mcu-dplus-whatif-002,multiverse,Captain Carter|Kahhori,earth-82111,outside_time,sanctum-infinitum,outside_time,watcher_portal,false
+trv-036,mcu-dplus-whatif-003,multiverse,Captain Carter|Kahhori|Storm|Byrdie|The Watcher,earth-multiverse,outside_time,observation-plane,outside_time,watcher_portal,false
+trv-037,mcu-027,multiverse,Peter Parker (Tobey)|Green Goblin|Doc Ock|Sandman,earth-96283,2005,earth-616,2024,strange_spell,false
+trv-038,mcu-027,multiverse,Peter Parker (Andrew)|Lizard|Electro,earth-120703,2014,earth-616,2024,strange_spell,false
+trv-039,mcu-027,multiverse,Peter Parker (Tobey)|Green Goblin|Doc Ock|Sandman,earth-616,2024,earth-96283,2005,strange_spell,false
+trv-040,mcu-027,multiverse,Peter Parker (Andrew)|Lizard|Electro,earth-616,2024,earth-120703,2014,strange_spell,false
+trv-041,mcu-027,multiverse,Eddie Brock|Venom,earth-616,2024,earth-688,2024,strange_spell,true
+trv-042,sony-venom-003,multiverse,Eddie Brock|Venom,earth-616,2024,earth-688,2024,strange_spell,false
+trv-043,mcu-028,multiverse,Doctor Strange|America Chavez,earth-616,2024,earth-838,2024,america_chavez,false
+trv-044,mcu-028,multiverse,Wanda Maximoff,earth-616,2024,earth-838,2024,darkhold_dreamwalk,false
+trv-045,mcu-028,multiverse,Doctor Strange|Christine Palmer (838),earth-838,2024,earth-sinister-strange,2024,america_chavez,false
+trv-046,mcu-028,multiverse,Doctor Strange|America Chavez|Wanda Maximoff,earth-sinister-strange,2024,earth-616,2024,america_chavez,false
+trv-047,mcu-028,multiverse,Doctor Strange|Clea,earth-616,2024,dark-dimension,outside_time,sling_ring,true
+trv-048,mcu-034,both,Deadpool,earth-10005-revised,2018,earth-616,2018,cables_device,false
+trv-049,mcu-034,multiverse,Deadpool|Paradox,earth-10005-revised,2024,tva,outside_time,tva_tempad,false
+trv-050,mcu-034,both,Deadpool|Wolverine (Worst),tva,outside_time,void,outside_time,tva_tempad,false
+trv-051,mcu-034,multiverse,Deadpool|Wolverine (Worst),void,outside_time,earth-10005-revised,2024,sling_ring,false
+trv-052,mcu-dplus-msmarvel-001,time,Kamala Khan,earth-616,2025,earth-616,1947,quantum_bands,false
+trv-053,mcu-dplus-msmarvel-001,time,Kamala Khan,earth-616,1947,earth-616,2025,quantum_bands,false
+trv-054,mcu-031,multiverse,Scott Lang|Hope van Dyne|Hank Pym|Janet van Dyne|Cassie Lang,earth-616,2026,quantum-realm,outside_time,quantum_realm,false
+trv-055,mcu-031,multiverse,Kang the Conqueror,earth-multiverse,outside_time,quantum-realm,outside_time,unknown,false
+trv-056,mcu-031,both,Loki|Mobius,tva,outside_time,earth-616-alt-1893,1893,tva_tempad,true
+trv-057,mcu-033,multiverse,Monica Rambeau,earth-616,2026,earth-10005,2026,quantum_bands,false
+trv-058,mcu-036,multiverse,Fantastic Four,earth-828,1968,earth-616,2028,unknown,true
+trv-059,mcu-039,multiverse,Deadpool|Wolverine|Magneto,earth-10005,2028,earth-1127,2028,antimatter_bomb,false
+trv-060,mcu-039,multiverse,Steve Rogers|Peggy Carter,earth-616-alt-1940s,unknown,earth-828,2028,unknown,false
+trv-061,mcu-039,multiverse,Fantastic Four|Steve Rogers|Doctor Doom,earth-828,2028,earth-616,2028,plasmic_cannon,false
+trv-062,mcu-039,multiverse,Reed Richards|Sam Wilson|Yelena Belova|Shang-Chi|Doctor Doom,earth-616,2028,earth-10005,2028,plasmic_cannon,false
+trv-063,mcu-039,multiverse,Johnny Storm|Alexei Shostakov|Scott Lang,earth-616,2028,earth-828,2028,plasmic_cannon,false
+trv-064,mcu-039,multiverse,Steve Rogers|Thor,earth-616,2028,yggdrasil,outside_time,unknown,false
+trv-065,mcu-039,multiverse,Survivor (Earth-1438),earth-1438,2028,earth-multiverse,2028,incursion,false
+trv-066,mcu-039,multiverse,Doctor Doom|God Loki|Earth-616 Survivors|Earth-828 Survivors|Earth-10005 Survivors,earth-multiverse,2028,battleworld,2028,world_heart,false

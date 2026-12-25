@@ -1,0 +1,30 @@
+{
+  "name": "marvel-multiverse-timeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An ultra-minimal, light-mode 2D horizontal Marvel Multiverse timeline built with pure HTML/CSS and SVG, powered by four validated CSV datasets.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "validate": "node scripts/validate-data.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "lucide-react": "^1.96.0",
+    "papaparse": "^5.4.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@types/papaparse": "^5.3.15",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

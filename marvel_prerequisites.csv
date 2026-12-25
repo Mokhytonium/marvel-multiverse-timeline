@@ -1,0 +1,124 @@
+media_id,title,prereq_count,direct_prereq_ids,direct_prereq_titles,reason
+mcu-dplus-eyes-001,Eyes of Wakanda (Season 1),0,,,
+mcu-001,Captain America: The First Avenger,0,,,
+mcu-short-001,Marvel One-Shot: Agent Carter,0,,,
+abc-carter-001,Agent Carter (Season 1),1,mcu-001,Captain America: The First Avenger,Directly follows Peggy Carter after Steve Rogers disappears in WWII.
+abc-carter-002,Agent Carter (Season 2),1,abc-carter-001,Agent Carter (Season 1),Direct continuation of Season 1.
+fox-xmen-001,X-Men: First Class,0,,,
+mcu-037,The Fantastic Four: First Steps,0,,,
+fox-xmen-002,X-Men: Days of Future Past,2,fox-xmen-001|fox-xmen-008,X-Men: First Class|X-Men: The Last Stand,Merges the First Class past and original X-Men future timelines.
+fox-xmen-003,X-Men Origins: Wolverine,0,,,
+fox-xmen-004,X-Men: Apocalypse,1,fox-xmen-002,X-Men: Days of Future Past,Directly follows the revised timeline created in Days of Future Past.
+fox-xmen-005,Dark Phoenix,1,fox-xmen-004,X-Men: Apocalypse,Direct continuation of Apocalypse.
+mcu-002,Captain Marvel,0,,,
+mcu-xmen97-001,X-Men '97 (Season 1),0,,,
+mcu-xmen97-002,X-Men '97 (Season 2),1,mcu-xmen97-001,X-Men '97 (Season 1),Direct continuation of the Season 1 time-scattering cliffhanger.
+fox-xmen-006,X-Men,0,,,
+sony-tobey-001,Spider-Man,0,,,
+fox-xmen-007,X2: X-Men United,1,fox-xmen-006,X-Men,Direct sequel to X-Men (2000).
+sony-tobey-002,Spider-Man 2,1,sony-tobey-001,Spider-Man,Direct sequel to Spider-Man (2002).
+fox-xmen-008,X-Men: The Last Stand,1,fox-xmen-007,X2: X-Men United,Direct sequel to X2.
+sony-tobey-003,Spider-Man 3,1,sony-tobey-002,Spider-Man 2,Direct sequel to Spider-Man 2.
+mcu-003,Iron Man,0,,,
+mcu-004,Iron Man 2,1,mcu-003,Iron Man,Direct sequel to Iron Man.
+mcu-005,The Incredible Hulk,0,,,
+mcu-short-002,Marvel One-Shot: A Funny Thing Happened on the Way to Thor's Hammer,0,,,
+mcu-006,Thor,0,,,
+mcu-short-003,Marvel One-Shot: The Consultant,0,,,
+mcu-007,The Avengers,1,mcu-006,Thor,Loki's arrival and the Tesseract directly continue from Thor.
+mcu-short-004,Marvel One-Shot: Item 47,0,,,
+sony-andrew-001,The Amazing Spider-Man,0,,,
+fox-xmen-009,The Wolverine,1,fox-xmen-008,X-Men: The Last Stand,Follows Logan after the events of The Last Stand.
+mcu-008,Thor: The Dark World,2,mcu-006|mcu-007,Thor|The Avengers,Directly follows Thor and Loki after Thor and The Avengers.
+abc-aos-001,Agents of S.H.I.E.L.D. (Season 1),1,mcu-007,The Avengers,Continues Coulson's story directly after The Avengers.
+mcu-009,Iron Man 3,2,mcu-004|mcu-007,Iron Man 2|The Avengers,Tony Stark's PTSD directly follows the Battle of New York.
+mcu-short-005,Marvel One-Shot: All Hail the King,0,,,
+sony-andrew-002,The Amazing Spider-Man 2,1,sony-andrew-001,The Amazing Spider-Man,Direct sequel to The Amazing Spider-Man.
+mcu-010,Captain America: The Winter Soldier,2,mcu-001|mcu-007,Captain America: The First Avenger|The Avengers,Brings Bucky back from The First Avenger after The Avengers.
+mcu-011,Guardians of the Galaxy,0,,,
+mcu-groot-001,"I Am Groot (Season 1, Ep. 1: 'Groot's First Steps')",0,,,
+mcu-012,Guardians of the Galaxy Vol. 2,1,mcu-011,Guardians of the Galaxy,Direct sequel to Guardians of the Galaxy.
+mcu-groot-002,"I Am Groot (Season 1, Ep. 2–5)",0,,,
+mcu-groot-003,I Am Groot (Season 2),0,,,
+netflix-dd-001,Daredevil (Season 1),0,,,
+abc-aos-002,Agents of S.H.I.E.L.D. (Season 2),2,abc-aos-001|mcu-010,Agents of S.H.I.E.L.D. (Season 1)|Captain America: The Winter Soldier,Continues Season 1 directly after Hydra's fall in The Winter Soldier.
+netflix-jj-001,Jessica Jones (Season 1),0,,,
+mcu-013,Avengers: Age of Ultron,1,mcu-007,The Avengers,Direct sequel to The Avengers.
+mcu-014,Ant-Man,0,,,
+netflix-dd-002,Daredevil (Season 2),1,netflix-dd-001,Daredevil (Season 1),Direct continuation of Daredevil Season 1.
+netflix-lc-001,Luke Cage (Season 1),0,,,
+abc-aos-003,Agents of S.H.I.E.L.D. (Season 3),1,abc-aos-002,Agents of S.H.I.E.L.D. (Season 2),Direct continuation of Season 2.
+netflix-if-001,Iron Fist (Season 1),0,,,
+netflix-def-001,The Defenders (Season 1),4,netflix-dd-002|netflix-jj-001|netflix-lc-001|netflix-if-001,Daredevil (Season 2)|Jessica Jones (Season 1)|Luke Cage (Season 1)|Iron Fist (Season 1),Team-up directly continuing all four heroes' arcs.
+fox-xmen-010,Deadpool,0,,,
+mcu-015,Captain America: Civil War,2,mcu-010|mcu-013,Captain America: The Winter Soldier|Avengers: Age of Ultron,Follows the Sokovia fallout (Age of Ultron) and Bucky (Winter Soldier).
+mcu-dplus-yfnsm-001,Your Friendly Neighborhood Spider-Man (Season 1),0,,,
+mcu-024,Black Widow,1,mcu-015,Captain America: Civil War,Takes place immediately after Natasha goes on the run in Civil War.
+mcu-016,Black Panther,0,,,
+mcu-017,Spider-Man: Homecoming,1,mcu-015,Captain America: Civil War,Follows Peter Parker immediately after Civil War.
+netflix-pun-001,The Punisher (Season 1),1,netflix-dd-002,Daredevil (Season 2),Spins off directly from Frank Castle's arc in Daredevil S2.
+mcu-018,Doctor Strange,0,,,
+freeform-cd-001,Cloak & Dagger (Season 1),0,,,
+abc-aos-004,Agents of S.H.I.E.L.D. (Season 4),1,abc-aos-003,Agents of S.H.I.E.L.D. (Season 3),Direct continuation of Season 3.
+abc-inhumans-001,Inhumans (Season 1),0,,,
+netflix-jj-002,Jessica Jones (Season 2),1,netflix-jj-001,Jessica Jones (Season 1),Direct continuation of Jessica Jones Season 1.
+netflix-lc-002,Luke Cage (Season 2),2,netflix-lc-001|netflix-def-001,Luke Cage (Season 1)|The Defenders (Season 1),Follows Luke Cage after The Defenders.
+netflix-if-002,Iron Fist (Season 2),2,netflix-if-001|netflix-def-001,Iron Fist (Season 1)|The Defenders (Season 1),Follows Danny Rand after The Defenders.
+netflix-dd-003,Daredevil (Season 3),2,netflix-dd-002|netflix-def-001,Daredevil (Season 2)|The Defenders (Season 1),Opens directly from the ending of The Defenders.
+freeform-cd-002,Cloak & Dagger (Season 2),1,freeform-cd-001,Cloak & Dagger (Season 1),Direct continuation of Season 1.
+hulu-run-001,Runaways (Season 1),0,,,
+hulu-run-002,Runaways (Season 2),1,hulu-run-001,Runaways (Season 1),Direct continuation of Season 1.
+hulu-run-003,Runaways (Season 3),1,hulu-run-002,Runaways (Season 2),Direct continuation of Season 2.
+mcu-019,Thor: Ragnarok,2,mcu-008|mcu-013,Thor: The Dark World|Avengers: Age of Ultron,Continues Thor and Hulk directly from The Dark World & Age of Ultron.
+netflix-pun-002,The Punisher (Season 2),1,netflix-pun-001,The Punisher (Season 1),Direct continuation of Punisher Season 1.
+netflix-jj-003,Jessica Jones (Season 3),1,netflix-jj-002,Jessica Jones (Season 2),Direct continuation of Jessica Jones Season 2.
+abc-aos-005,Agents of S.H.I.E.L.D. (Season 5),1,abc-aos-004,Agents of S.H.I.E.L.D. (Season 4),Direct continuation of Season 4.
+mcu-020,Ant-Man and the Wasp,2,mcu-014|mcu-015,Ant-Man|Captain America: Civil War,Follows Scott Lang's house arrest after Ant-Man and Civil War.
+mcu-021,Avengers: Infinity War,3,mcu-013|mcu-015|mcu-019,Avengers: Age of Ultron|Captain America: Civil War|Thor: Ragnarok,Directly pays off Ragnarok's cliffhanger and the fractured Avengers.
+fox-xmen-011,The New Mutants,0,,,
+fox-xmen-012,Deadpool 2,1,fox-xmen-010,Deadpool,Direct sequel to Deadpool.
+sony-venom-001,Venom,0,,,
+abc-aos-006,Agents of S.H.I.E.L.D. (Season 6),1,abc-aos-005,Agents of S.H.I.E.L.D. (Season 5),Direct continuation of Season 5.
+abc-aos-007,Agents of S.H.I.E.L.D. (Season 7),1,abc-aos-006,Agents of S.H.I.E.L.D. (Season 6),Direct continuation of Season 6.
+sony-venom-002,Venom: Let There Be Carnage,1,sony-venom-001,Venom,Direct sequel to Venom.
+mcu-022,Avengers: Endgame,1,mcu-021,Avengers: Infinity War,Direct Part 2 immediately resolving the Snap.
+mcu-dplus-loki-001,Loki (Season 1),1,mcu-022,Avengers: Endgame,Follows the 2012 Loki who escaped with the Tesseract in Endgame.
+mcu-dplus-loki-002,Loki (Season 2),1,mcu-dplus-loki-001,Loki (Season 1),Continues directly from the Season 1 Citadel cliffhanger.
+mcu-dplus-whatif-001,What If...? (Season 1),0,,,
+mcu-dplus-whatif-002,What If...? (Season 2),1,mcu-dplus-whatif-001,What If...? (Season 1),Continues Season 1's Watcher & Captain Carter threads.
+mcu-dplus-whatif-003,What If...? (Season 3),1,mcu-dplus-whatif-002,What If...? (Season 2),Direct continuation of Season 2.
+mcu-dplus-wv-001,WandaVision (Season 1),1,mcu-022,Avengers: Endgame,Wanda's grief directly follows Vision's death in Infinity War / Endgame.
+mcu-dplus-zombies-001,Marvel Zombies (Season 1),1,mcu-dplus-whatif-001,What If...? (Season 1),Spins off directly from the What If...? S1 zombies episode.
+mcu-025,Shang-Chi and the Legend of the Ten Rings,0,,,
+mcu-dplus-fatws-001,The Falcon and the Winter Soldier (Season 1),1,mcu-022,Avengers: Endgame,Follows Sam Wilson receiving Captain America's shield in Endgame.
+mcu-023,Spider-Man: Far From Home,2,mcu-022|mcu-017,Avengers: Endgame|Spider-Man: Homecoming,Directly deals with Tony Stark's death after Endgame.
+mcu-026,Eternals,0,,,
+mcu-027,Spider-Man: No Way Home,3,mcu-023|sony-tobey-003|sony-andrew-002,Spider-Man: Far From Home|Spider-Man 3|The Amazing Spider-Man 2,Continues Far From Home's reveal and pulls in Raimi & Webb villains/Spider-Men.
+sony-venom-003,Venom: The Last Dance,2,sony-venom-002|mcu-027,Venom: Let There Be Carnage|Spider-Man: No Way Home,Follows Eddie Brock returning from his No Way Home detour.
+mcu-028,Doctor Strange in the Multiverse of Madness,2,mcu-018|mcu-dplus-wv-001,Doctor Strange|WandaVision (Season 1),Wanda's entire villain arc and search for her sons comes straight from WandaVision.
+mcu-034,Deadpool & Wolverine,3,fox-xmen-012|fox-xmen-013|mcu-dplus-loki-001,Deadpool 2|Logan|Loki (Season 1),"Builds directly on Deadpool 2, Logan's ending, and the TVA/Void from Loki S1."
+mcu-dplus-hawk-001,Hawkeye (Season 1),2,mcu-022|mcu-024,Avengers: Endgame|Black Widow,Follows Clint's Ronin guilt and Yelena's post-credits mission.
+mcu-dplus-mk-001,Moon Knight (Season 1),0,,,
+mcu-030,Black Panther: Wakanda Forever,1,mcu-016,Black Panther,Direct sequel to Black Panther.
+mcu-dplus-echo-001,Echo (Season 1),1,mcu-dplus-hawk-001,Hawkeye (Season 1),Continues Maya Lopez & Kingpin directly from Hawkeye.
+mcu-dplus-shehulk-001,She-Hulk: Attorney at Law (Season 1),0,,,
+mcu-dplus-ironheart-001,Ironheart (Season 1),1,mcu-030,Black Panther: Wakanda Forever,Follows Riri Williams after Wakanda Forever.
+mcu-dplus-msmarvel-001,Ms. Marvel (Season 1),0,,,
+mcu-029,Thor: Love and Thunder,2,mcu-019|mcu-022,Thor: Ragnarok|Avengers: Endgame,Follows Thor leaving Earth after Endgame.
+mcu-sp-001,Werewolf by Night,0,,,
+mcu-sp-002,The Guardians of the Galaxy Holiday Special,2,mcu-012|mcu-022,Guardians of the Galaxy Vol. 2|Avengers: Endgame,Short bridge between GotG Vol. 2 / Endgame and Vol. 3.
+mcu-031,Ant-Man and the Wasp: Quantumania,2,mcu-020|mcu-dplus-loki-001,Ant-Man and the Wasp|Loki (Season 1),Introduces Kang variant threat established in Loki S1.
+mcu-032,Guardians of the Galaxy Vol. 3,3,mcu-012|mcu-022|mcu-sp-002,Guardians of the Galaxy Vol. 2|Avengers: Endgame|The Guardians of the Galaxy Holiday Special,Follows Gamora's return in Endgame and Holiday Special setups.
+mcu-dplus-si-001,Secret Invasion (Season 1),2,mcu-002|mcu-023,Captain Marvel|Spider-Man: Far From Home,Pays off the Skrull plot from Captain Marvel and Fury's space absence.
+mcu-033,The Marvels,3,mcu-002|mcu-dplus-wv-001|mcu-dplus-msmarvel-001,Captain Marvel|WandaVision (Season 1)|Ms. Marvel (Season 1),"Directly teams up Carol, Monica (WandaVision), and Kamala (Ms. Marvel)."
+mcu-dplus-agatha-001,Agatha All Along (Season 1),2,mcu-dplus-wv-001|mcu-028,WandaVision (Season 1)|Doctor Strange in the Multiverse of Madness,Directly frees Agatha Harkness and continues Billy's story after WandaVision & MoM.
+mcu-dplus-vq-001,VisionQuest (Season 1),1,mcu-dplus-wv-001,WandaVision (Season 1),Directly continues White Vision's arc from the WandaVision finale.
+mcu-dplus-ddba-001,Daredevil: Born Again (Season 1),2,netflix-dd-003|mcu-dplus-echo-001,Daredevil (Season 3)|Echo (Season 1),Continues Matt Murdock and Mayor Fisk from Daredevil S3 & Echo.
+mcu-dplus-wm-001,Wonder Man (Season 1),0,,,
+mcu-dplus-ddba-002,Daredevil: Born Again (Season 2),1,mcu-dplus-ddba-001,Daredevil: Born Again (Season 1),Direct continuation of Born Again Season 1.
+mcu-sp-003,The Punisher: One Last Kill,2,netflix-pun-002|mcu-dplus-ddba-001,The Punisher (Season 2)|Daredevil: Born Again (Season 1),Continues Frank Castle's return in Daredevil: Born Again.
+mcu-035,Captain America: Brave New World,3,mcu-dplus-fatws-001|mcu-005|mcu-026,The Falcon and the Winter Soldier (Season 1)|The Incredible Hulk|Eternals,"Follows Sam as Cap, the Leader/Ross from Hulk, and Tiamut from Eternals."
+mcu-036,Thunderbolts*,3,mcu-024|mcu-dplus-fatws-001|mcu-020,Black Widow|The Falcon and the Winter Soldier (Season 1)|Ant-Man and the Wasp,"Assembles Yelena, Bucky, U.S. Agent, Red Guardian, and Ghost."
+mcu-038,Spider-Man: Brand New Day,1,mcu-027,Spider-Man: No Way Home,Directly follows Peter Parker's memory-wiped fresh start after No Way Home.
+mcu-039,Avengers: Doomsday,6,mcu-022|mcu-dplus-loki-002|mcu-037|mcu-036|mcu-033|mcu-034,Avengers: Endgame|Loki (Season 2)|The Fantastic Four: First Steps|Thunderbolts*|The Marvels|Deadpool & Wolverine,"Brings together Endgame, Loki's Yggdrasil, Fantastic Four (Earth-828), Thunderbolts*, The Marvels (X-Men), and Deadpool & Wolverine."
+fox-xmen-013,Logan,1,fox-xmen-008,X-Men: The Last Stand,Emotional finale for Hugh Jackman's Wolverine.

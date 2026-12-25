@@ -1,0 +1,124 @@
+media_id,title,character_count,characters
+mcu-dplus-eyes-001,Eyes of Wakanda (Season 1),6,Noni|Memnon|Basha|Kufi|Tafari|Iron Fist
+mcu-001,Captain America: The First Avenger,7,Steve Rogers|Captain America|Peggy Carter|Bucky Barnes|Howard Stark|Red Skull|Arnim Zola
+mcu-short-001,Marvel One-Shot: Agent Carter,4,Peggy Carter|Howard Stark|Dum Dum Dugan|John Flynn
+abc-carter-001,Agent Carter (Season 1),6,Peggy Carter|Howard Stark|Edwin Jarvis|Daniel Sousa|Jack Thompson|Dottie Underwood
+abc-carter-002,Agent Carter (Season 2),6,Peggy Carter|Edwin Jarvis|Daniel Sousa|Whitney Frost|Jason Wilkes|Dottie Underwood
+fox-xmen-001,X-Men: First Class,12,Charles Xavier|Professor X|Erik Lehnsherr|Magneto|Mystique|Sebastian Shaw|Beast|Emma Frost|Moira MacTaggert|Azazel|Havok|Banshee
+mcu-037,The Fantastic Four: First Steps,9,Reed Richards|Sue Storm|Johnny Storm|Ben Grimm|Galactus|Silver Surfer|Victor von Doom|Doctor Doom|Franklin Richards
+fox-xmen-002,X-Men: Days of Future Past,15,Logan|Wolverine|Charles Xavier|Professor X|Erik Lehnsherr|Magneto|Mystique|Kitty Pryde|Quicksilver|Beast|Storm|Iceman|Bolivar Trask|Jean Grey|Cyclops
+fox-xmen-003,X-Men Origins: Wolverine,10,Logan|Wolverine|Victor Creed|Sabretooth|William Stryker|Gambit|Wade Wilson|Deadpool|Silver Fox|Blob
+fox-xmen-004,X-Men: Apocalypse,16,Charles Xavier|Professor X|Erik Lehnsherr|Magneto|Mystique|Apocalypse|Jean Grey|Cyclops|Storm|Nightcrawler|Quicksilver|Beast|Psylocke|Archangel|Logan|Wolverine
+fox-xmen-005,Dark Phoenix,13,Jean Grey|Phoenix|Charles Xavier|Professor X|Erik Lehnsherr|Magneto|Mystique|Cyclops|Storm|Beast|Nightcrawler|Quicksilver|Vuk
+mcu-002,Captain Marvel,10,Carol Danvers|Captain Marvel|Nick Fury|Talos|Yon-Rogg|Maria Rambeau|Monica Rambeau|Goose|Ronan|Phil Coulson
+mcu-xmen97-001,X-Men '97 (Season 1),19,Cyclops|Jean Grey|Wolverine|Logan|Storm|Rogue|Gambit|Beast|Magneto|Charles Xavier|Professor X|Morph|Nightcrawler|Jubilee|Bishop|Cable|Sunspot|Bastion|Mister Sinister
+mcu-xmen97-002,X-Men '97 (Season 2),18,Cyclops|Jean Grey|Wolverine|Logan|Storm|Rogue|Gambit|Beast|Magneto|Charles Xavier|Professor X|Morph|Nightcrawler|Jubilee|Bishop|Cable|Forge|Apocalypse
+fox-xmen-006,X-Men,13,Logan|Wolverine|Charles Xavier|Professor X|Erik Lehnsherr|Magneto|Jean Grey|Cyclops|Storm|Rogue|Mystique|Sabretooth|Toad
+sony-tobey-001,Spider-Man,9,Peter Parker|Spider-Man|Mary Jane Watson|Norman Osborn|Green Goblin|Harry Osborn|Aunt May|Uncle Ben|J. Jonah Jameson
+fox-xmen-007,X2: X-Men United,15,Logan|Wolverine|Charles Xavier|Professor X|Erik Lehnsherr|Magneto|Jean Grey|Cyclops|Storm|Rogue|Mystique|Nightcrawler|Iceman|William Stryker|Pyro
+sony-tobey-002,Spider-Man 2,8,Peter Parker|Spider-Man|Mary Jane Watson|Otto Octavius|Doctor Octopus|Harry Osborn|Aunt May|J. Jonah Jameson
+fox-xmen-008,X-Men: The Last Stand,17,Logan|Wolverine|Charles Xavier|Professor X|Erik Lehnsherr|Magneto|Jean Grey|Phoenix|Cyclops|Storm|Rogue|Beast|Iceman|Kitty Pryde|Juggernaut|Angel|Mystique
+sony-tobey-003,Spider-Man 3,12,Peter Parker|Spider-Man|Mary Jane Watson|Harry Osborn|New Goblin|Flint Marko|Sandman|Eddie Brock|Venom|Gwen Stacy|Aunt May|J. Jonah Jameson
+mcu-003,Iron Man,11,Tony Stark|Iron Man|Pepper Potts|James Rhodes|Rhodey|Obadiah Stane|Iron Monger|Happy Hogan|Phil Coulson|Nick Fury|J.A.R.V.I.S.
+mcu-004,Iron Man 2,13,Tony Stark|Iron Man|Pepper Potts|James Rhodes|War Machine|Natasha Romanoff|Black Widow|Ivan Vanko|Whiplash|Justin Hammer|Nick Fury|Phil Coulson|Happy Hogan
+mcu-005,The Incredible Hulk,9,Bruce Banner|Hulk|Betty Ross|Thaddeus Ross|Emil Blonsky|Abomination|Samuel Sterns|The Leader|Tony Stark
+mcu-short-002,Marvel One-Shot: A Funny Thing Happened on the Way to Thor's Hammer,1,Phil Coulson
+mcu-006,Thor,13,Thor|Loki|Jane Foster|Odin|Frigga|Heimdall|Sif|Erik Selvig|Darcy Lewis|Clint Barton|Hawkeye|Phil Coulson|Nick Fury
+mcu-short-003,Marvel One-Shot: The Consultant,4,Phil Coulson|Jasper Sitwell|Tony Stark|Thaddeus Ross
+mcu-007,The Avengers,16,Tony Stark|Iron Man|Steve Rogers|Captain America|Thor|Bruce Banner|Hulk|Natasha Romanoff|Black Widow|Clint Barton|Hawkeye|Loki|Nick Fury|Maria Hill|Phil Coulson|Thanos
+mcu-short-004,Marvel One-Shot: Item 47,3,Jasper Sitwell|Claire Wise|Bennie Pollack
+sony-andrew-001,The Amazing Spider-Man,8,Peter Parker|Spider-Man|Gwen Stacy|Curt Connors|Lizard|Uncle Ben|Aunt May|George Stacy
+fox-xmen-009,The Wolverine,10,Logan|Wolverine|Mariko Yashida|Yukio|Silver Samurai|Viper|Jean Grey|Charles Xavier|Professor X|Magneto
+mcu-008,Thor: The Dark World,11,Thor|Loki|Jane Foster|Odin|Frigga|Malekith|Heimdall|Darcy Lewis|Erik Selvig|Sif|The Collector
+abc-aos-001,Agents of S.H.I.E.L.D. (Season 1),9,Phil Coulson|Melinda May|Grant Ward|Daisy Johnson|Skye|Leo Fitz|Jemma Simmons|Nick Fury|Maria Hill
+mcu-009,Iron Man 3,11,Tony Stark|Iron Man|Pepper Potts|James Rhodes|War Machine|Aldrich Killian|Trevor Slattery|Mandarin|Happy Hogan|Maya Hansen|Bruce Banner
+mcu-short-005,Marvel One-Shot: All Hail the King,3,Trevor Slattery|Jackson Norriss|Justin Hammer
+sony-andrew-002,The Amazing Spider-Man 2,10,Peter Parker|Spider-Man|Gwen Stacy|Max Dillon|Electro|Harry Osborn|Green Goblin|Aleksei Sytsevich|Rhino|Aunt May
+mcu-010,Captain America: The Winter Soldier,16,Steve Rogers|Captain America|Natasha Romanoff|Black Widow|Sam Wilson|Falcon|Bucky Barnes|Winter Soldier|Nick Fury|Alexander Pierce|Brock Rumlow|Crossbones|Sharon Carter|Peggy Carter|Arnim Zola|Maria Hill
+mcu-011,Guardians of the Galaxy,13,Peter Quill|Star-Lord|Gamora|Drax|Rocket|Groot|Ronan|Nebula|Yondu|The Collector|Thanos|Kraglin|Cosmo
+mcu-groot-001,"I Am Groot (Season 1, Ep. 1: 'Groot's First Steps')",1,Groot
+mcu-012,Guardians of the Galaxy Vol. 2,13,Peter Quill|Star-Lord|Gamora|Drax|Rocket|Groot|Nebula|Yondu|Mantis|Ego|Kraglin|Ayesha|Stakar Ogord
+mcu-groot-002,"I Am Groot (Season 1, Ep. 2–5)",2,Groot|Rocket
+mcu-groot-003,I Am Groot (Season 2),1,Groot
+netflix-dd-001,Daredevil (Season 1),9,Matt Murdock|Daredevil|Wilson Fisk|Kingpin|Karen Page|Foggy Nelson|Claire Temple|Stick|Ben Urich
+abc-aos-002,Agents of S.H.I.E.L.D. (Season 2),10,Phil Coulson|Melinda May|Daisy Johnson|Skye|Grant Ward|Leo Fitz|Jemma Simmons|Bobbi Morse|Alphonso Mackenzie|Lance Hunter
+netflix-jj-001,Jessica Jones (Season 1),6,Jessica Jones|Kilgrave|Luke Cage|Trish Walker|Malcolm Ducasse|Jeri Hogarth
+mcu-013,Avengers: Age of Ultron,22,Tony Stark|Iron Man|Steve Rogers|Captain America|Thor|Bruce Banner|Hulk|Natasha Romanoff|Black Widow|Clint Barton|Hawkeye|Ultron|Wanda Maximoff|Scarlet Witch|Pietro Maximoff|Quicksilver|Vision|James Rhodes|War Machine|Sam Wilson|Nick Fury|Maria Hill
+mcu-014,Ant-Man,11,Scott Lang|Ant-Man|Hope van Dyne|Hank Pym|Darren Cross|Yellowjacket|Luis|Cassie Lang|Sam Wilson|Falcon|Janet van Dyne
+netflix-dd-002,Daredevil (Season 2),11,Matt Murdock|Daredevil|Frank Castle|Punisher|Elektra|Wilson Fisk|Kingpin|Karen Page|Foggy Nelson|Stick|Claire Temple
+netflix-lc-001,Luke Cage (Season 1),8,Luke Cage|Misty Knight|Cornell Stokes|Cottonmouth|Mariah Dillard|Shades|Diamondback|Claire Temple
+abc-aos-003,Agents of S.H.I.E.L.D. (Season 3),10,Phil Coulson|Daisy Johnson|Quake|Melinda May|Leo Fitz|Jemma Simmons|Alphonso Mackenzie|Grant Ward|Hive|Yo-Yo Rodriguez
+netflix-if-001,Iron Fist (Season 1),9,Danny Rand|Iron Fist|Colleen Wing|Joy Meachum|Ward Meachum|Harold Meachum|Claire Temple|Bakuto|Madame Gao
+netflix-def-001,The Defenders (Season 1),14,Matt Murdock|Daredevil|Jessica Jones|Luke Cage|Danny Rand|Iron Fist|Elektra|Colleen Wing|Misty Knight|Stick|Claire Temple|Karen Page|Foggy Nelson|Alexandra
+fox-xmen-010,Deadpool,9,Wade Wilson|Deadpool|Vanessa|Colossus|Negasonic Teenage Warhead|Ajax|Angel Dust|Blind Al|Weasel
+mcu-015,Captain America: Civil War,26,Steve Rogers|Captain America|Tony Stark|Iron Man|Bucky Barnes|Winter Soldier|Sam Wilson|Falcon|Natasha Romanoff|Black Widow|Clint Barton|Hawkeye|Wanda Maximoff|Scarlet Witch|Vision|James Rhodes|War Machine|Scott Lang|Ant-Man|T'Challa|Black Panther|Peter Parker|Spider-Man|Helmut Zemo|Sharon Carter|Thaddeus Ross
+mcu-dplus-yfnsm-001,Your Friendly Neighborhood Spider-Man (Season 1),11,Peter Parker|Spider-Man|Norman Osborn|Nico Minoru|Harry Osborn|Lonnie Lincoln|Doctor Strange|Symbiote|Aunt May|Daredevil|Matt Murdock
+mcu-024,Black Widow,11,Natasha Romanoff|Black Widow|Yelena Belova|Alexei Shostakov|Red Guardian|Melina Vostokoff|Antonia Dreykov|Taskmaster|Dreykov|Thaddeus Ross|Valentina Allegra de Fontaine
+mcu-016,Black Panther,11,T'Challa|Black Panther|Erik Killmonger|Shuri|Okoye|Nakia|M'Baku|Ramonda|Everett Ross|Ulysses Klaue|Zuri
+mcu-017,Spider-Man: Homecoming,12,Peter Parker|Spider-Man|Tony Stark|Iron Man|Adrian Toomes|Vulture|Ned Leeds|MJ|Aunt May|Happy Hogan|Flash Thompson|Aaron Davis
+netflix-pun-001,The Punisher (Season 1),7,Frank Castle|Punisher|Billy Russo|Micro|Dinah Madani|Karen Page|Curtis Hoyle
+mcu-018,Doctor Strange,9,Stephen Strange|Doctor Strange|Wong|Ancient One|Karl Mordo|Kaecilius|Christine Palmer|Dormammu|Thor
+freeform-cd-001,Cloak & Dagger (Season 1),6,Tandy Bowen|Dagger|Tyrone Johnson|Cloak|Brigid O'Reilly|Melissa Bowen
+abc-aos-004,Agents of S.H.I.E.L.D. (Season 4),11,Phil Coulson|Daisy Johnson|Quake|Melinda May|Leo Fitz|Jemma Simmons|Alphonso Mackenzie|Robbie Reyes|Ghost Rider|Aida|Yo-Yo Rodriguez
+abc-inhumans-001,Inhumans (Season 1),7,Black Bolt|Medusa|Maximus|Crystal|Karnak|Gorgon|Lockjaw
+netflix-jj-002,Jessica Jones (Season 2),6,Jessica Jones|Trish Walker|Alisa Jones|Malcolm Ducasse|Jeri Hogarth|Oscar Arocho
+netflix-lc-002,Luke Cage (Season 2),8,Luke Cage|Misty Knight|Mariah Dillard|Bushmaster|Shades|Danny Rand|Iron Fist|Colleen Wing
+netflix-if-002,Iron Fist (Season 2),8,Danny Rand|Iron Fist|Colleen Wing|Davos|Joy Meachum|Ward Meachum|Mary Walker|Misty Knight
+netflix-dd-003,Daredevil (Season 3),10,Matt Murdock|Daredevil|Wilson Fisk|Kingpin|Benjamin Poindexter|Bullseye|Karen Page|Foggy Nelson|Ray Nadeem|Maggie Grace
+freeform-cd-002,Cloak & Dagger (Season 2),7,Tandy Bowen|Dagger|Tyrone Johnson|Cloak|Mayhem|Brigid O'Reilly|Andre Deschaine
+hulu-run-001,Runaways (Season 1),7,Nico Minoru|Karolina Dean|Chase Stein|Alex Wilder|Gert Yorkes|Molly Hernandez|Jonah
+hulu-run-002,Runaways (Season 2),7,Nico Minoru|Karolina Dean|Chase Stein|Alex Wilder|Gert Yorkes|Molly Hernandez|Jonah
+hulu-run-003,Runaways (Season 3),9,Nico Minoru|Karolina Dean|Chase Stein|Alex Wilder|Gert Yorkes|Molly Hernandez|Morgan le Fay|Tandy Bowen|Tyrone Johnson
+mcu-019,Thor: Ragnarok,12,Thor|Loki|Bruce Banner|Hulk|Valkyrie|Hela|Grandmaster|Korg|Heimdall|Odin|Skurge|Doctor Strange
+netflix-pun-002,The Punisher (Season 2),8,Frank Castle|Punisher|Billy Russo|Jigsaw|Amy Bendix|John Pilgrim|Dinah Madani|Curtis Hoyle
+netflix-jj-003,Jessica Jones (Season 3),7,Jessica Jones|Trish Walker|Hellcat|Malcolm Ducasse|Gregory Salinger|Jeri Hogarth|Luke Cage
+abc-aos-005,Agents of S.H.I.E.L.D. (Season 5),10,Phil Coulson|Daisy Johnson|Quake|Melinda May|Leo Fitz|Jemma Simmons|Alphonso Mackenzie|Yo-Yo Rodriguez|Deke Shaw|Glenn Talbot
+mcu-020,Ant-Man and the Wasp,13,Scott Lang|Ant-Man|Hope van Dyne|Wasp|Hank Pym|Janet van Dyne|Ava Starr|Ghost|Bill Foster|Luis|Cassie Lang|Jimmy Woo|Sonny Burch
+mcu-021,Avengers: Infinity War,38,Thanos|Tony Stark|Iron Man|Steve Rogers|Captain America|Thor|Bruce Banner|Hulk|Natasha Romanoff|Black Widow|Doctor Strange|Stephen Strange|Peter Parker|Spider-Man|Wanda Maximoff|Scarlet Witch|Vision|T'Challa|Black Panther|Peter Quill|Star-Lord|Gamora|Drax|Rocket|Groot|Nebula|Mantis|Loki|Bucky Barnes|Sam Wilson|James Rhodes|Okoye|Shuri|Wong|Nick Fury|Maria Hill|Heimdall|Ebony Maw
+fox-xmen-011,The New Mutants,7,Magik|Illyana Rasputin|Wolfsbane|Cannonball|Mirage|Sunspot|Cecilia Reyes
+fox-xmen-012,Deadpool 2,12,Wade Wilson|Deadpool|Cable|Domino|Vanessa|Colossus|Negasonic Teenage Warhead|Yukio|Russell Collins|Firefist|Juggernaut|Peter
+sony-venom-001,Venom,6,Eddie Brock|Venom|Anne Weying|Carlton Drake|Riot|Cletus Kasady
+abc-aos-006,Agents of S.H.I.E.L.D. (Season 6),11,Phil Coulson|Sarge|Daisy Johnson|Quake|Melinda May|Leo Fitz|Jemma Simmons|Alphonso Mackenzie|Yo-Yo Rodriguez|Deke Shaw|Izel
+abc-aos-007,Agents of S.H.I.E.L.D. (Season 7),11,Phil Coulson|Daisy Johnson|Quake|Melinda May|Leo Fitz|Jemma Simmons|Alphonso Mackenzie|Yo-Yo Rodriguez|Deke Shaw|Daniel Sousa|Nathaniel Malick
+sony-venom-002,Venom: Let There Be Carnage,7,Eddie Brock|Venom|Cletus Kasady|Carnage|Shriek|Anne Weying|Patrick Mulligan
+mcu-022,Avengers: Endgame,45,Tony Stark|Iron Man|Steve Rogers|Captain America|Thor|Bruce Banner|Hulk|Natasha Romanoff|Black Widow|Clint Barton|Hawkeye|Scott Lang|Ant-Man|Carol Danvers|Captain Marvel|Nebula|Rocket|James Rhodes|War Machine|Thanos|Gamora|Loki|Doctor Strange|Peter Parker|Spider-Man|Wanda Maximoff|T'Challa|Sam Wilson|Bucky Barnes|Pepper Potts|Valkyrie|Wong|Okoye|Shuri|Hope van Dyne|Peggy Carter|Howard Stark|Ancient One|Mantis|Drax|Peter Quill|Groot|Korg|Happy Hogan|Morgan Stark
+mcu-dplus-loki-001,Loki (Season 1),10,Loki|Sylvie|Mobius|Ravonna Renslayer|Hunter B-15|Miss Minutes|He Who Remains|Classic Loki|Alligator Loki|Kid Loki
+mcu-dplus-loki-002,Loki (Season 2),11,Loki|God Loki|Sylvie|Mobius|Ouroboros|OB|Victor Timely|Ravonna Renslayer|Hunter B-15|Miss Minutes|Brad Wolfe
+mcu-dplus-whatif-001,What If...? (Season 1),15,The Watcher|Uatu|Captain Carter|Peggy Carter|T'Challa|Star-Lord|Strange Supreme|Infinity Ultron|Killmonger|Gamora|Thor|Party Thor|Black Widow|Natasha Romanoff|Star-Lord T'Challa
+mcu-dplus-whatif-002,What If...? (Season 2),14,The Watcher|Uatu|Captain Carter|Peggy Carter|Strange Supreme|Kahhori|Nebula|Hela|Wenwu|Happy Hogan|Tony Stark|Gamora|Steve Rogers|Wanda Merlin
+mcu-dplus-whatif-003,What If...? (Season 3),16,The Watcher|Uatu|Captain Carter|Peggy Carter|Kahhori|Storm|Byrdie|Red Guardian|Winter Soldier|Sam Wilson|Monica Rambeau|Agatha Harkness|Ironheart|Riri Williams|Shang-Chi|Howard the Duck
+mcu-dplus-wv-001,WandaVision (Season 1),12,Wanda Maximoff|Scarlet Witch|Vision|White Vision|Agatha Harkness|Monica Rambeau|Jimmy Woo|Darcy Lewis|Billy Maximoff|Tommy Maximoff|Ralph Bohner|Tyler Hayward
+mcu-dplus-zombies-001,Marvel Zombies (Season 1),13,Ms. Marvel|Kamala Khan|Kate Bishop|Yelena Belova|Shang-Chi|Riri Williams|Red Guardian|Blade Knight|Zombie Scarlet Witch|Wanda Maximoff|Jimmy Woo|Death Dealer|Okoye
+mcu-025,Shang-Chi and the Legend of the Ten Rings,13,Shang-Chi|Katy|Wenwu|Mandarin|Xialing|Ying Li|Ying Nan|Trevor Slattery|Morris|Wong|Abomination|Bruce Banner|Carol Danvers
+mcu-dplus-fatws-001,The Falcon and the Winter Soldier (Season 1),14,Sam Wilson|Falcon|Captain America|Bucky Barnes|Winter Soldier|John Walker|U.S. Agent|Helmut Zemo|Sharon Carter|Karli Morgenthau|Isaiah Bradley|Joaquin Torres|Valentina Allegra de Fontaine|Ayo
+mcu-023,Spider-Man: Far From Home,13,Peter Parker|Spider-Man|Quentin Beck|Mysterio|MJ|Ned Leeds|Nick Fury|Talos|Maria Hill|Happy Hogan|Aunt May|Flash Thompson|J. Jonah Jameson
+mcu-026,Eternals,16,Sersi|Ikaris|Thena|Gilgamesh|Kingo|Phastos|Makkari|Druig|Sprite|Ajak|Dane Whitman|Black Knight|Arishem|Eros|Pip the Troll|Blade
+mcu-027,Spider-Man: No Way Home,26,Peter Parker|Spider-Man|Doctor Strange|Stephen Strange|MJ|Ned Leeds|Aunt May|Happy Hogan|Norman Osborn|Green Goblin|Otto Octavius|Doctor Octopus|Max Dillon|Electro|Flint Marko|Sandman|Curt Connors|Lizard|Matt Murdock|Daredevil|Eddie Brock|Venom|J. Jonah Jameson|Wong|Tobey Maguire Spider-Man|Andrew Garfield Spider-Man
+sony-venom-003,Venom: The Last Dance,9,Eddie Brock|Venom|Knull|Rex Strickland|Dr. Teddy Payne|Agony|Patrick Mulligan|Toxin|Mrs. Chen
+mcu-028,Doctor Strange in the Multiverse of Madness,20,Doctor Strange|Stephen Strange|Wanda Maximoff|Scarlet Witch|America Chavez|Wong|Christine Palmer|Karl Mordo|Sinister Strange|Defender Strange|Professor X|Charles Xavier|Reed Richards|Captain Carter|Maria Rambeau|Captain Marvel|Black Bolt|Clea|Billy Maximoff|Tommy Maximoff
+mcu-034,Deadpool & Wolverine,23,Deadpool|Wade Wilson|Wolverine|Logan|Cassandra Nova|Mr. Paradox|Johnny Storm|Human Torch|Blade|Elektra|Gambit|X-23|Laura|Dogpool|Nicepool|Ladypool|Happy Hogan|Hunter B-15|Peter|Vanessa|Colossus|Pyro|Sabretooth
+mcu-dplus-hawk-001,Hawkeye (Season 1),13,Clint Barton|Hawkeye|Kate Bishop|Yelena Belova|Black Widow|Maya Lopez|Echo|Wilson Fisk|Kingpin|Eleanor Bishop|Jack Duquesne|Swordsman|Kazimierz Kazimierczak
+mcu-dplus-mk-001,Moon Knight (Season 1),10,Moon Knight|Marc Spector|Steven Grant|Jake Lockley|Layla El-Faouly|Scarlet Scarab|Arthur Harrow|Khonshu|Ammit|Taweret
+mcu-030,Black Panther: Wakanda Forever,13,Shuri|Black Panther|Namor|Okoye|Ramonda|Nakia|M'Baku|Riri Williams|Ironheart|Everett Ross|Valentina Allegra de Fontaine|Aneka|Toussaint
+mcu-dplus-echo-001,Echo (Season 1),10,Maya Lopez|Echo|Wilson Fisk|Kingpin|Chula|Henry|Biscuits|Bonnie|Daredevil|Matt Murdock
+mcu-dplus-shehulk-001,She-Hulk: Attorney at Law (Season 1),14,Jennifer Walters|She-Hulk|Bruce Banner|Hulk|Emil Blonsky|Abomination|Wong|Matt Murdock|Daredevil|Titania|Nikki Ramos|Pug|Skaar|K.E.V.I.N.
+mcu-dplus-ironheart-001,Ironheart (Season 1),9,Riri Williams|Ironheart|Parker Robbins|The Hood|N.A.T.A.L.I.E.|Zeke Stane|Joe McGillicuddy|Mephisto|Zelma Stanton
+mcu-dplus-msmarvel-001,Ms. Marvel (Season 1),12,Kamala Khan|Ms. Marvel|Bruno Carrelli|Nakia Bahadir|Muneeba Khan|Yusuf Khan|Aamir Khan|Kamran|Najma|Kareem|Red Dagger|Carol Danvers
+mcu-029,Thor: Love and Thunder,19,Thor|Jane Foster|Mighty Thor|Gorr|Valkyrie|Korg|Zeus|Miek|Hercules|Love|Darcy Lewis|Sif|Heimdall|Peter Quill|Rocket|Groot|Drax|Nebula|Mantis
+mcu-sp-001,Werewolf by Night,6,Jack Russell|Werewolf by Night|Elsa Bloodstone|Man-Thing|Ted|Verussa Bloodstone
+mcu-sp-002,The Guardians of the Galaxy Holiday Special,11,Peter Quill|Star-Lord|Drax|Mantis|Nebula|Rocket|Groot|Kraglin|Cosmo|Kevin Bacon|Yondu
+mcu-031,Ant-Man and the Wasp: Quantumania,14,Scott Lang|Ant-Man|Hope van Dyne|Wasp|Cassie Lang|Hank Pym|Janet van Dyne|Kang the Conqueror|MODOK|Darren Cross|Lord Krylar|Loki|Mobius|Victor Timely
+mcu-032,Guardians of the Galaxy Vol. 3,15,Peter Quill|Star-Lord|Rocket|Gamora|Drax|Nebula|Mantis|Groot|Kraglin|Cosmo|Adam Warlock|High Evolutionary|Lylla|Ayesha|Phyla
+mcu-dplus-si-001,Secret Invasion (Season 1),11,Nick Fury|Talos|Gravik|Sonya Falsworth|G'iah|James Rhodes|Rhodey|Maria Hill|Everett Ross|President Ritson|Varra
+mcu-033,The Marvels,14,Carol Danvers|Captain Marvel|Monica Rambeau|Kamala Khan|Ms. Marvel|Nick Fury|Dar-Benn|Valkyrie|Goose|Prince Yan|Beast|Maria Rambeau|Binary|Kate Bishop
+mcu-dplus-agatha-001,Agatha All Along (Season 1),10,Agatha Harkness|Billy Maximoff|Wiccan|Rio Vidal|Death|Jennifer Kale|Lilia Calderu|Alice Wu-Gulliver|Sharon Davis|Tommy Maximoff
+mcu-dplus-vq-001,VisionQuest (Season 1),7,White Vision|Vision|Ultron|J.A.R.V.I.S.|F.R.I.D.A.Y.|Jocasta|Tommy Maximoff
+mcu-dplus-ddba-001,Daredevil: Born Again (Season 1),17,Matt Murdock|Daredevil|Wilson Fisk|Kingpin|Vanessa Fisk|Heather Glenn|Daniel Blake|Frank Castle|Punisher|Karen Page|Foggy Nelson|Benjamin Poindexter|Bullseye|White Tiger|Muse|Kirsten McDuffie|Cherry
+mcu-dplus-wm-001,Wonder Man (Season 1),6,Simon Williams|Wonder Man|Trevor Slattery|Grim Reaper|Eric Williams|Neal Saroyan
+mcu-dplus-ddba-002,Daredevil: Born Again (Season 2),11,Matt Murdock|Daredevil|Wilson Fisk|Kingpin|Karen Page|Frank Castle|Punisher|Jessica Jones|Vanessa Fisk|Bullseye|Benjamin Poindexter
+mcu-sp-003,The Punisher: One Last Kill,2,Frank Castle|Punisher
+mcu-035,Captain America: Brave New World,13,Sam Wilson|Captain America|Joaquin Torres|Falcon|Thaddeus Ross|Red Hulk|Samuel Sterns|The Leader|Isaiah Bradley|Ruth Bat-Seraph|Sidewinder|Bucky Barnes|Betty Ross
+mcu-036,Thunderbolts*,16,Yelena Belova|Black Widow|Bucky Barnes|Winter Soldier|Alexei Shostakov|Red Guardian|John Walker|U.S. Agent|Ava Starr|Ghost|Antonia Dreykov|Taskmaster|Valentina Allegra de Fontaine|Bob|Sentry|The Void
+mcu-038,Spider-Man: Brand New Day,8,Peter Parker|Spider-Man|MJ|Ned Leeds|Frank Castle|Punisher|Bruce Banner|Hulk
+mcu-039,Avengers: Doomsday,54,Doctor Doom|Victor von Doom|Wanda Maximoff|Scarlet Witch|Reed Richards|Sue Storm|Johnny Storm|Ben Grimm|Franklin Richards|Sam Wilson|Captain America|Steve Rogers|Peggy Carter|Thor|Loki|God Loki|Doctor Strange|Stephen Strange|Carol Danvers|Captain Marvel|Monica Rambeau|Yelena Belova|Bucky Barnes|Winter Soldier|Alexei Shostakov|Red Guardian|John Walker|U.S. Agent|Ava Starr|Ghost|Bob|Sentry|Shang-Chi|Scott Lang|Ant-Man|Joaquin Torres|Falcon|Shuri|Black Panther|M'Baku|Namor|Deadpool|Wade Wilson|Wolverine|Logan|Magneto|Erik Lehnsherr|Charles Xavier|Professor X|Cyclops|Mystique|Gambit|Nightcrawler|Beast
+fox-xmen-013,Logan,10,Logan|Wolverine|Charles Xavier|Professor X|Laura|X-23|Caliban|Donald Pierce|Zander Rice|X-24
