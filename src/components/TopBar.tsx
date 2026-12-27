@@ -99,17 +99,26 @@ export function TopBar({ totalMedia, totalEvents, minorEarthCount, onSearchStep 
           <input
             type="text"
             className="search-input"
-            placeholder="Search title or traveler..."
+            placeholder="Search title or character..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && onSearchStep) {
                 e.preventDefault();
                 onSearchStep(e.shiftKey ? -1 : 1);
+              } else if (e.key === 'Escape') {
+                e.preventDefault();
+                setSearchQuery('');
+                (e.target as HTMLInputElement).blur();
               }
             }}
-            aria-label="Search media titles or traveler names"
+            aria-label="Search media titles or character names"
           />
+          {!searchQuery && (
+            <kbd className="search-kbd-hint" title="Quick search (Ctrl+K or /)">
+              Ctrl+K
+            </kbd>
+          )}
           {searchQuery && (
             <button
               type="button"

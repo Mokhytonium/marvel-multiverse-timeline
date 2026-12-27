@@ -1,5 +1,4 @@
 media_id,title,prereq_count,direct_prereq_ids,direct_prereq_titles,reason
-mcu-dplus-eyes-001,Eyes of Wakanda (Season 1),0,,,
 mcu-001,Captain America: The First Avenger,0,,,
 mcu-short-001,Marvel One-Shot: Agent Carter,0,,,
 abc-carter-001,Agent Carter (Season 1),1,mcu-001,Captain America: The First Avenger,Directly follows Peggy Carter after Steve Rogers disappears in WWII.

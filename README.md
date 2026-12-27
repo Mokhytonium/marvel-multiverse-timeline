@@ -2,7 +2,7 @@
 
 An ultra-minimal, light-mode **2D horizontal swimlane map** of the Marvel Multiverse — engineered with pure **HTML/CSS and SVG** (zero 3D/WebGL overhead) for crisp, fast 60 FPS exploration inspired by Swiss transit diagrams and Linear/Apple design clarity.
 
-Explore **123 movies, series, specials, and one-shots**, **66 time & multiverse travel events**, **79 direct prerequisite chains**, and **559 curated characters** across Earth rails and outside-time realms — all driven by four validated CSV files.
+Explore **122 movies, series, specials, and one-shots**, **66 time & multiverse travel events**, **79 direct prerequisite chains**, and **554 curated characters** across Earth rails and outside-time realms — all driven by four validated CSV files.
 
 ![React](https://img.shields.io/badge/React-18.3-18181B?style=flat-square&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-18181B?style=flat-square&logo=typescript&logoColor=3178C6)
@@ -12,11 +12,30 @@ Explore **123 movies, series, specials, and one-shots**, **66 time & multiverse 
 
 ---
 
+## Screenshots
+
+### Fit All Overview (All 14 Realities, Bold Travel + Prerequisite Arcs)
+![Fit All single-screen overview with circular transit dots, bold travel lines, and green prerequisite arcs](img/overview-fit-all.png)
+
+### Horizontal Swimlanes (TVA, The Void & Core Earth Rails)
+![Horizontal swimlane timeline showing separate TVA and The Void zones above the Earth rails](img/timeline-swimlanes.png)
+
+### Animated Connection Focus Map
+![Connection Focus Map displaying Doctor Strange in the Multiverse of Madness with green prerequisite nodes and travel arcs](img/connection-focus-map.png)
+
+### Quick-Search Command Palette (`Ctrl+K` / `/`)
+![Spotlight-style Command Palette searching characters and movies](img/command-palette.png)
+
+### Character Search Stepper (Auto-Dim & Horizontal Prev/Next)
+![Character search stepper highlighting Wanda Maximoff across appearances with Prev and Next controls](img/character-search-stepper.png)
+
+---
+
 ## Highlights & Features
 
 ### 1. Pure Horizontal-Only Swimlane Canvas
 - **All realities visible at a single glance** with **strictly horizontal scrolling** (`overflow-y: hidden`) — lane heights adapt automatically to your viewport via `ResizeObserver`.
-- **Rank-based chronological rhythm** ordered by `chronological_order` (`1..123`) so 1942–2008 never stretches into an empty desert and 2021–2026 is never crushed together.
+- **Rank-based chronological rhythm** ordered by `chronological_order` (`1..122`) so 1942–2008 never stretches into an empty desert and 2021–2026 is never crushed together.
 - **Smooth navigation:** Mouse wheel pans horizontally, Shift+wheel pans horizontally, and click-and-drag pans freely across the canvas.
 - **Era Jump Strip:** Quick pills (`1940s`, `2008`, `2012`, `2018`, `2021`, `2024`, `2026`) glide smoothly straight to each era.
 - **Subtle Saga & Phase Bands:** Delicate top-edge ruler bands distinguish contiguous runs of **Infinity Saga (P1–P3)** and **Multiverse Saga (P4–P6)** without cluttering the canvas.
@@ -43,13 +62,13 @@ Click any title that has travel events or direct prerequisites to open the singl
 - **`Full Chain (N)`** computes the complete recursive prerequisite watch order (BFS over `marvel_prerequisites.csv`), highlighting **Direct** must-watch prerequisites in emerald green versus earlier background titles.
 
 ### 5. Single-Screen `Fit All` Overview Mode
-- Click **`Fit All`** in the top bar to smoothly compress all 123 stories into **one zero-scroll screen** rendered as crisp circular Swiss transit-map station dots (dark filled = movie, outlined = series, blue = multiverse hub, amber = time travel, orange = TVA, slate = Void).
+- Click **`Fit All`** in the top bar to smoothly compress all 122 stories into **one zero-scroll screen** rendered as crisp circular Swiss transit-map station dots (dark filled = movie, outlined = series, blue = multiverse hub, amber = time travel, orange = TVA, slate = Void).
 - Staggered collision-free micro-labels identify key landmark hubs (`Iron Man`, `Avengers`, `Infinity War`, `Endgame`, `Loki S1/S2`, `No Way Home`, `MoM`, `Doomsday`, `Logan`, `SM 3`, `TASM 2`, `Venom 1–3`, etc.).
 - Instant floating **poster preview tooltip** shows full title, year, Earth, jump count, and direct prerequisites on hover.
 - Dedicated **`Lines: Bold` / `Lines: Dim`** toggle highlights every travel route across the entire multiverse, with an optional **`+ Prereqs` / `Prereqs: On`** sub-toggle to reveal green prerequisite arcs simultaneously.
 
 ### 6. Full Character Search, Command Palette & Stepper
-- Powered by `marvel_characters.csv` (**559 unique characters across all 123 titles**).
+- Powered by `marvel_characters.csv` (**554 unique characters across all 122 titles**).
 - **`Ctrl+K` / `Cmd+K` / `/`** opens a Spotlight-style Command Palette to jump directly to any movie, series, Earth, or character.
 - Typing a query or picking a character dims all unrelated titles (`opacity: 0.1`, grayscale), smoothly glides to the first match with a pulsing focus ring, and opens a **horizontal match stepper** (`<` `>` arrows + `1 / N` counter) for effortless stepping through every appearance.
 - Press **`Enter`** to jump to the next match and **`Shift+Enter`** to step back.
@@ -81,12 +100,12 @@ All data is bundled directly from root-level CSV files using Vite `?raw` imports
 
 | File | Rows | Columns | Purpose |
 |---|---:|---:|---|
-| `marvel_timeline_web.csv` | 123 | 21 | Master catalog: chronological order, metadata, Earth rails, travel flags, poster URLs |
+| `marvel_timeline_web.csv` | 122 | 21 | Master catalog: chronological order, metadata, Earth rails, travel flags, poster URLs |
 | `marvel_travel_events.csv` | 66 | 10 | Time & multiverse travel events with origin/destination Earths, years, methods, travelers |
-| `marvel_prerequisites.csv` | 123 | 6 | Direct, essential must-watch prerequisites (79 titles with ≥1 prereq, 0 chronology inversions) |
-| `marvel_characters.csv` | 123 | 4 | Curated character catalog (559 unique characters) powering search & character stepping |
+| `marvel_prerequisites.csv` | 122 | 6 | Direct, essential must-watch prerequisites (79 titles with ≥1 prereq, 0 chronology inversions) |
+| `marvel_characters.csv` | 122 | 4 | Curated character catalog (554 unique characters) powering search & character stepping |
 
-> **Poster note:** 122 of 123 entries include verified Wikimedia poster URLs loaded lazily with `loading="lazy"`, `decoding="async"`, and `referrerPolicy="no-referrer"`. `Wonder Man (Season 1)` (`mcu-dplus-wm-001`) renders a clean typographic fallback card.
+> **Poster note:** 121 of 122 entries include verified Wikimedia poster URLs loaded lazily with `loading="lazy"`, `decoding="async"`, and `referrerPolicy="no-referrer"`. `Wonder Man (Season 1)` (`mcu-dplus-wm-001`) renders a clean typographic fallback card.
 
 ---
 
@@ -95,10 +114,10 @@ All data is bundled directly from root-level CSV files using Vite `?raw` imports
 | Shortcut | Action |
 |---|---|
 | `Ctrl + K` / `Cmd + K` / `/` | Open Quick-Search Command Palette |
-| `Enter` (while searching) | Smoothly jump to the **next** matching title |
-| `Shift + Enter` (while searching) | Smoothly jump to the **previous** matching title |
+| `Enter` / `→` (while searching) | Smoothly jump to the **next** matching title |
+| `Shift + Enter` / `←` (while searching) | Smoothly jump to the **previous** matching title |
 | `↑` / `↓` (in Command Palette) | Navigate search results |
-| `Escape` | Close Command Palette, Connection Focus Map, Detail Drawer, or popovers |
+| `Escape` | Close Command Palette, Focus Map, Drawer, popovers, or **exit active search / character focus** |
 | `Shift + Wheel` / Mouse Wheel | Pan horizontally across the timeline |
 
 ---
@@ -131,10 +150,10 @@ npm run validate  # Run schema, foreign-key, travel flag, and poster integrity c
 ## Project Structure
 
 ```text
-├── marvel_timeline_web.csv       # 123 media entries (master dataset)
+├── marvel_timeline_web.csv       # 122 media entries (master dataset)
 ├── marvel_travel_events.csv      # 66 time & multiverse travel events
-├── marvel_prerequisites.csv      # 123 entries with direct must-watch prerequisites
-├── marvel_characters.csv         # 123 entries with 559 unique characters
+├── marvel_prerequisites.csv      # 122 entries with direct must-watch prerequisites
+├── marvel_characters.csv         # 122 entries with 554 unique characters
 ├── scripts/
 │   └── validate-data.mjs         # Automated CSV schema & FK integrity validator
 ├── index.html

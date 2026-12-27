@@ -79,7 +79,9 @@ export default function App() {
     setActiveCharacter,
   } = useTimelineStore();
 
-  // Global quick-search shortcut: Cmd/Ctrl + K or "/"
+  // Global keyboard shortcuts:
+  // - Ctrl/Cmd + K or "/" opens Quick-Search Command Palette
+  // - Esc cleanly exits the top-most active layer (Palette -> Focus Map -> Drawer -> Search/Character focus)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -94,11 +96,17 @@ export default function App() {
       } else if (e.key === '/' && !isTyping && !isPaletteOpen) {
         e.preventDefault();
         setIsPaletteOpen(true);
+      } else if (e.key === 'Escape' && !isPaletteOpen && !focusMapMediaId && !selectedMediaId) {
+        if (searchQuery || activeCharacter) {
+          e.preventDefault();
+          setSearchQuery('');
+          setActiveCharacter(null);
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isPaletteOpen]);
+  }, [isPaletteOpen, focusMapMediaId, selectedMediaId, searchQuery, activeCharacter, setSearchQuery, setActiveCharacter]);
 
   const minorEarthIds = useMemo(() => getAllMinorEarthIds(mediaRows), []);
 
@@ -475,15 +483,24 @@ export default function App() {
   const currentStepperIdx = stepperMatches.length > 0 ? Math.min(stepperIndex, stepperMatches.length - 1) : 0;
   const activeStepperMediaId = stepperMatches.length > 0 ? stepperMatches[currentStepperIdx] : null;
 
-  // Global Enter / Shift+Enter steps cleanly to next / previous search match
+  // Global Enter / Shift+Enter and Left/Right arrows step cleanly through search matches
   useEffect(() => {
     if (stepperMatches.length === 0 || focusMapMediaId || isPaletteOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Enter') return;
       const target = e.target as HTMLElement | null;
-      if (target?.tagName === 'BUTTON' || target?.tagName === 'SELECT' || target?.tagName === 'TEXTAREA' || target?.tagName === 'INPUT') return;
-      e.preventDefault();
-      glideToMatchAt(currentStepperIdx + (e.shiftKey ? -1 : 1), stepperMatches);
+      const inForm =
+        target?.tagName === 'BUTTON' ||
+        target?.tagName === 'SELECT' ||
+        target?.tagName === 'TEXTAREA' ||
+        target?.tagName === 'INPUT';
+      if (inForm) return;
+      if (e.key === 'Enter' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        glideToMatchAt(currentStepperIdx + (e.shiftKey && e.key === 'Enter' ? -1 : 1), stepperMatches);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        glideToMatchAt(currentStepperIdx - 1, stepperMatches);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

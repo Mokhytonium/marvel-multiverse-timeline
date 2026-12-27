@@ -66,7 +66,12 @@ export function CommandPalette({
           mediaId: id,
           title: m.title,
           subtitle: `${formatShortCardYear(m)} · ${formatEarth(m.primary_earth)}`,
-          badge: jumps > 0 ? `${jumps} jumps` : prereqs > 0 ? `${prereqs} prereq` : m.type,
+          badge:
+            jumps > 0
+              ? `${jumps} ${jumps === 1 ? 'jump' : 'jumps'}`
+              : prereqs > 0
+                ? `${prereqs} ${prereqs === 1 ? 'prereq' : 'prereqs'}`
+                : m.type,
         });
       }
       return list;
@@ -113,7 +118,12 @@ export function CommandPalette({
           mediaId: m.id,
           title: m.title,
           subtitle: `${formatShortCardYear(m)} · ${formatEarth(m.primary_earth)}`,
-          badge: jumps > 0 ? `${jumps} jumps` : prereqs > 0 ? `${prereqs} prereq` : m.type,
+          badge:
+            jumps > 0
+              ? `${jumps} ${jumps === 1 ? 'jump' : 'jumps'}`
+              : prereqs > 0
+                ? `${prereqs} ${prereqs === 1 ? 'prereq' : 'prereqs'}`
+                : m.type,
         };
       });
 

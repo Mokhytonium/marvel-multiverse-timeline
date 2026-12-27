@@ -4,7 +4,7 @@ import { CORE_EARTH_RAILS, MINOR_EARTH_ORDER, formatEarth } from './format';
 
 /* ── Geometry constants (pure 2D HTML/CSS + SVG, horizontal-only fit) ── */
 export const SIDEBAR_WIDTH = 188;
-export const RULER_HEIGHT = 30;
+export const RULER_HEIGHT = 40;
 export const ZONE_GAP = 5;
 
 export const ERA_JUMPS: { id: string; label: string; year: number }[] = [
@@ -484,8 +484,6 @@ export function computeTimelineLayout(
     }
     // Only snap when within 3 years (prevents snapping 1893->1896 wrong show, 2026->2023 wrong movie, etc.)
     if (!best || bestDist > 3) return null;
-    // Explicitly skip Eyes of Wakanda (-1260..1896) as a generic 19th-century snap target
-    if (best.id === 'mcu-dplus-eyes-001' && year !== -1260 && year !== 1896) return null;
     return best;
   };
 

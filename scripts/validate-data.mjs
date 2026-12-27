@@ -22,7 +22,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MEDIA_CSV = resolve(ROOT, 'marvel_timeline_web.csv');
 const EVENTS_CSV = resolve(ROOT, 'marvel_travel_events.csv');
 
-const EXPECTED = { media: 123, events: 66 };
+const EXPECTED = { media: 122, events: 66 };
 
 const MEDIA_HEADERS = [
   'id', 'chronological_order', 'title', 'type', 'studio', 'canon_status', 'saga', 'phase',
