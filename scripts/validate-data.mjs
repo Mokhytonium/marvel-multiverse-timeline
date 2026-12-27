@@ -2,11 +2,13 @@
 /**
  * Chronoverse data integrity check.
  *
- * Validates the two source CSVs without modifying them:
+ * Validates all four source CSVs without modifying them:
  *   - schema / headers
- *   - 123 media rows, 66 travel events
- *   - unique ids, complete chronological_order 1..N
+ *   - 122 media rows, 66 travel events, 122 prerequisite rows, 122 character rows
+ *   - unique ids, complete chronological_order 1..N, 1:1 coverage across catalogs
  *   - every foreign key resolves, and media <-> event links are bidirectional
+ *   - prerequisite DAG integrity (counts, titles, reasons, release-year order, acyclicity)
+ *   - character catalog integrity (counts, non-empty, no per-title duplicates)
  *   - travel flags on media agree with the owned events
  *   - earths_visited covers every event endpoint
  *   - poster URLs (reports expected fallbacks rather than failing on them)
@@ -21,8 +23,10 @@ import Papa from 'papaparse';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MEDIA_CSV = resolve(ROOT, 'marvel_timeline_web.csv');
 const EVENTS_CSV = resolve(ROOT, 'marvel_travel_events.csv');
+const PREREQS_CSV = resolve(ROOT, 'marvel_prerequisites.csv');
+const CHARACTERS_CSV = resolve(ROOT, 'marvel_characters.csv');
 
-const EXPECTED = { media: 122, events: 66 };
+const EXPECTED = { media: 122, events: 66, prereqs: 122, characters: 122 };
 
 const MEDIA_HEADERS = [
   'id', 'chronological_order', 'title', 'type', 'studio', 'canon_status', 'saga', 'phase',
@@ -33,6 +37,12 @@ const MEDIA_HEADERS = [
 const EVENT_HEADERS = [
   'event_id', 'media_id', 'travel_type', 'travelers', 'origin_earth', 'origin_year',
   'destination_earth', 'destination_year', 'method', 'is_post_credits',
+];
+const PREREQ_HEADERS = [
+  'media_id', 'title', 'prereq_count', 'direct_prereq_ids', 'direct_prereq_titles', 'reason',
+];
+const CHARACTER_HEADERS = [
+  'media_id', 'title', 'character_count', 'characters',
 ];
 
 const ENUMS = {
@@ -85,9 +95,13 @@ function isYearLike(v) {
 
 const media = parse(MEDIA_CSV, MEDIA_HEADERS, 'media');
 const events = parse(EVENTS_CSV, EVENT_HEADERS, 'events');
+const prereqs = parse(PREREQS_CSV, PREREQ_HEADERS, 'prerequisites');
+const characters = parse(CHARACTERS_CSV, CHARACTER_HEADERS, 'characters');
 
 if (media.length !== EXPECTED.media) fail(`media: expected ${EXPECTED.media} rows, found ${media.length}`);
 if (events.length !== EXPECTED.events) fail(`events: expected ${EXPECTED.events} rows, found ${events.length}`);
+if (prereqs.length !== EXPECTED.prereqs) fail(`prerequisites: expected ${EXPECTED.prereqs} rows, found ${prereqs.length}`);
+if (characters.length !== EXPECTED.characters) fail(`characters: expected ${EXPECTED.characters} rows, found ${characters.length}`);
 
 /* ---------------------------------------------------------------- media */
 
@@ -215,14 +229,130 @@ for (const m of media) {
   }
 }
 
+/* --------------------------------------------------------- prerequisites */
+
+const prereqById = new Map();
+const prereqAdj = new Map();
+for (const [i, p] of prereqs.entries()) {
+  const row = i + 2;
+  if (!p.media_id) {
+    fail(`prerequisites row ${row}: empty media_id`);
+    continue;
+  }
+  if (prereqById.has(p.media_id)) fail(`prerequisites row ${row}: duplicate media_id "${p.media_id}"`);
+  prereqById.set(p.media_id, p);
+
+  const targetMedia = mediaById.get(p.media_id);
+  if (!targetMedia) {
+    fail(`prerequisites row ${row}: broken FK media_id "${p.media_id}"`);
+    continue;
+  }
+  if (p.title !== targetMedia.title) {
+    fail(`prerequisites ${p.media_id}: title "${p.title}" disagrees with media title "${targetMedia.title}"`);
+  }
+
+  const ids = splitPipe(p.direct_prereq_ids);
+  const titles = splitPipe(p.direct_prereq_titles);
+  const declaredCount = Number(p.prereq_count);
+  if (!Number.isInteger(declaredCount) || declaredCount < 0) {
+    fail(`prerequisites ${p.media_id}: invalid prereq_count "${p.prereq_count}"`);
+  } else if (declaredCount !== ids.length) {
+    fail(`prerequisites ${p.media_id}: prereq_count=${declaredCount} disagrees with direct_prereq_ids (${ids.length})`);
+  }
+
+  if (new Set(ids).size !== ids.length) fail(`prerequisites ${p.media_id}: duplicate direct_prereq_ids`);
+  if (ids.includes(p.media_id)) fail(`prerequisites ${p.media_id}: self-referencing prerequisite`);
+  if (titles.length !== ids.length) {
+    fail(`prerequisites ${p.media_id}: direct_prereq_titles (${titles.length}) does not match direct_prereq_ids (${ids.length})`);
+  }
+
+  ids.forEach((pid, idx) => {
+    const pm = mediaById.get(pid);
+    if (!pm) {
+      fail(`prerequisites ${p.media_id}: broken FK prerequisite "${pid}"`);
+      return;
+    }
+    if (titles[idx] !== undefined && pm.title !== titles[idx]) {
+      fail(`prerequisites ${p.media_id}: prereq title "${titles[idx]}" disagrees with "${pm.title}" for ${pid}`);
+    }
+    if (Number(pm.release_year) > Number(targetMedia.release_year)) {
+      fail(`prerequisites ${p.media_id}: release-year inversion (${pid} released ${pm.release_year} > ${targetMedia.release_year})`);
+    }
+  });
+
+  if (ids.length > 0 && !p.reason) {
+    fail(`prerequisites ${p.media_id}: missing reason for ${ids.length} prerequisite(s)`);
+  }
+  prereqAdj.set(p.media_id, ids);
+}
+
+for (const m of media) {
+  if (!prereqById.has(m.id)) fail(`prerequisites: missing row for media "${m.id}"`);
+}
+
+// Verify prerequisite graph is acyclic (DAG) so recursive watch-chain traversal always terminates
+const dagState = new Map(); // 1 = visiting, 2 = visited
+const hasPrereqCycle = (id) => {
+  const state = dagState.get(id);
+  if (state === 1) return true;
+  if (state === 2) return false;
+  dagState.set(id, 1);
+  for (const pid of prereqAdj.get(id) ?? []) {
+    if (hasPrereqCycle(pid)) return true;
+  }
+  dagState.set(id, 2);
+  return false;
+};
+let cycleDetected = false;
+for (const id of prereqAdj.keys()) {
+  if (hasPrereqCycle(id)) {
+    cycleDetected = true;
+    fail(`prerequisites: cycle detected involving "${id}"`);
+    break;
+  }
+}
+
+/* ------------------------------------------------------------ characters */
+
+const charsById = new Map();
+const catalogCharacters = new Set();
+for (const [i, c] of characters.entries()) {
+  const row = i + 2;
+  if (!c.media_id) {
+    fail(`characters row ${row}: empty media_id`);
+    continue;
+  }
+  if (charsById.has(c.media_id)) fail(`characters row ${row}: duplicate media_id "${c.media_id}"`);
+  charsById.set(c.media_id, c);
+
+  const targetMedia = mediaById.get(c.media_id);
+  if (!targetMedia) {
+    fail(`characters row ${row}: broken FK media_id "${c.media_id}"`);
+    continue;
+  }
+  if (c.title !== targetMedia.title) {
+    fail(`characters ${c.media_id}: title "${c.title}" disagrees with media title "${targetMedia.title}"`);
+  }
+
+  const list = splitPipe(c.characters);
+  const declaredCount = Number(c.character_count);
+  if (!Number.isInteger(declaredCount) || declaredCount <= 0) {
+    fail(`characters ${c.media_id}: invalid character_count "${c.character_count}"`);
+  } else if (declaredCount !== list.length) {
+    fail(`characters ${c.media_id}: character_count=${declaredCount} disagrees with characters (${list.length})`);
+  }
+  if (list.length === 0) fail(`characters ${c.media_id}: no characters listed`);
+  if (new Set(list).size !== list.length) fail(`characters ${c.media_id}: duplicate character entries`);
+  for (const name of list) catalogCharacters.add(name);
+}
+
+for (const m of media) {
+  if (!charsById.has(m.id)) fail(`characters: missing row for media "${m.id}"`);
+}
+
 /* --------------------------------------------------------------- posters */
 
 const missingPosters = media.filter((m) => !m.poster_url);
-for (const m of missingPosters) {
-  if (!/(^https?:\/\/|^data:image\/)/.test(m.poster_url || '')) {
-    // Expected for curated fallbacks; reported as info below.
-  }
-}
 for (const m of media) {
   if (m.poster_url && !/^https?:\/\//.test(m.poster_url)) {
     fail(`${m.id}: poster_url is neither empty nor http(s): "${m.poster_url}"`);
@@ -260,19 +390,25 @@ if (missingIds.join(',') !== EXPECTED_MISSING_POSTER_IDS.join(',')) {
   fail(`poster coverage changed: expected missing [${EXPECTED_MISSING_POSTER_IDS.join(', ')}], found [${missingIds.join(', ')}]`);
 }
 
+const titlesWithPrereqs = prereqs.filter((p) => Number(p.prereq_count) > 0).length;
+const totalPrereqLinks = prereqs.reduce((n, p) => n + splitPipe(p.direct_prereq_ids).length, 0);
+
 console.log('\n  CHRONOVERSE · DATA VALIDATION');
 console.log('  ─────────────────────────────────────────────────────────────');
 console.log(`  media rows          ${media.length}  (expected ${EXPECTED.media})  ${media.length === EXPECTED.media ? 'OK' : 'FAIL'}`);
 console.log(`  travel event rows   ${events.length}  (expected ${EXPECTED.events})  ${events.length === EXPECTED.events ? 'OK' : 'FAIL'}`);
+console.log(`  prerequisite rows   ${prereqs.length}  (expected ${EXPECTED.prereqs})  ${prereqs.length === EXPECTED.prereqs ? 'OK' : 'FAIL'}`);
+console.log(`  character rows      ${characters.length}  (expected ${EXPECTED.characters})  ${characters.length === EXPECTED.characters ? 'OK' : 'FAIL'}`);
 console.log(`  media → events FK   ${media.reduce((n, m) => n + splitPipe(m.travel_event_ids).length, 0)} links`);
 console.log(`  events → media FK   ${events.filter((e) => mediaById.has(e.media_id)).length}/${events.length} resolved`);
+console.log(`  prerequisites DAG   ${totalPrereqLinks} links across ${titlesWithPrereqs} titles (${cycleDetected ? 'CYCLE DETECTED' : '0 cycles'})`);
 console.log(`  chronological order ${orderSet.size}/${media.length} unique, range ${Math.min(...orders)}..${Math.max(...orders)}`);
 console.log(`  types               ${JSON.stringify(byType)}`);
 console.log(`  sagas               ${JSON.stringify(bySaga)}`);
 console.log(`  canon               ${JSON.stringify(byCanon)}`);
 console.log(`  phases              ${JSON.stringify(byPhase)}`);
 console.log(`  travel types        ${JSON.stringify(travelTypes)}  ·  post-credit events ${postCredits.length}`);
-console.log(`  unique travelers    ${travelers.size}`);
+console.log(`  unique travelers    ${travelers.size}  ·  catalog characters ${catalogCharacters.size}`);
 console.log(`  distinct earths     ${referencedEarths.length}`);
 console.log(`  missing posters     ${missingIds.length ? missingIds.join(', ') : 'none'}  (rendered as atlas fallback cards)`);
 console.log(`  primary earths      ${Object.entries(byPrimaryEarth).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}:${v}`).join('  ')}`);
@@ -303,4 +439,4 @@ if (errors.length) {
 }
 
 console.log('\n  ✓ All checks passed: counts, schema, ids, FK integrity, bidirectional links,');
-console.log('    travel flags, earths_visited coverage, poster coverage.\n');
+console.log('    prerequisites DAG, character catalog, travel flags, earths_visited & poster coverage.\n');
