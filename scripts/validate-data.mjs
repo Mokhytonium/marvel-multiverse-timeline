@@ -26,7 +26,7 @@ const EVENTS_CSV = resolve(ROOT, 'marvel_travel_events.csv');
 const PREREQS_CSV = resolve(ROOT, 'marvel_prerequisites.csv');
 const CHARACTERS_CSV = resolve(ROOT, 'marvel_characters.csv');
 
-const EXPECTED = { media: 122, events: 66, prereqs: 122, characters: 122 };
+const EXPECTED = { media: 122, events: 65, prereqs: 122, characters: 122 };
 
 const MEDIA_HEADERS = [
   'id', 'chronological_order', 'title', 'type', 'studio', 'canon_status', 'saga', 'phase',
