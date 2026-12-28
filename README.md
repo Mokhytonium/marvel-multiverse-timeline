@@ -1,5 +1,7 @@
 # Marvel Multiverse Timeline
 
+**[Live Demo → mokhytonium.github.io/marvel-multiverse-timeline](https://mokhytonium.github.io/marvel-multiverse-timeline/)**
+
 An ultra-minimal, light-mode **2D horizontal swimlane map** of the Marvel Multiverse — engineered with pure **HTML/CSS and SVG** (zero 3D/WebGL overhead) for crisp, fast 60 FPS exploration inspired by Swiss transit diagrams and Linear/Apple design clarity.
 
 Explore **122 movies, series, specials, and one-shots**, **66 time & multiverse travel events**, **79 direct prerequisite chains**, and **554 curated characters** across Earth rails and outside-time realms — all driven by four validated CSV files.
