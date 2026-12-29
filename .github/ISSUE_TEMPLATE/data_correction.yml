@@ -1,0 +1,50 @@
+name: Data Correction
+description: Report an inaccuracy in the CSV datasets (timeline dates, Earths, travel events, post-credits, prerequisites, or characters).
+title: "data: "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help keep the four timeline CSV datasets accurate! Please include a source or clear canon reasoning whenever possible.
+  - type: dropdown
+    id: csv_file
+    attributes:
+      label: Affected CSV File
+      options:
+        - marvel_timeline_web.csv
+        - marvel_travel_events.csv
+        - marvel_prerequisites.csv
+        - marvel_characters.csv
+        - Multiple / Not sure
+    validations:
+      required: true
+  - type: input
+    id: entry_id
+    attributes:
+      label: Media or Event ID
+      description: Example: `mcu-028`, `trv-046`, or the title name.
+      placeholder: mcu-xxx / trv-xxx / title
+    validations:
+      required: true
+  - type: textarea
+    id: current_value
+    attributes:
+      label: Current Value
+      description: What does the dataset currently say?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_value
+    attributes:
+      label: Proposed Correction
+      description: What should it be changed to?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source / Reasoning
+      description: Official Marvel timeline book, scene reference, Wiki citation, or explanation.
+    validations:
+      required: true

@@ -4,13 +4,14 @@
 
 An ultra-minimal, light-mode **2D horizontal swimlane map** of the Marvel Multiverse — engineered with pure **HTML/CSS and SVG** (zero 3D/WebGL overhead) for crisp, fast 60 FPS exploration inspired by Swiss transit diagrams and Linear/Apple design clarity.
 
-Explore **122 movies, series, specials, and one-shots**, **66 time & multiverse travel events**, **79 direct prerequisite chains**, and **554 curated characters** across Earth rails and outside-time realms — all driven by four validated CSV files.
+Explore **122 movies, series, specials, and one-shots**, **65 time & multiverse travel events**, **79 direct prerequisite chains**, and **554 curated characters** across Earth rails and outside-time realms — all driven by four validated CSV files.
 
 ![React](https://img.shields.io/badge/React-18.3-18181B?style=flat-square&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-18181B?style=flat-square&logo=typescript&logoColor=3178C6)
 ![Vite](https://img.shields.io/badge/Vite-5.4-18181B?style=flat-square&logo=vite&logoColor=646CFF)
 ![Pure SVG](https://img.shields.io/badge/Rendering-HTML%2FCSS%20%2B%20SVG-2563EB?style=flat-square)
 ![Bundle](https://img.shields.io/badge/Bundle-~96%20kB%20gzip-059669?style=flat-square)
+![License: MIT](https://img.shields.io/badge/License-MIT-0EA5E9?style=flat-square)
 
 ---
 
@@ -103,7 +104,7 @@ All data is bundled directly from root-level CSV files using Vite `?raw` imports
 | File | Rows | Columns | Purpose |
 |---|---:|---:|---|
 | `marvel_timeline_web.csv` | 122 | 21 | Master catalog: chronological order, metadata, Earth rails, travel flags, poster URLs |
-| `marvel_travel_events.csv` | 66 | 10 | Time & multiverse travel events with origin/destination Earths, years, methods, travelers |
+| `marvel_travel_events.csv` | 65 | 10 | Time & multiverse travel events with origin/destination Earths, years, methods, travelers |
 | `marvel_prerequisites.csv` | 122 | 6 | Direct, essential must-watch prerequisites (79 titles with ≥1 prereq, 0 chronology inversions) |
 | `marvel_characters.csv` | 122 | 4 | Curated character catalog (554 unique characters) powering search & character stepping |
 
@@ -153,7 +154,7 @@ npm run validate  # Run schema, foreign-key, travel flag, and poster integrity c
 
 ```text
 ├── marvel_timeline_web.csv       # 122 media entries (master dataset)
-├── marvel_travel_events.csv      # 66 time & multiverse travel events
+├── marvel_travel_events.csv      # 65 time & multiverse travel events
 ├── marvel_prerequisites.csv      # 122 entries with direct must-watch prerequisites
 ├── marvel_characters.csv         # 122 entries with 554 unique characters
 ├── scripts/
@@ -203,6 +204,20 @@ npm run validate  # Run schema, foreign-key, travel flag, and poster integrity c
 | Graphics | Pure HTML/CSS + inline SVG (zero WebGL / Three.js) |
 
 ---
+
+## Contributing & Community
+
+Contributions are welcome! Please review these documents before opening an issue or pull request:
+
+- [Contributing Guidelines](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security Policy](SECURITY.md)
+- [Issue Templates](https://github.com/Mokhytonium/marvel-multiverse-timeline/issues/new/choose) (Bug Report, Data Correction, Feature Request)
+- [Pull Request Template](.github/pull_request_template.md)
+
+## License
+
+This project's source code is licensed under the [MIT License](LICENSE).
 
 ## Disclaimer
 
