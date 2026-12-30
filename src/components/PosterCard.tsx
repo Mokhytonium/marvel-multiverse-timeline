@@ -18,6 +18,7 @@ export function PosterImage({
   isCompact = false,
 }: PosterImageProps) {
   const [failed, setFailed] = useState(false);
+  const [isLandscape, setIsLandscape] = useState(false);
   const showFallback = !media.poster_url || failed;
 
   return (
@@ -47,10 +48,14 @@ export function PosterImage({
         <img
           src={media.poster_url}
           alt={media.title}
-          className={className}
+          className={`${className} ${isLandscape ? 'is-logo-fit' : ''}`}
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
+          onLoad={(e) => {
+            const img = e.currentTarget;
+            if (img.naturalWidth > img.naturalHeight * 1.12) setIsLandscape(true);
+          }}
           onError={() => setFailed(true)}
           draggable={false}
         />

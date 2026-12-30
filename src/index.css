@@ -5075,3 +5075,86 @@ button {
   color: var(--text);
   border-bottom-color: var(--text);
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v4.1 — ConnectionFocusMap Complete Dark Mode Fix
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root[data-theme="dark"] .focus-map-stage {
+  background: radial-gradient(circle at 50% 50%, rgba(39, 39, 42, 0.45) 0%, rgba(9, 9, 11, 0) 68%);
+}
+
+:root[data-theme="dark"] .focus-center-poster {
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-theme="dark"] .focus-orbit-node {
+  background: #18181B;
+  border-color: #27272A;
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .focus-orbit-node.is-prereq {
+  background: rgba(5, 150, 105, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+:root[data-theme="dark"] .focus-orbit-node.is-tva {
+  background: rgba(249, 115, 22, 0.14);
+  border-color: rgba(251, 146, 60, 0.45);
+}
+
+:root[data-theme="dark"] .focus-orbit-node.is-void {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+:root[data-theme="dark"] .focus-orbit-node.is-offmap {
+  background: #111114;
+  border-color: #3F3F46;
+}
+
+:root[data-theme="dark"] .focus-orbit-label {
+  color: #FAFAFA;
+}
+
+:root[data-theme="dark"] .focus-orbit-sub {
+  color: #A1A1AA;
+}
+
+:root[data-theme="dark"] .prereq-mini-badge {
+  background: rgba(5, 150, 105, 0.24);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #6EE7B7;
+}
+
+:root[data-theme="dark"] .focus-map-kicker {
+  background: rgba(37, 99, 235, 0.18);
+  border-color: rgba(59, 130, 246, 0.4);
+  color: #93C5FD;
+}
+
+:root[data-theme="dark"] .focus-map-header,
+:root[data-theme="dark"] .focus-map-footer {
+  background: #111114;
+  border-color: #27272A;
+}
+
+:root[data-theme="dark"] .focus-orbit-ring {
+  stroke: rgba(255, 255, 255, 0.14);
+}
+
+
+/* Auto-fit landscape logos/wordmarks cleanly inside 2:3 portrait frames (ZERO cropping!) */
+img.is-logo-fit,
+.wl-poster-frame img.is-logo-fit,
+.wl-row-thumb img.is-logo-fit,
+.wl-upnext-poster img.is-logo-fit,
+.cl-thumb img.is-logo-fit,
+.mobile-thumb img.is-logo-fit {
+  object-fit: contain !important;
+  padding: 12% 10% !important;
+  background: #09090B !important;
+}
