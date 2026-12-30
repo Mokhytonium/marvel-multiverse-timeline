@@ -5196,3 +5196,161 @@ img.is-logo-fit,
 .arc-path.is-flow-dash {
   animation: none;
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v4.3 — Smart Recommendations, Top Toast Bar & Crisp 2×2 Meta Grid
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Recommendation Reason & Refresh button */
+.wl-section-head {
+  align-items: center;
+}
+
+.wl-rec-refresh {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.wl-rec-refresh:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--bg-muted);
+}
+
+.wl-rec-reason {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sleek Top Notification / Rating Reminder Toast Bar */
+.toast-bar-wrap {
+  position: fixed;
+  top: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 95;
+  pointer-events: none;
+  max-width: calc(100vw - 24px);
+}
+
+.toast-bar {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+  font-weight: 600;
+  animation: toastSlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-icon {
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+}
+
+.toast-message {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 280px;
+}
+
+.toast-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 4px;
+  border-left: 1px solid var(--border);
+}
+
+.toast-close {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 2px;
+  display: grid;
+  place-items: center;
+}
+
+.toast-close:hover {
+  color: var(--text);
+}
+
+/* Redesigned Crisp 2×2 Metadata Grid in DetailDrawer (fixes nested dark-box look!) */
+.meta-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 0 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  background: var(--bg-subtle) !important;
+  padding: 0 !important;
+}
+
+.meta-cell {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  padding: 11px 14px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.meta-cell:nth-child(1),
+.meta-cell:nth-child(2) {
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.meta-cell:nth-child(odd) {
+  border-right: 1px solid var(--border) !important;
+}
+
+.meta-cell-label {
+  font-family: var(--font-mono) !important;
+  font-size: 9.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--text-faint) !important;
+}
+
+.meta-cell-val {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--text) !important;
+}

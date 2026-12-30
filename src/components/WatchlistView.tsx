@@ -8,16 +8,18 @@ import {
   LayoutGrid,
   List,
   Map,
+  RefreshCw,
   Search,
   Star,
-  Trash2,
   Upload,
   X,
 } from 'lucide-react';
-import { mediaRows, prereqsByMedia } from '../data/loadData';
+import { charactersByMedia, mediaById, mediaRows, prereqsByMedia } from '../data/loadData';
 import { formatDuration, formatHoursShort, getMediaRuntime } from '../data/runtimes';
 import { formatEarth, SAGA_LABELS, TYPE_LABELS } from '../lib/format';
-import { getNextReadyTitles, type ProgressStats } from '../lib/watchGraph';
+import { computeRecommendations } from '../lib/recommender';
+import { exportWatchlistToCsv, importWatchlistFromCsv } from '../lib/watchlistCsv';
+import type { ProgressStats } from '../lib/watchGraph';
 import { PosterImage } from './PosterCard';
 import { useTimelineStore } from '../store';
 
@@ -46,14 +48,13 @@ export function WatchlistView({
     notes,
     watchedDates,
     orderMode,
+    spoilerCutoffId,
     toggleWatched,
     toggleQueue,
     toggleFavorite,
     setRating,
-    markManyWatched,
-    unmarkManyWatched,
     importBackup,
-    clearWatched,
+    showNotification,
   } = useTimelineStore();
 
   const [tab, setTab] = useState<StatusTab>('all');
@@ -63,6 +64,7 @@ export function WatchlistView({
   const [earthFilter, setEarthFilter] = useState('all');
   const [sortKey, setSortKey] = useState<SortKey>(orderMode);
   const [displayMode, setDisplayMode] = useState<DisplayMode>('grid');
+  const [recOffset, setRecOffset] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const watchedSet = useMemo(() => new Set(watchedIds), [watchedIds]);
@@ -79,10 +81,52 @@ export function WatchlistView({
     ? (ratedValues.reduce((a, b) => a + b, 0) / ratedValues.length).toFixed(1)
     : '—';
 
-  const upNext = useMemo(
-    () => getNextReadyTitles(watchedSet, mediaRows, prereqsByMedia, orderMode).slice(0, 5),
-    [watchedSet, orderMode],
+  const allRecs = useMemo(
+    () =>
+      computeRecommendations(
+        mediaRows,
+        mediaById,
+        prereqsByMedia,
+        charactersByMedia,
+        {
+          watchedIds: watchedSet,
+          queueIds: queueSet,
+          favoriteIds: favoriteSet,
+          ratings,
+          watchedDates,
+          spoilerCutoffId,
+          orderMode,
+        },
+        15,
+      ),
+    [watchedSet, queueSet, favoriteSet, ratings, watchedDates, spoilerCutoffId, orderMode],
   );
+
+  const pageSize = 5;
+  const visibleRecs = useMemo(() => {
+    if (allRecs.length <= pageSize) return allRecs;
+    const start = (recOffset * pageSize) % allRecs.length;
+    const slice: typeof allRecs = [];
+    for (let i = 0; i < pageSize; i++) {
+      slice.push(allRecs[(start + i) % allRecs.length]);
+    }
+    return slice;
+  }, [allRecs, recOffset]);
+
+  const handleToggleWatched = (id: string) => {
+    const wasWatched = watchedSet.has(id);
+    toggleWatched(id);
+    if (!wasWatched && !ratings[id]) {
+      const m = mediaById.get(id);
+      if (m) {
+        showNotification({
+          kind: 'rate_prompt',
+          message: `Rate ${m.title}`,
+          mediaId: id,
+        });
+      }
+    }
+  };
 
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -105,58 +149,67 @@ export function WatchlistView({
     });
 
     return list.sort((a, b) => {
-      if (sortKey === 'release') return a.release_year - b.release_year || a.chronological_order - b.chronological_order;
-      if (sortKey === 'rating') return (ratings[b.id] ?? 0) - (ratings[a.id] ?? 0) || a.chronological_order - b.chronological_order;
+      if (sortKey === 'release')
+        return a.release_year - b.release_year || a.chronological_order - b.chronological_order;
+      if (sortKey === 'rating')
+        return (ratings[b.id] ?? 0) - (ratings[a.id] ?? 0) || a.chronological_order - b.chronological_order;
       if (sortKey === 'runtime') return getMediaRuntime(a) - getMediaRuntime(b);
       if (sortKey === 'title') return a.title.localeCompare(b.title);
       return a.chronological_order - b.chronological_order;
     });
   }, [tab, query, sagaFilter, typeFilter, earthFilter, sortKey, watchedSet, queueSet, favoriteSet, ratings]);
 
-  const allShownWatched =
-    filteredItems.length > 0 && filteredItems.every((m) => watchedSet.has(m.id));
-
-  const handleExport = () => {
-    const payload = {
-      app: 'marvel-multiverse-timeline',
-      version: 3,
-      exportedAt: new Date().toISOString(),
+  const handleExportCsv = () => {
+    const csv = exportWatchlistToCsv(mediaRows, {
       watchedIds,
       queueIds,
       favoriteIds,
       ratings,
       notes,
       watchedDates,
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    });
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `marvel-watchlist-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `marvel-watchlist-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
+    showNotification({
+      kind: 'info',
+      message: `Exported ${mediaRows.length} titles to CSV`,
+    });
   };
 
-  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImportCsv = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(String(reader.result));
-        importBackup(parsed);
+        const text = String(reader.result ?? '');
+        const validIds = new Set(mediaRows.map((m) => m.id));
+        const imported = importWatchlistFromCsv(text, validIds);
+        importBackup(imported);
+        showNotification({
+          kind: 'info',
+          message: `Imported ${imported.watchedIds?.length ?? 0} watched titles from CSV`,
+        });
       } catch {
-        // ignore invalid json
+        showNotification({ kind: 'info', message: 'Could not parse CSV file' });
       }
     };
     reader.readAsText(file);
     e.target.value = '';
   };
 
+  const hasSignals =
+    watchedIds.length > 0 || queueIds.length > 0 || favoriteIds.length > 0 || ratedValues.length > 0;
+
   return (
     <main className="wl-shell">
       <div className="wl-container">
-        {/* Flat Swiss Editorial Header — zero bubbly SaaS card, zero neon CTAs */}
+        {/* Flat Swiss Editorial Header */}
         <header className="wl-editorial-head">
           <div className="wl-head-row">
             <div className="wl-head-main">
@@ -190,47 +243,67 @@ export function WatchlistView({
             <div className="wl-head-actions">
               <button
                 type="button"
-                className="wl-quiet-icon-btn"
-                onClick={handleExport}
-                title="Export local backup (JSON)"
-                aria-label="Export local backup"
+                className="wl-quiet-btn"
+                onClick={handleExportCsv}
+                title="Export all ratings, notes, queue, favorites, and watched dates as CSV"
               >
                 <Download size={13} strokeWidth={1.8} />
+                <span>Export CSV</span>
               </button>
               <button
                 type="button"
-                className="wl-quiet-icon-btn"
+                className="wl-quiet-btn"
                 onClick={() => fileInputRef.current?.click()}
-                title="Import local backup (JSON)"
-                aria-label="Import local backup"
+                title="Import watchlist backup CSV"
               >
                 <Upload size={13} strokeWidth={1.8} />
+                <span>Import CSV</span>
               </button>
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="application/json"
+                accept=".csv,text/csv"
                 style={{ display: 'none' }}
-                onChange={handleImport}
+                onChange={handleImportCsv}
               />
             </div>
           </div>
 
-          {/* Ultra-thin 2px Swiss hairline progress rail */}
-          <div className="wl-hairline-progress" role="progressbar" aria-valuenow={stats.pct} aria-valuemin={0} aria-valuemax={100}>
+          <div
+            className="wl-hairline-progress"
+            role="progressbar"
+            aria-valuenow={stats.pct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
             <div className="wl-hairline-fill" style={{ width: `${stats.pct}%` }} />
           </div>
         </header>
 
-        {/* Quiet Up Next Rail */}
-        {upNext.length > 0 && (
+        {/* Smart Hybrid Recommendations Row */}
+        {visibleRecs.length > 0 && (
           <section className="wl-upnext">
             <div className="wl-section-head">
-              <h3>Up next</h3>
-              <span>Prerequisites satisfied</span>
+              <h3>{hasSignals ? 'Recommended for you' : 'Recommended starting points'}</h3>
+              <span>
+                {hasSignals
+                  ? `Based on ${stats.watchedCount} watched · ${favoriteIds.length} saved · ${queueIds.length} queued`
+                  : 'Curated entry points across universes'}
+              </span>
+              {allRecs.length > pageSize && (
+                <button
+                  type="button"
+                  className="wl-rec-refresh"
+                  onClick={() => setRecOffset((n) => n + 1)}
+                  title="Show next recommendations"
+                >
+                  <RefreshCw size={11} strokeWidth={2} />
+                  <span>More</span>
+                </button>
+              )}
             </div>
             <div className="wl-upnext-row">
-              {upNext.map((m) => (
+              {visibleRecs.map(({ media: m, reason }) => (
                 <div key={m.id} className="wl-upnext-card">
                   <button
                     type="button"
@@ -247,6 +320,7 @@ export function WatchlistView({
                     >
                       {m.title}
                     </button>
+                    <div className="wl-rec-reason">{reason}</div>
                     <div className="wl-upnext-meta">
                       {m.release_year} · {formatDuration(getMediaRuntime(m))}
                     </div>
@@ -254,7 +328,7 @@ export function WatchlistView({
                       <button
                         type="button"
                         className="wl-mini-btn is-watch"
-                        onClick={() => toggleWatched(m.id)}
+                        onClick={() => handleToggleWatched(m.id)}
                       >
                         <Check size={10} strokeWidth={2.5} />
                         <span>Mark</span>
@@ -276,7 +350,7 @@ export function WatchlistView({
           </section>
         )}
 
-        {/* Filter Tabs + Toolbar */}
+        {/* Filter Tabs + Clean Toolbar (Mark shown & Trash removed per request) */}
         <section className="wl-controls">
           <div className="wl-tabs" role="tablist">
             {([
@@ -365,25 +439,6 @@ export function WatchlistView({
                 <List size={13} strokeWidth={1.8} />
               </button>
             </div>
-
-            <button
-              type="button"
-              className="mini-action-btn"
-              disabled={filteredItems.length === 0}
-              onClick={() => {
-                const ids = filteredItems.map((m) => m.id);
-                if (allShownWatched) unmarkManyWatched(ids);
-                else markManyWatched(ids);
-              }}
-            >
-              {allShownWatched ? 'Unmark shown' : `Mark shown (${filteredItems.length})`}
-            </button>
-
-            {stats.watchedCount > 0 && (
-              <button type="button" className="mini-action-btn danger" onClick={clearWatched} title="Reset watched list">
-                <Trash2 size={11} strokeWidth={1.8} />
-              </button>
-            )}
           </div>
         </section>
 
@@ -434,7 +489,7 @@ export function WatchlistView({
                         <button
                           type="button"
                           className={`wl-action-dot ${isWatched ? 'is-watched' : ''}`}
-                          onClick={() => toggleWatched(m.id)}
+                          onClick={() => handleToggleWatched(m.id)}
                           title={isWatched ? 'Mark unwatched' : 'Mark watched'}
                         >
                           <Check size={12} strokeWidth={2.4} />
@@ -504,7 +559,7 @@ export function WatchlistView({
                   <button
                     type="button"
                     className={`check-circle ${isWatched ? 'is-checked' : ''}`}
-                    onClick={() => toggleWatched(m.id)}
+                    onClick={() => handleToggleWatched(m.id)}
                     aria-label={isWatched ? `Mark ${m.title} unwatched` : `Mark ${m.title} watched`}
                   >
                     {isWatched && <Check size={11} strokeWidth={2.8} />}

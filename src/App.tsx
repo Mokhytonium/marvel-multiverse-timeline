@@ -25,6 +25,7 @@ import { ProgressDashboard } from './components/ProgressDashboard';
 import { SearchStepper } from './components/SearchStepper';
 import { StoryTourOverlay } from './components/StoryTourOverlay';
 import { TimelineCanvas } from './components/TimelineCanvas';
+import { ToastBar } from './components/ToastBar';
 import { TopBar } from './components/TopBar';
 import { WatchlistView } from './components/WatchlistView';
 
@@ -86,7 +87,9 @@ export default function App() {
     activeCharacter,
     setActiveCharacter,
     watchedIds,
+    ratings,
     toggleWatched,
+    showNotification,
     orderMode,
     theme,
     spoilerCutoffId,
@@ -101,6 +104,24 @@ export default function App() {
     if (window.location.search) {
       window.history.replaceState(null, '', window.location.pathname + window.location.hash);
     }
+  }, []);
+
+  // Periodic gentle rating reminder when user has watched unrated titles
+  useEffect(() => {
+    const unrated = watchedIds.filter((id) => !ratings[id]);
+    if (unrated.length === 0) return;
+    const timer = window.setTimeout(() => {
+      const pick = mediaById.get(unrated[unrated.length - 1]);
+      if (pick) {
+        showNotification({
+          kind: 'rate_prompt',
+          message: `You watched ${pick.title} — add a rating`,
+          mediaId: pick.id,
+        });
+      }
+    }, 18000);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Apply light/dark theme attribute to root HTML element
@@ -719,6 +740,8 @@ export default function App() {
         onJumpToMedia={handleJumpToMedia}
         onJumpToEarth={handleJumpToEarth}
       />
+
+      <ToastBar />
 
       {isProgressOpen && (
         <ProgressDashboard

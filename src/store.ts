@@ -5,6 +5,13 @@ import type { OrderMode } from './lib/watchGraph';
 export type ThemeMode = 'light' | 'dark';
 export type AppViewMode = 'watchlist' | 'timeline';
 
+export interface AppNotification {
+  id: number;
+  kind: 'rate_prompt' | 'info';
+  message: string;
+  mediaId?: string;
+}
+
 export interface FilterState {
   saga: SagaKey | 'all';
   phase: string; // 'all' | '1'..'6' | 'unphased'
@@ -125,6 +132,7 @@ interface TimelineStore {
   spoilerCutoffId: string | null;
   isProgressOpen: boolean;
   isTourActive: boolean;
+  notification: AppNotification | null;
 
   setActiveView: (view: AppViewMode) => void;
   setSearchQuery: (q: string) => void;
@@ -158,6 +166,8 @@ interface TimelineStore {
   setSpoilerCutoffId: (id: string | null) => void;
   setProgressOpen: (open: boolean) => void;
   setTourActive: (active: boolean) => void;
+  showNotification: (n: Omit<AppNotification, 'id'>) => void;
+  clearNotification: () => void;
   resetAll: () => void;
 }
 
@@ -204,6 +214,7 @@ export const useTimelineStore = create<TimelineStore>((set, get) => {
     spoilerCutoffId: initial.spoilerCutoffId,
     isProgressOpen: false,
     isTourActive: false,
+    notification: null,
 
     setActiveView: (activeView) =>
       set(() => {
@@ -374,6 +385,8 @@ export const useTimelineStore = create<TimelineStore>((set, get) => {
         isLegendOpen: isProgressOpen ? false : s.isLegendOpen,
       })),
     setTourActive: (isTourActive) => set({ isTourActive }),
+    showNotification: (n) => set({ notification: { ...n, id: Date.now() } }),
+    clearNotification: () => set({ notification: null }),
 
     resetAll: () =>
       set({
