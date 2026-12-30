@@ -364,18 +364,6 @@ export function TopBar({
           </button>
         )}
 
-        {/* Compact Multiverse Progress Checklist pill */}
-        <button
-          type="button"
-          className={`tb-btn tb-progress-pill ${watchedCount > 0 ? 'has-progress' : ''}`}
-          onClick={() => setProgressOpen(true)}
-          title="Open Multiverse Watch Checklist, Smart Watch-Order & Share Card"
-        >
-          <CheckCircle2 size={13} strokeWidth={2} />
-          <span>{watchedPct}%</span>
-          <span className="tb-progress-frac">{watchedCount}/{totalMedia}</span>
-        </button>
-
         {/* Chronological vs Release order toggle */}
         <button
           type="button"
