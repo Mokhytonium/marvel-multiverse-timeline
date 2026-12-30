@@ -15,12 +15,6 @@ Track **122 movies, series, specials, and one-shots**, **65 time & multiverse tr
 
 ---
 
-## Demo
-
-![Animated walkthrough of Marvel Multiverse Watchlist & Timeline showing Watchlist grid, list view, Dark Mode, 2D swimlane Timeline, Fit All overview, and Connection Focus Map](img/demo.gif)
-
----
-
 ## Screenshots
 
 ### Watchlist — Light Mode (Poster Grid & Up Next)
