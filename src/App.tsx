@@ -28,6 +28,7 @@ import { ShareCardModal } from './components/ShareCardModal';
 import { StoryTourOverlay } from './components/StoryTourOverlay';
 import { TimelineCanvas } from './components/TimelineCanvas';
 import { TopBar } from './components/TopBar';
+import { WatchlistView } from './components/WatchlistView';
 
 const CORE_EARTH_SET = new Set<string>(CORE_EARTH_RAILS);
 
@@ -70,6 +71,8 @@ export default function App() {
   }, []);
 
   const {
+    activeView,
+    setActiveView,
     searchQuery,
     setSearchQuery,
     filters,
@@ -624,49 +627,66 @@ export default function App() {
         onSearchStep={(delta) => glideToMatchAt(currentStepperIdx + delta, stepperMatches)}
       />
 
-      {!isMobileView && (
-        <EraJumpStrip
-          activeEraId={activeEraId}
-          onJumpEra={handleJumpEra}
-          matchCount={matchedMediaIds.size}
-          totalCount={mediaRows.length}
-          hasActiveQuery={hasSearchOrFilter}
-          activeCharacterEventCount={activeCharacterEvents.length}
-        />
-      )}
-
-      {isMobileView ? (
-        <MobileTimelineList
-          mediaRows={mediaRows}
-          matchedMediaIds={matchedMediaIds}
-          spoilerHiddenIds={spoilerHiddenIds}
+      {activeView === 'watchlist' ? (
+        <WatchlistView
           stats={progressStats}
-          onSelectMedia={handleSelectCard}
-          onOpenProgress={() => setProgressOpen(true)}
+          orderedMediaIds={orderedMediaIds}
+          spoilerHiddenIds={spoilerHiddenIds}
+          onOpenDetails={(id) => setSelectedMediaId(id)}
+          onJumpToTimeline={(id) => {
+            setActiveView('timeline');
+            requestAnimationFrame(() => handleJumpToMedia(id));
+          }}
           onOpenShare={() => setShareModalOpen(true)}
+          onOpenPlanner={() => setProgressOpen(true)}
         />
       ) : (
-        <TimelineCanvas
-          viewportRef={viewportRef}
-          layout={layout}
-          matchedMediaIds={stepperMatches.length > 0 ? new Set(stepperMatches) : matchedMediaIds}
-          hasSearchOrFilter={hasSearchOrFilter || stepperMatches.length > 0}
-          selectedMediaId={selectedMediaId ?? activeStepperMediaId}
-          pulseMediaId={pulseMediaId}
-          hoveredMediaId={hoveredMediaId}
-          highlightedEventIds={highlightedEventIds}
-          focusedMediaIds={enrichedFocusedMediaIds}
-          watchedSet={watchedSet}
-          spoilerHiddenIds={spoilerHiddenIds}
-          journeyPath={characterJourneyPath}
-          onSelectMedia={handleSelectCard}
-          onToggleWatched={toggleWatched}
-          onHoverMedia={(id) => setHoveredMediaId(id)}
-          onJumpToX={(x) => smoothScrollTo(x)}
-          onScrollChange={(left, width) => setScrollState({ left, width })}
-          overviewBoldLines={overviewBoldLines}
-          overviewBoldPrereqs={overviewBoldPrereqs}
-        />
+        <>
+          {!isMobileView && (
+            <EraJumpStrip
+              activeEraId={activeEraId}
+              onJumpEra={handleJumpEra}
+              matchCount={matchedMediaIds.size}
+              totalCount={mediaRows.length}
+              hasActiveQuery={hasSearchOrFilter}
+              activeCharacterEventCount={activeCharacterEvents.length}
+            />
+          )}
+
+          {isMobileView ? (
+            <MobileTimelineList
+              mediaRows={mediaRows}
+              matchedMediaIds={matchedMediaIds}
+              spoilerHiddenIds={spoilerHiddenIds}
+              stats={progressStats}
+              onSelectMedia={handleSelectCard}
+              onOpenProgress={() => setProgressOpen(true)}
+              onOpenShare={() => setShareModalOpen(true)}
+            />
+          ) : (
+            <TimelineCanvas
+              viewportRef={viewportRef}
+              layout={layout}
+              matchedMediaIds={stepperMatches.length > 0 ? new Set(stepperMatches) : matchedMediaIds}
+              hasSearchOrFilter={hasSearchOrFilter || stepperMatches.length > 0}
+              selectedMediaId={selectedMediaId ?? activeStepperMediaId}
+              pulseMediaId={pulseMediaId}
+              hoveredMediaId={hoveredMediaId}
+              highlightedEventIds={highlightedEventIds}
+              focusedMediaIds={enrichedFocusedMediaIds}
+              watchedSet={watchedSet}
+              spoilerHiddenIds={spoilerHiddenIds}
+              journeyPath={characterJourneyPath}
+              onSelectMedia={handleSelectCard}
+              onToggleWatched={toggleWatched}
+              onHoverMedia={(id) => setHoveredMediaId(id)}
+              onJumpToX={(x) => smoothScrollTo(x)}
+              onScrollChange={(left, width) => setScrollState({ left, width })}
+              overviewBoldLines={overviewBoldLines}
+              overviewBoldPrereqs={overviewBoldPrereqs}
+            />
+          )}
+        </>
       )}
 
       {focusMapMediaId && (
@@ -720,7 +740,7 @@ export default function App() {
         />
       )}
 
-      <CornerLegend />
+      {activeView === 'timeline' && <CornerLegend />}
 
       <CommandPalette
         isOpen={isPaletteOpen}

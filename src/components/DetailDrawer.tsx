@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ArrowRight, Check, Clock, EyeOff, X } from 'lucide-react';
+import { ArrowRight, Bookmark, Check, Clock, EyeOff, Heart, Star, X } from 'lucide-react';
 import { eventsByCharacter, eventsByMedia, mediaById, mediaRows, prereqsByMedia } from '../data/loadData';
 import { formatDuration, getMediaRuntime } from '../data/runtimes';
 import {
@@ -29,12 +29,26 @@ export function DetailDrawer({ mediaId, onClose, onJumpToMedia, onJumpToEarth }:
     activeCharacter,
     setActiveCharacter,
     watchedIds,
+    queueIds,
+    favoriteIds,
+    ratings,
+    notes,
+    watchedDates,
     toggleWatched,
+    toggleQueue,
+    toggleFavorite,
+    setRating,
+    setNote,
     spoilerCutoffId,
     setSpoilerCutoffId,
   } = useTimelineStore();
   const media = mediaId ? mediaById.get(mediaId) ?? null : null;
   const isWatched = media ? watchedIds.includes(media.id) : false;
+  const isQueued = media ? queueIds.includes(media.id) : false;
+  const isFav = media ? favoriteIds.includes(media.id) : false;
+  const rating = media ? ratings[media.id] ?? 0 : 0;
+  const noteText = media ? notes[media.id] ?? '' : '';
+  const watchedDate = media ? watchedDates[media.id] : undefined;
   const isSpoilerCutoff = media ? spoilerCutoffId === media.id : false;
   const events = media ? eventsByMedia.get(media.id) ?? [] : [];
   const prereq = media ? prereqsByMedia.get(media.id) ?? null : null;
@@ -133,15 +147,64 @@ export function DetailDrawer({ mediaId, onClose, onJumpToMedia, onJumpToEarth }:
                   </button>
                   <button
                     type="button"
+                    className={`drawer-spoiler-btn ${isQueued ? 'is-queued' : ''}`}
+                    onClick={() => toggleQueue(media.id)}
+                    title="Save to Watchlist Queue"
+                  >
+                    <Bookmark size={12} fill={isQueued ? 'currentColor' : 'none'} />
+                    <span>{isQueued ? 'Queued' : 'Queue'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`drawer-spoiler-btn ${isFav ? 'is-fav' : ''}`}
+                    onClick={() => toggleFavorite(media.id)}
+                    title="Favorite this title"
+                  >
+                    <Heart size={12} fill={isFav ? 'currentColor' : 'none'} />
+                  </button>
+                  <button
+                    type="button"
                     className={`drawer-spoiler-btn ${isSpoilerCutoff ? 'is-active' : ''}`}
                     onClick={() => setSpoilerCutoffId(isSpoilerCutoff ? null : media.id)}
                     title="Hide titles after this in Spoiler-Free Mode"
                   >
                     <EyeOff size={12} />
-                    <span>{isSpoilerCutoff ? 'Cutoff Active' : 'Spoiler Cutoff'}</span>
                   </button>
                 </div>
+
+                {/* Letterboxd-style personal rating */}
+                <div className="drawer-rating-row">
+                  <span className="drawer-rating-label">Your rating</span>
+                  <div className="drawer-stars">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button
+                        key={star}
+                        type="button"
+                        className={`wl-star-btn ${rating >= star ? 'is-filled' : ''}`}
+                        onClick={() => setRating(media.id, star)}
+                        aria-label={`Rate ${star} stars`}
+                      >
+                        <Star size={14} fill={rating >= star ? 'currentColor' : 'none'} />
+                      </button>
+                    ))}
+                  </div>
+                  {watchedDate && (
+                    <span className="drawer-watched-date">Watched {watchedDate}</span>
+                  )}
+                </div>
               </div>
+            </div>
+
+            {/* Personal Diary Note */}
+            <div className="drawer-section">
+              <h3 className="drawer-section-title">Personal Note / Review</h3>
+              <textarea
+                className="drawer-note-input"
+                rows={3}
+                placeholder="Write a quick thought, favorite scene, or reminder..."
+                value={noteText}
+                onChange={(e) => setNote(media.id, e.target.value)}
+              />
             </div>
 
             {/* Metadata Grid */}

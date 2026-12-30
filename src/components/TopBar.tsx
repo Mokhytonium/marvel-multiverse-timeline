@@ -6,6 +6,8 @@ import {
   Eye,
   EyeOff,
   HelpCircle,
+  LayoutGrid,
+  Map as MapIcon,
   Maximize2,
   Minimize2,
   Moon,
@@ -50,6 +52,8 @@ export function TopBar({
   onSearchStep,
 }: TopBarProps) {
   const {
+    activeView,
+    setActiveView,
     searchQuery,
     setSearchQuery,
     filters,
@@ -117,13 +121,38 @@ export function TopBar({
             <circle cx="12" cy="11" r="1.5" fill="#18181B" />
           </svg>
         </span>
-        <h1 className="brand-title">Marvel Multiverse Timeline</h1>
+        <h1 className="brand-title">Marvel Multiverse</h1>
+        <div className="view-switcher" role="tablist" aria-label="Primary view">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeView === 'watchlist'}
+            className={`view-switch-btn ${activeView === 'watchlist' ? 'is-active' : ''}`}
+            onClick={() => setActiveView('watchlist')}
+          >
+            <LayoutGrid size={12} />
+            <span>Watchlist</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeView === 'timeline'}
+            className={`view-switch-btn ${activeView === 'timeline' ? 'is-active' : ''}`}
+            onClick={() => setActiveView('timeline')}
+          >
+            <MapIcon size={12} />
+            <span>Timeline</span>
+          </button>
+        </div>
         <span className="brand-meta">
           {totalMedia} titles · {totalEvents} jumps
         </span>
       </div>
 
       <div className="topbar-controls">
+        {/* Timeline-specific controls shown cleanly only in Timeline view */}
+        {activeView === 'timeline' && (
+          <>
         {/* Search titles & travelers */}
         <div className="search-wrap" role="search">
           <Search className="search-icon" size={14} strokeWidth={1.8} />
@@ -390,6 +419,34 @@ export function TopBar({
         >
           <RotateCcw size={14} strokeWidth={1.8} />
         </button>
+          </>
+        )}
+
+        {/* Watchlist-mode compact progress button */}
+        {activeView === 'watchlist' && (
+          <button
+            type="button"
+            className={`tb-btn tb-progress-pill ${watchedCount > 0 ? 'has-progress' : ''}`}
+            onClick={() => setProgressOpen(true)}
+            title="Open Smart Watch-Order & Breakdown"
+          >
+            <CheckCircle2 size={13} strokeWidth={2} />
+            <span>{watchedPct}%</span>
+            <span className="tb-progress-frac">{watchedCount}/{totalMedia}</span>
+          </button>
+        )}
+
+        {activeView === 'watchlist' && (
+          <button
+            type="button"
+            className="tb-btn tb-btn-icon"
+            onClick={toggleTheme}
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            aria-label="Toggle color theme"
+          >
+            {theme === 'dark' ? <Sun size={14} strokeWidth={1.8} /> : <Moon size={14} strokeWidth={1.8} />}
+          </button>
+        )}
 
         {/* Tiny ? Legend popover (collapsed by default) */}
         <div className="popover-anchor" ref={legendRef}>
