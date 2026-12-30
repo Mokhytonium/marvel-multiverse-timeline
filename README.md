@@ -27,8 +27,8 @@ https://github.com/user-attachments/assets/97e35a99-fa7c-441a-a123-875e61398162
 
 ## Screenshots
 
-### Watchlist — Light Mode (Poster Grid & Up Next)
-![Primary Watchlist view in Swiss light mode with editorial progress header, Up Next rail, filters, and 2:3 poster grid](img/watchlist-light.png)
+### Watchlist — Light Mode (Poster Grid & Smart Recommendations)
+![Primary Watchlist view in Swiss light mode with editorial progress header, Smart Hybrid Recommendations, CSV backup, notification bell, and 2:3 poster grid](img/watchlist-light.png)
 
 ### Watchlist — List / Diary View
 ![Watchlist compact list view with inline 1-5 star ratings, watched dates, runtimes, and quick actions](img/watchlist-list-view.png)
@@ -52,10 +52,12 @@ https://github.com/user-attachments/assets/97e35a99-fa7c-441a-a123-875e61398162
 
 ### 0. Watchlist-First Tracker (Default View)
 - **Editorial Swiss header:** Flat monochrome progress readout (`%`, watched count, hours watched/total, average rating, queued, saved) with a razor-thin `2px` progress rail.
+- **Smart Hybrid Recommendations (`Recommended for you`):** Personalized, explainable picks ranked from your **watched history**, **watched dates**, **queue**, **favorites**, and **1–5★ ratings** (including negative weight for low ratings), combining TF-IDF character similarity, attribute affinity, sequel continuation, queue-unlock boosts, and MMR diversity — with a persistent **`More`** button that keeps your spot across tab switches.
+- **Rating Reminders & Notification Bell:** Inline **`ToastBar`** prompts let you rate newly watched titles immediately, while the persistent top-bar **`NotificationBell`** tracks unrated watched titles and unlocked queued items with an unread badge.
+- **Full CSV Export & Import:** One-click **`Export CSV`** / **`Import CSV`** backup of all 122 titles (watched status, watched dates, queue, favorites, ratings, and personal notes) powered by PapaParse.
 - **Poster Grid & List views:** Toggle between a crisp `2:3` poster grid and a compact diary list with inline 1–5 star ratings.
 - **3-status local tracking:** Mark titles as **Watched**, add to **Queue**, or **Save** (favorite), plus automatic watched-date logging and personal notes/reviews in the detail drawer — all persisted locally in `localStorage`.
-- **Up Next rail:** Automatically surfaces unwatched titles whose prerequisites are satisfied.
-- **Search, filter & sort:** Filter by Saga, Type, or Earth; sort by Story Order, Release Year, Rating, Runtime, or A–Z; bulk-mark or clear visible items; and export/import local `JSON` backups.
+- **Search, filter & sort:** Filter by Saga, Type, or Earth; sort by Story Order, Release Year, Rating, Runtime, or A–Z.
 - **Seamless Timeline switch:** Jump from any watchlist title straight to its exact spot on the 2D multiverse timeline.
 
 ### 1. Pure Horizontal-Only Swimlane Canvas
@@ -195,10 +197,14 @@ npm run validate  # Run schema, foreign-key, travel flag, and poster integrity c
     │   └── loadData.ts           # CSV loader, normalizer, and relational lookup maps
     ├── lib/
     │   ├── format.ts             # Display formatters for Earths, years, sagas, titles
+    │   ├── recommender.ts        # Hybrid recommendation engine (TF-IDF, affinity, MMR)
+    │   ├── watchlistCsv.ts       # Full 122-title CSV export/import backup
     │   └── timelineLayout.ts     # Adaptive 2D swimlane layout & strict SVG arc routing
     └── components/
-        ├── WatchlistView.tsx     # Primary local-first Watchlist (Grid/List, ratings, Queue, Up Next)
-        ├── TopBar.tsx            # Sticky header with Watchlist | Timeline switcher & controls
+        ├── WatchlistView.tsx     # Primary local-first Watchlist (Grid/List, ratings, Queue, Recommendations)
+        ├── TopBar.tsx            # Sticky header with Watchlist | Timeline switcher, Bell & controls
+        ├── NotificationBell.tsx  # Persistent bell popover for unrated & queued reminders
+        ├── ToastBar.tsx          # Inline rating reminder & feedback toast bar
         ├── EraJumpStrip.tsx      # Quick era jump pills & active character chip
         ├── TimelineCanvas.tsx    # Sticky sidebar, ruler, Saga bands, lanes & tooltips
         ├── PosterCard.tsx        # Vertical / compact / circular overview dot modes
@@ -231,8 +237,9 @@ npm run validate  # Run schema, foreign-key, travel flag, and poster integrity c
 ## Architecture & Engineering Notes
 
 - **Why Pure HTML/CSS + SVG over WebGL:** Keeps initial load fast (~110 kB gzip), text razor-sharp at any DPI, and full DOM accessibility (`button`, `aria-label`, keyboard shortcuts).
-- **Local-First Watchlist (`src/store.ts`):** Persists watched status, queue, favorites, ratings, notes, watched dates, theme, and spoiler cutoff directly in `localStorage` with `JSON` export/import backup — zero backend and spotless URLs.
-- **DAG Prerequisite Engine (`src/lib/watchGraph.ts`):** Reverse BFS, Kahn's topological sort, critical path DP, and transitive reduction power the **Up Next** frontier and **Full Watch Chain** traversal.
+- **Local-First Watchlist (`src/store.ts`):** Persists watched status, queue, favorites, ratings, notes, watched dates, recommendation offset, theme, and spoiler cutoff directly in `localStorage` with full `CSV` export/import backup — zero backend and spotless URLs.
+- **Hybrid Recommendation Engine (`src/lib/recommender.ts`):** Combines weighted user signals (watched, ratings, queue, favorites), TF-IDF character similarity, sequel continuation, unlocks-queue boost, and MMR diversity with explainable one-line reasons.
+- **DAG Prerequisite Engine (`src/lib/watchGraph.ts`):** Reverse BFS, Kahn's topological sort, critical path DP, and transitive reduction power the **Recommended for you** readiness checks and **Full Watch Chain** traversal.
 - **Character Journey Splines (`src/lib/splines.ts`):** Converts discrete swimlane coordinates into smooth **Centripetal Catmull-Rom → Cubic Bézier** SVG curves.
 - **Light & Dark Themes:** Full CSS custom-property theming across the Watchlist, Timeline, Sidebar, Ruler, Drawers, and SVG arcs.
 
