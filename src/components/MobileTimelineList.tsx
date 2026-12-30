@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Check, Clock, EyeOff, Share2 } from 'lucide-react';
+import { Check, Clock, EyeOff } from 'lucide-react';
 import { formatDuration, getMediaRuntime } from '../data/runtimes';
 import type { MediaRow } from '../data/types';
 import { formatEarth, TYPE_LABELS } from '../lib/format';
@@ -14,7 +14,6 @@ interface MobileTimelineListProps {
   stats: ProgressStats;
   onSelectMedia: (mediaId: string) => void;
   onOpenProgress: () => void;
-  onOpenShare: () => void;
 }
 
 export function MobileTimelineList({
@@ -24,7 +23,6 @@ export function MobileTimelineList({
   stats,
   onSelectMedia,
   onOpenProgress,
-  onOpenShare,
 }: MobileTimelineListProps) {
   const { watchedIds, toggleWatched, orderMode } = useTimelineStore();
   const watchedSet = useMemo(() => new Set(watchedIds), [watchedIds]);
@@ -55,16 +53,8 @@ export function MobileTimelineList({
             />
           </div>
           <div className="mobile-progress-sub">
-            {stats.watchedCount} / {stats.totalCount} watched · Tap for Smart Watch-Order
+            {stats.watchedCount} / {stats.totalCount} watched · Tap for Watch Order
           </div>
-        </button>
-        <button
-          type="button"
-          className="mobile-share-icon"
-          onClick={onOpenShare}
-          aria-label="Open share card"
-        >
-          <Share2 size={16} />
         </button>
       </div>
 

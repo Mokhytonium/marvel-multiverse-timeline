@@ -12,7 +12,6 @@ import {
 import { CORE_EARTH_RAILS, SAGA_LABELS, TYPE_LABELS, formatEarth, formatShortTitle } from './lib/format';
 import { catmullRomToBezierPath } from './lib/splines';
 import { SIDEBAR_WIDTH, computeTimelineLayout, getAllMinorEarthIds } from './lib/timelineLayout';
-import { readInitialUrlState, syncUrlParams } from './lib/urlState';
 import { computeProgressStats } from './lib/watchGraph';
 import { countActiveFilters, useTimelineStore } from './store';
 import { CommandPalette } from './components/CommandPalette';
@@ -24,7 +23,6 @@ import { EraJumpStrip } from './components/EraJumpStrip';
 import { MobileTimelineList } from './components/MobileTimelineList';
 import { ProgressDashboard } from './components/ProgressDashboard';
 import { SearchStepper } from './components/SearchStepper';
-import { ShareCardModal } from './components/ShareCardModal';
 import { StoryTourOverlay } from './components/StoryTourOverlay';
 import { TimelineCanvas } from './components/TimelineCanvas';
 import { TopBar } from './components/TopBar';
@@ -89,61 +87,26 @@ export default function App() {
     setActiveCharacter,
     watchedIds,
     toggleWatched,
-    importWatched,
     orderMode,
-    setOrderMode,
     theme,
-    setTheme,
     spoilerCutoffId,
-    setSpoilerCutoffId,
     isProgressOpen,
     setProgressOpen,
-    isShareModalOpen,
-    setShareModalOpen,
     isTourActive,
     setTourActive,
   } = useTimelineStore();
 
-  const orderedMediaIds = useMemo(
-    () => [...mediaRows].sort((a, b) => a.chronological_order - b.chronological_order).map((m) => m.id),
-    [],
-  );
-
-  // Hydrate initial state from URL query params (?w=, ?media=, ?char=, ?focus=, ?order=, ?theme=, ?spoiler=)
+  // Keep browser URL spotless (no query params or share state)
   useEffect(() => {
-    const initialUrl = readInitialUrlState(orderedMediaIds);
-    if (initialUrl.watchedIds && initialUrl.watchedIds.size > 0) {
-      importWatched([...initialUrl.watchedIds]);
+    if (window.location.search) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.hash);
     }
-    if (initialUrl.order) setOrderMode(initialUrl.order);
-    if (initialUrl.theme) setTheme(initialUrl.theme);
-    if (initialUrl.spoilerId && mediaById.has(initialUrl.spoilerId)) {
-      setSpoilerCutoffId(initialUrl.spoilerId);
-    }
-    if (initialUrl.char) setActiveCharacter(initialUrl.char);
-    if (initialUrl.focusId && mediaById.has(initialUrl.focusId)) {
-      setFocusMapMediaId(initialUrl.focusId);
-    } else if (initialUrl.mediaId && mediaById.has(initialUrl.mediaId)) {
-      setSelectedMediaId(initialUrl.mediaId);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Apply light/dark theme attribute to root HTML element
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
-
-  // Keep shareable deep-link params in sync with current view state
-  useEffect(() => {
-    syncUrlParams({
-      media: selectedMediaId,
-      focus: focusMapMediaId,
-      char: activeCharacter,
-      order: orderMode === 'release' ? 'release' : null,
-      spoiler: spoilerCutoffId,
-    });
-  }, [selectedMediaId, focusMapMediaId, activeCharacter, orderMode, spoilerCutoffId]);
 
   const watchedSet = useMemo(() => new Set(watchedIds), [watchedIds]);
   const progressStats = useMemo(
@@ -630,14 +593,12 @@ export default function App() {
       {activeView === 'watchlist' ? (
         <WatchlistView
           stats={progressStats}
-          orderedMediaIds={orderedMediaIds}
           spoilerHiddenIds={spoilerHiddenIds}
           onOpenDetails={(id) => setSelectedMediaId(id)}
           onJumpToTimeline={(id) => {
             setActiveView('timeline');
             requestAnimationFrame(() => handleJumpToMedia(id));
           }}
-          onOpenShare={() => setShareModalOpen(true)}
           onOpenPlanner={() => setProgressOpen(true)}
         />
       ) : (
@@ -661,7 +622,6 @@ export default function App() {
               stats={progressStats}
               onSelectMedia={handleSelectCard}
               onOpenProgress={() => setProgressOpen(true)}
-              onOpenShare={() => setShareModalOpen(true)}
             />
           ) : (
             <TimelineCanvas
@@ -764,21 +724,8 @@ export default function App() {
       {isProgressOpen && (
         <ProgressDashboard
           stats={progressStats}
-          orderedMediaIds={orderedMediaIds}
           onClose={() => setProgressOpen(false)}
           onJumpToMedia={handleJumpToMedia}
-          onOpenShare={() => {
-            setProgressOpen(false);
-            setShareModalOpen(true);
-          }}
-        />
-      )}
-
-      {isShareModalOpen && (
-        <ShareCardModal
-          stats={progressStats}
-          orderedMediaIds={orderedMediaIds}
-          onClose={() => setShareModalOpen(false)}
         />
       )}
 

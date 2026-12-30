@@ -1,8 +1,8 @@
 import { create } from 'zustand';
 import type { CanonKey, MediaType, SagaKey, TravelFilter } from './data/types';
 import type { OrderMode } from './lib/watchGraph';
-import type { ThemeMode } from './lib/urlState';
 
+export type ThemeMode = 'light' | 'dark';
 export type AppViewMode = 'watchlist' | 'timeline';
 
 export interface FilterState {
@@ -124,7 +124,6 @@ interface TimelineStore {
   theme: ThemeMode;
   spoilerCutoffId: string | null;
   isProgressOpen: boolean;
-  isShareModalOpen: boolean;
   isTourActive: boolean;
 
   setActiveView: (view: AppViewMode) => void;
@@ -158,7 +157,6 @@ interface TimelineStore {
   toggleTheme: () => void;
   setSpoilerCutoffId: (id: string | null) => void;
   setProgressOpen: (open: boolean) => void;
-  setShareModalOpen: (open: boolean) => void;
   setTourActive: (active: boolean) => void;
   resetAll: () => void;
 }
@@ -205,7 +203,6 @@ export const useTimelineStore = create<TimelineStore>((set, get) => {
     theme: initial.theme,
     spoilerCutoffId: initial.spoilerCutoffId,
     isProgressOpen: false,
-    isShareModalOpen: false,
     isTourActive: false,
 
     setActiveView: (activeView) =>
@@ -376,7 +373,6 @@ export const useTimelineStore = create<TimelineStore>((set, get) => {
         isFiltersOpen: isProgressOpen ? false : s.isFiltersOpen,
         isLegendOpen: isProgressOpen ? false : s.isLegendOpen,
       })),
-    setShareModalOpen: (isShareModalOpen) => set({ isShareModalOpen }),
     setTourActive: (isTourActive) => set({ isTourActive }),
 
     resetAll: () =>

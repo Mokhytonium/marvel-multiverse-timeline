@@ -3,15 +3,13 @@ import {
   Bookmark,
   Check,
   Clock,
-  Copy,
   Download,
   Heart,
   LayoutGrid,
   List,
+  ListOrdered,
   Map,
   Search,
-  Share2,
-  Sparkles,
   Star,
   Trash2,
   Upload,
@@ -20,18 +18,15 @@ import {
 import { mediaRows, prereqsByMedia } from '../data/loadData';
 import { formatDuration, formatHoursShort, getMediaRuntime } from '../data/runtimes';
 import { formatEarth, SAGA_LABELS, TYPE_LABELS } from '../lib/format';
-import { buildShareUrl } from '../lib/urlState';
 import { getNextReadyTitles, type ProgressStats } from '../lib/watchGraph';
 import { PosterImage } from './PosterCard';
 import { useTimelineStore } from '../store';
 
 interface WatchlistViewProps {
   stats: ProgressStats;
-  orderedMediaIds: string[];
   spoilerHiddenIds: Set<string>;
   onOpenDetails: (mediaId: string) => void;
   onJumpToTimeline: (mediaId: string) => void;
-  onOpenShare: () => void;
   onOpenPlanner: () => void;
 }
 
@@ -41,11 +36,9 @@ type DisplayMode = 'grid' | 'list';
 
 export function WatchlistView({
   stats,
-  orderedMediaIds,
   spoilerHiddenIds,
   onOpenDetails,
   onJumpToTimeline,
-  onOpenShare,
   onOpenPlanner,
 }: WatchlistViewProps) {
   const {
@@ -56,7 +49,6 @@ export function WatchlistView({
     notes,
     watchedDates,
     orderMode,
-    spoilerCutoffId,
     toggleWatched,
     toggleQueue,
     toggleFavorite,
@@ -74,7 +66,6 @@ export function WatchlistView({
   const [earthFilter, setEarthFilter] = useState('all');
   const [sortKey, setSortKey] = useState<SortKey>(orderMode);
   const [displayMode, setDisplayMode] = useState<DisplayMode>('grid');
-  const [copiedLink, setCopiedLink] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const watchedSet = useMemo(() => new Set(watchedIds), [watchedIds]);
@@ -92,7 +83,7 @@ export function WatchlistView({
     : '—';
 
   const upNext = useMemo(
-    () => getNextReadyTitles(watchedSet, mediaRows, prereqsByMedia, orderMode).slice(0, 6),
+    () => getNextReadyTitles(watchedSet, mediaRows, prereqsByMedia, orderMode).slice(0, 5),
     [watchedSet, orderMode],
   );
 
@@ -128,26 +119,10 @@ export function WatchlistView({
   const allShownWatched =
     filteredItems.length > 0 && filteredItems.every((m) => watchedSet.has(m.id));
 
-  const handleCopyLink = async () => {
-    const url = buildShareUrl({
-      watchedIds,
-      orderedMediaIds,
-      order: orderMode,
-      spoilerId: spoilerCutoffId,
-    });
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopiedLink(true);
-      setTimeout(() => setCopiedLink(false), 1800);
-    } catch {
-      // ignore
-    }
-  };
-
   const handleExport = () => {
     const payload = {
       app: 'marvel-multiverse-timeline',
-      version: 2,
+      version: 3,
       exportedAt: new Date().toISOString(),
       watchedIds,
       queueIds,
@@ -160,7 +135,7 @@ export function WatchlistView({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `marvel-watchlist-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `marvel-watchlist-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -181,100 +156,85 @@ export function WatchlistView({
     e.target.value = '';
   };
 
-  // Ring math
-  const r = 36;
-  const c = 2 * Math.PI * r;
-  const dashOffset = c - (c * stats.pct) / 100;
-
   return (
     <main className="wl-shell">
       <div className="wl-container">
-        {/* Hero Progress Dashboard (Trakt + Letterboxd inspired) */}
-        <section className="wl-hero">
-          <div className="wl-hero-left">
-            <svg className="wl-ring" viewBox="0 0 88 88" aria-hidden="true">
-              <circle cx="44" cy="44" r={r} fill="none" stroke="var(--border)" strokeWidth="7.5" />
-              <circle
-                cx="44"
-                cy="44"
-                r={r}
-                fill="none"
-                stroke={stats.rank.accent}
-                strokeWidth="7.5"
-                strokeLinecap="round"
-                strokeDasharray={c}
-                strokeDashoffset={dashOffset}
-                transform="rotate(-90 44 44)"
-                style={{ transition: 'stroke-dashoffset 0.35s ease' }}
+        {/* Flat Swiss Editorial Header — zero bubbly SaaS card, zero neon CTAs */}
+        <header className="wl-editorial-head">
+          <div className="wl-head-row">
+            <div className="wl-head-main">
+              <div className="wl-head-title-line">
+                <h2 className="wl-editorial-title">Watchlist</h2>
+                <span className="wl-head-pct">{stats.pct}%</span>
+              </div>
+              <div className="wl-head-metrics">
+                <span>
+                  <strong>{stats.watchedCount}</strong> / {stats.totalCount} watched
+                </span>
+                <span className="wl-metric-sep" />
+                <span>
+                  <strong>{formatHoursShort(stats.watchedMinutes)}</strong> / {formatHoursShort(stats.totalMinutes)}
+                </span>
+                <span className="wl-metric-sep" />
+                <span>
+                  <strong>{avgRating}</strong> avg rating
+                </span>
+                <span className="wl-metric-sep" />
+                <span>
+                  <strong>{queueIds.length}</strong> queued
+                </span>
+                <span className="wl-metric-sep" />
+                <span>
+                  <strong>{favoriteIds.length}</strong> saved
+                </span>
+              </div>
+            </div>
+
+            <div className="wl-head-actions">
+              <button type="button" className="wl-quiet-btn" onClick={onOpenPlanner}>
+                <ListOrdered size={13} strokeWidth={1.8} />
+                <span>Watch Order</span>
+              </button>
+              <button
+                type="button"
+                className="wl-quiet-icon-btn"
+                onClick={handleExport}
+                title="Export local backup (JSON)"
+                aria-label="Export local backup"
+              >
+                <Download size={13} strokeWidth={1.8} />
+              </button>
+              <button
+                type="button"
+                className="wl-quiet-icon-btn"
+                onClick={() => fileInputRef.current?.click()}
+                title="Import local backup (JSON)"
+                aria-label="Import local backup"
+              >
+                <Upload size={13} strokeWidth={1.8} />
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="application/json"
+                style={{ display: 'none' }}
+                onChange={handleImport}
               />
-              <text x="44" y="49" textAnchor="middle" className="wl-ring-text">
-                {stats.pct}%
-              </text>
-            </svg>
-            <div className="wl-hero-meta">
-              <div className="wl-rank-row">
-                <span className="rank-pill" style={{ background: stats.rank.accent }}>
-                  {stats.rank.label}
-                </span>
-                <span className="wl-hero-sub">
-                  {stats.watchedCount} of {stats.totalCount} watched
-                </span>
-              </div>
-              <h2 className="wl-hero-title">My Marvel Watchlist</h2>
-              <div className="wl-hero-stats">
-                <span><strong>{formatHoursShort(stats.watchedMinutes)}</strong> watched</span>
-                <span>·</span>
-                <span><strong>{formatHoursShort(stats.remainingMinutes)}</strong> left</span>
-                <span>·</span>
-                <span><strong>{avgRating}</strong> avg ★</span>
-                <span>·</span>
-                <span><strong>{queueIds.length}</strong> queued</span>
-                <span>·</span>
-                <span><strong>{favoriteIds.length}</strong> ♥</span>
-              </div>
             </div>
           </div>
 
-          <div className="wl-hero-actions">
-            <button type="button" className="btn-primary-sm" onClick={onOpenShare}>
-              <Share2 size={13} />
-              <span>Share Card</span>
-            </button>
-            <button type="button" className="btn-secondary-sm" onClick={onOpenPlanner}>
-              <Sparkles size={13} />
-              <span>Smart Order</span>
-            </button>
-            <button type="button" className="btn-secondary-sm" onClick={handleCopyLink}>
-              {copiedLink ? <Check size={13} /> : <Copy size={13} />}
-              <span>{copiedLink ? 'Copied' : 'Copy Link'}</span>
-            </button>
-            <button type="button" className="btn-secondary-sm" onClick={handleExport} title="Export JSON backup">
-              <Download size={13} />
-            </button>
-            <button
-              type="button"
-              className="btn-secondary-sm"
-              onClick={() => fileInputRef.current?.click()}
-              title="Import JSON backup"
-            >
-              <Upload size={13} />
-            </button>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="application/json"
-              style={{ display: 'none' }}
-              onChange={handleImport}
-            />
+          {/* Ultra-thin 2px Swiss hairline progress rail */}
+          <div className="wl-hairline-progress" role="progressbar" aria-valuenow={stats.pct} aria-valuemin={0} aria-valuemax={100}>
+            <div className="wl-hairline-fill" style={{ width: `${stats.pct}%` }} />
           </div>
-        </section>
+        </header>
 
-        {/* Up Next Strip (Trakt-style) */}
+        {/* Quiet Up Next Rail */}
         {upNext.length > 0 && (
           <section className="wl-upnext">
             <div className="wl-section-head">
-              <h3>Up Next</h3>
-              <span>Ready to watch with zero missing prerequisites</span>
+              <h3>Up next</h3>
+              <span>Prerequisites satisfied</span>
             </div>
             <div className="wl-upnext-row">
               {upNext.map((m) => (
@@ -295,7 +255,7 @@ export function WatchlistView({
                       {m.title}
                     </button>
                     <div className="wl-upnext-meta">
-                      {m.release_year} · {formatDuration(getMediaRuntime(m))} · {formatEarth(m.primary_earth)}
+                      {m.release_year} · {formatDuration(getMediaRuntime(m))}
                     </div>
                     <div className="wl-upnext-btns">
                       <button
@@ -303,8 +263,8 @@ export function WatchlistView({
                         className="wl-mini-btn is-watch"
                         onClick={() => toggleWatched(m.id)}
                       >
-                        <Check size={11} strokeWidth={2.8} />
-                        <span>Watched</span>
+                        <Check size={10} strokeWidth={2.5} />
+                        <span>Mark</span>
                       </button>
                       <button
                         type="button"
@@ -312,8 +272,8 @@ export function WatchlistView({
                         onClick={() => onJumpToTimeline(m.id)}
                         title="Locate on Timeline"
                       >
-                        <Map size={11} />
-                        <span>Map</span>
+                        <Map size={10} strokeWidth={1.8} />
+                        <span>Timeline</span>
                       </button>
                     </div>
                   </div>
@@ -323,16 +283,16 @@ export function WatchlistView({
           </section>
         )}
 
-        {/* Filter Tabs + Search + Sort + Grid/List */}
+        {/* Filter Tabs + Toolbar */}
         <section className="wl-controls">
           <div className="wl-tabs" role="tablist">
             {([
-              ['all', `All (${mediaRows.length})`],
-              ['unwatched', `Unwatched (${mediaRows.length - stats.watchedCount})`],
-              ['watched', `Watched (${stats.watchedCount})`],
-              ['queue', `Queue (${queueIds.length})`],
-              ['favorites', `Favorites (${favoriteIds.length})`],
-            ] as [StatusTab, string][]).map(([key, label]) => (
+              ['all', 'All', mediaRows.length],
+              ['unwatched', 'Unwatched', mediaRows.length - stats.watchedCount],
+              ['watched', 'Watched', stats.watchedCount],
+              ['queue', 'Queue', queueIds.length],
+              ['favorites', 'Saved', favoriteIds.length],
+            ] as [StatusTab, string, number][]).map(([key, label, count]) => (
               <button
                 key={key}
                 type="button"
@@ -341,54 +301,55 @@ export function WatchlistView({
                 className={`wl-tab ${tab === key ? 'is-active' : ''}`}
                 onClick={() => setTab(key)}
               >
-                {label}
+                <span>{label}</span>
+                <span className="wl-tab-count">{count}</span>
               </button>
             ))}
           </div>
 
           <div className="wl-toolbar">
             <div className="cl-search wl-search">
-              <Search size={14} className="cl-search-icon" />
+              <Search size={13} className="cl-search-icon" />
               <input
                 type="text"
-                placeholder="Search title, year, or Earth..."
+                placeholder="Filter by title, year, or Earth"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
               {query && (
                 <button type="button" className="cl-search-clear" onClick={() => setQuery('')}>
-                  <X size={13} />
+                  <X size={12} />
                 </button>
               )}
             </div>
 
             <select className="filter-select wl-select" value={sagaFilter} onChange={(e) => setSagaFilter(e.target.value)}>
-              <option value="all">All Sagas</option>
+              <option value="all">All sagas</option>
               {Object.entries(SAGA_LABELS).map(([k, label]) => (
                 <option key={k} value={k}>{label}</option>
               ))}
             </select>
 
             <select className="filter-select wl-select" value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
-              <option value="all">All Types</option>
+              <option value="all">All types</option>
               {Object.entries(TYPE_LABELS).map(([k, label]) => (
                 <option key={k} value={k}>{label}</option>
               ))}
             </select>
 
             <select className="filter-select wl-select" value={earthFilter} onChange={(e) => setEarthFilter(e.target.value)}>
-              <option value="all">All Earths</option>
+              <option value="all">All realities</option>
               {allEarths.map((e) => (
                 <option key={e} value={e}>{formatEarth(e)}</option>
               ))}
             </select>
 
             <select className="filter-select wl-select" value={sortKey} onChange={(e) => setSortKey(e.target.value as SortKey)}>
-              <option value="chronological">Sort: Story Order</option>
-              <option value="release">Sort: Release Year</option>
-              <option value="rating">Sort: My Rating</option>
-              <option value="runtime">Sort: Shortest</option>
-              <option value="title">Sort: A–Z</option>
+              <option value="chronological">Story order</option>
+              <option value="release">Release year</option>
+              <option value="rating">Your rating</option>
+              <option value="runtime">Shortest first</option>
+              <option value="title">A–Z</option>
             </select>
 
             <div className="wl-view-toggle">
@@ -396,19 +357,19 @@ export function WatchlistView({
                 type="button"
                 className={`wl-icon-btn ${displayMode === 'grid' ? 'is-active' : ''}`}
                 onClick={() => setDisplayMode('grid')}
-                title="Poster Grid"
-                aria-label="Poster Grid"
+                title="Grid view"
+                aria-label="Grid view"
               >
-                <LayoutGrid size={14} />
+                <LayoutGrid size={13} strokeWidth={1.8} />
               </button>
               <button
                 type="button"
                 className={`wl-icon-btn ${displayMode === 'list' ? 'is-active' : ''}`}
                 onClick={() => setDisplayMode('list')}
-                title="List View"
-                aria-label="List View"
+                title="List view"
+                aria-label="List view"
               >
-                <List size={14} />
+                <List size={13} strokeWidth={1.8} />
               </button>
             </div>
 
@@ -427,13 +388,13 @@ export function WatchlistView({
 
             {stats.watchedCount > 0 && (
               <button type="button" className="mini-action-btn danger" onClick={clearWatched} title="Reset watched list">
-                <Trash2 size={12} />
+                <Trash2 size={11} strokeWidth={1.8} />
               </button>
             )}
           </div>
         </section>
 
-        {/* Poster Grid (Letterboxd style) */}
+        {/* Poster Grid */}
         {displayMode === 'grid' ? (
           filteredItems.length === 0 ? (
             <div className="planner-empty">No titles match these filters.</div>
@@ -465,19 +426,17 @@ export function WatchlistView({
                     >
                       <PosterImage media={m} />
 
-                      {/* Status ribbon corner */}
                       {isWatched && (
                         <span className="wl-corner-check" title="Watched">
-                          <Check size={12} strokeWidth={3} />
+                          <Check size={11} strokeWidth={2.8} />
                         </span>
                       )}
                       {isFav && (
-                        <span className="wl-corner-fav" title="Favorite">
-                          <Heart size={11} fill="currentColor" />
+                        <span className="wl-corner-fav" title="Saved">
+                          <Heart size={10} fill="currentColor" />
                         </span>
                       )}
 
-                      {/* Hover Quick Actions Bar */}
                       <div className="wl-hover-bar" onClick={(e) => e.stopPropagation()}>
                         <button
                           type="button"
@@ -485,7 +444,7 @@ export function WatchlistView({
                           onClick={() => toggleWatched(m.id)}
                           title={isWatched ? 'Mark unwatched' : 'Mark watched'}
                         >
-                          <Check size={13} strokeWidth={2.6} />
+                          <Check size={12} strokeWidth={2.4} />
                         </button>
                         <button
                           type="button"
@@ -493,23 +452,23 @@ export function WatchlistView({
                           onClick={() => toggleQueue(m.id)}
                           title={isQueued ? 'Remove from Queue' : 'Add to Queue'}
                         >
-                          <Bookmark size={12} fill={isQueued ? 'currentColor' : 'none'} />
+                          <Bookmark size={11} fill={isQueued ? 'currentColor' : 'none'} />
                         </button>
                         <button
                           type="button"
                           className={`wl-action-dot ${isFav ? 'is-fav' : ''}`}
                           onClick={() => toggleFavorite(m.id)}
-                          title={isFav ? 'Unfavorite' : 'Favorite'}
+                          title={isFav ? 'Remove from Saved' : 'Save'}
                         >
-                          <Heart size={12} fill={isFav ? 'currentColor' : 'none'} />
+                          <Heart size={11} fill={isFav ? 'currentColor' : 'none'} />
                         </button>
                         <button
                           type="button"
                           className="wl-action-dot"
                           onClick={() => onJumpToTimeline(m.id)}
-                          title="View on Timeline"
+                          title="Locate on Timeline"
                         >
-                          <Map size={12} />
+                          <Map size={11} />
                         </button>
                       </div>
                     </div>
@@ -540,7 +499,6 @@ export function WatchlistView({
             </section>
           )
         ) : (
-          /* List View (IMDb / Letterboxd diary style) */
           <section className="wl-table">
             {filteredItems.map((m) => {
               const isWatched = watchedSet.has(m.id);
@@ -556,7 +514,7 @@ export function WatchlistView({
                     onClick={() => toggleWatched(m.id)}
                     aria-label={isWatched ? `Mark ${m.title} unwatched` : `Mark ${m.title} watched`}
                   >
-                    {isWatched && <Check size={12} strokeWidth={2.8} />}
+                    {isWatched && <Check size={11} strokeWidth={2.8} />}
                   </button>
 
                   <button type="button" className="wl-row-thumb" onClick={() => onOpenDetails(m.id)}>
@@ -568,7 +526,7 @@ export function WatchlistView({
                     <span className="wl-row-sub">
                       {m.release_year} · {formatEarth(m.primary_earth)} · {TYPE_LABELS[m.type]} ·{' '}
                       <Clock size={10} style={{ verticalAlign: '-1px' }} /> {formatDuration(getMediaRuntime(m))}
-                      {watchedDates[m.id] ? ` · Watched ${watchedDates[m.id]}` : ''}
+                      {watchedDates[m.id] ? ` · ${watchedDates[m.id]}` : ''}
                     </span>
                   </button>
 
@@ -599,7 +557,7 @@ export function WatchlistView({
                       type="button"
                       className={`wl-icon-btn ${isFav ? 'is-fav' : ''}`}
                       onClick={() => toggleFavorite(m.id)}
-                      title="Toggle Favorite"
+                      title="Toggle Saved"
                     >
                       <Heart size={13} fill={isFav ? 'currentColor' : 'none'} />
                     </button>
@@ -607,7 +565,7 @@ export function WatchlistView({
                       type="button"
                       className="wl-icon-btn"
                       onClick={() => onJumpToTimeline(m.id)}
-                      title="View on Timeline"
+                      title="Locate on Timeline"
                     >
                       <Map size={13} />
                     </button>

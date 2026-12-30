@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   Check,
-  Copy,
   EyeOff,
   Search,
-  Share2,
   Sparkles,
   Trash2,
   X,
@@ -12,7 +10,6 @@ import {
 import { mediaById, mediaRows, prereqsByMedia } from '../data/loadData';
 import { formatDuration, formatHoursShort, getMediaRuntime } from '../data/runtimes';
 import { formatEarth, TYPE_LABELS } from '../lib/format';
-import { buildShareUrl } from '../lib/urlState';
 import {
   buildWatchPlan,
   getNextReadyTitles,
@@ -24,10 +21,8 @@ import { useTimelineStore } from '../store';
 
 interface ProgressDashboardProps {
   stats: ProgressStats;
-  orderedMediaIds: string[];
   onClose: () => void;
   onJumpToMedia: (mediaId: string) => void;
-  onOpenShare: () => void;
 }
 
 type TabKey = 'checklist' | 'planner' | 'breakdown';
@@ -35,10 +30,8 @@ type ChecklistFilter = 'all' | 'unwatched' | 'watched' | 'movie' | 'series' | 'i
 
 export function ProgressDashboard({
   stats,
-  orderedMediaIds,
   onClose,
   onJumpToMedia,
-  onOpenShare,
 }: ProgressDashboardProps) {
   const {
     watchedIds,
@@ -56,7 +49,6 @@ export function ProgressDashboard({
   const [query, setQuery] = useState('');
   const [targetId, setTargetId] = useState<string>('mcu-039'); // Avengers: Doomsday
   const [breakdownKey, setBreakdownKey] = useState<'saga' | 'phase' | 'earth' | 'type'>('saga');
-  const [copiedLink, setCopiedLink] = useState(false);
 
   const watchedSet = useMemo(() => new Set(watchedIds), [watchedIds]);
 
@@ -111,21 +103,8 @@ export function ProgressDashboard({
     [watchedSet, orderMode],
   );
 
-  const handleCopyShareLink = async () => {
-    const url = buildShareUrl({
-      watchedIds,
-      orderedMediaIds,
-      order: orderMode,
-      spoilerId: spoilerCutoffId,
-    });
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopiedLink(true);
-      setTimeout(() => setCopiedLink(false), 1800);
-    } catch {
-      // Ignore
-    }
-  };
+  const handleCopyShareLink = () => undefined;
+  void handleCopyShareLink;
 
   const renderGroupList = (groups: GroupProgress[]) => (
     <div className="progress-group-list">
@@ -215,14 +194,6 @@ export function ProgressDashboard({
           </div>
 
           <div className="pd-head-actions">
-            <button type="button" className="btn-primary-sm" onClick={onOpenShare}>
-              <Share2 size={13} />
-              <span>Share Card</span>
-            </button>
-            <button type="button" className="btn-secondary-sm" onClick={handleCopyShareLink}>
-              {copiedLink ? <Check size={13} /> : <Copy size={13} />}
-              <span>{copiedLink ? 'Copied' : 'Copy Link'}</span>
-            </button>
             <button type="button" className="drawer-close" onClick={onClose} aria-label="Close checklist">
               <X size={16} />
             </button>
