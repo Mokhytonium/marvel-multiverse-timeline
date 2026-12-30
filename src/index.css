@@ -5143,7 +5143,7 @@ button {
 }
 
 :root[data-theme="dark"] .focus-orbit-ring {
-  stroke: rgba(255, 255, 255, 0.14);
+  display: none;
 }
 
 

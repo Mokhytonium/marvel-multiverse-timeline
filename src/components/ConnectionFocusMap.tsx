@@ -372,6 +372,7 @@ export function ConnectionFocusMap({
             </defs>
 
             <ellipse
+              className="focus-orbit-ring"
               cx={CX}
               cy={CY}
               rx={352}
@@ -441,7 +442,7 @@ export function ConnectionFocusMap({
                       className="is-flow-dash"
                     />
                   )}
-                  <circle r="3.2" fill={stroke} stroke="#FFFFFF" strokeWidth="1.4">
+                  <circle r="3.2" fill={stroke} stroke="var(--bg)" strokeWidth="1.4">
                     <animateMotion dur="2.1s" repeatCount="indefinite" path={pathD} />
                   </circle>
                 </g>
