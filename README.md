@@ -15,22 +15,32 @@ Track **122 movies, series, specials, and one-shots**, **65 time & multiverse tr
 
 ---
 
+## Demo
+
+![Animated walkthrough of Marvel Multiverse Watchlist & Timeline showing Watchlist grid, list view, Dark Mode, 2D swimlane Timeline, Fit All overview, and Connection Focus Map](img/demo.gif)
+
+---
+
 ## Screenshots
+
+### Watchlist — Light Mode (Poster Grid & Up Next)
+![Primary Watchlist view in Swiss light mode with editorial progress header, Up Next rail, filters, and 2:3 poster grid](img/watchlist-light.png)
+
+### Watchlist — List / Diary View
+![Watchlist compact list view with inline 1-5 star ratings, watched dates, runtimes, and quick actions](img/watchlist-list-view.png)
+
+### Watchlist — Dark Mode
+![Primary Watchlist view in Dark Mode](img/watchlist-dark.png)
+
+### Timeline Swimlanes — Light & Dark Mode
+![Horizontal swimlane timeline in light mode showing TVA, The Void, and Earth rails](img/timeline-light.png)
+![Horizontal swimlane timeline in dark mode showing TVA, The Void, and Earth rails](img/timeline-dark.png)
 
 ### Fit All Overview (All 14 Realities, Bold Travel + Prerequisite Arcs)
 ![Fit All single-screen overview with circular transit dots, bold travel lines, and green prerequisite arcs](img/overview-fit-all.png)
 
-### Horizontal Swimlanes (TVA, The Void & Core Earth Rails)
-![Horizontal swimlane timeline showing separate TVA and The Void zones above the Earth rails](img/timeline-swimlanes.png)
-
 ### Animated Connection Focus Map
 ![Connection Focus Map displaying Doctor Strange in the Multiverse of Madness with green prerequisite nodes and travel arcs](img/connection-focus-map.png)
-
-### Quick-Search Command Palette (`Ctrl+K` / `/`)
-![Spotlight-style Command Palette searching characters and movies](img/command-palette.png)
-
-### Character Search Stepper (Auto-Dim & Horizontal Prev/Next)
-![Character search stepper highlighting Wanda Maximoff across appearances with Prev and Next controls](img/character-search-stepper.png)
 
 ---
 
