@@ -49,6 +49,8 @@ export function WatchlistView({
     watchedDates,
     orderMode,
     spoilerCutoffId,
+    recOffset,
+    nextRecOffset,
     toggleWatched,
     toggleQueue,
     toggleFavorite,
@@ -64,7 +66,6 @@ export function WatchlistView({
   const [earthFilter, setEarthFilter] = useState('all');
   const [sortKey, setSortKey] = useState<SortKey>(orderMode);
   const [displayMode, setDisplayMode] = useState<DisplayMode>('grid');
-  const [recOffset, setRecOffset] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const watchedSet = useMemo(() => new Set(watchedIds), [watchedIds]);
@@ -294,7 +295,7 @@ export function WatchlistView({
                 <button
                   type="button"
                   className="wl-rec-refresh"
-                  onClick={() => setRecOffset((n) => n + 1)}
+                  onClick={nextRecOffset}
                   title="Show next recommendations"
                 >
                   <RefreshCw size={11} strokeWidth={2} />

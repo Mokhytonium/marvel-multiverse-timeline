@@ -609,6 +609,7 @@ export default function App() {
         watchedCount={progressStats.watchedCount}
         watchedPct={progressStats.pct}
         onSearchStep={(delta) => glideToMatchAt(currentStepperIdx + delta, stepperMatches)}
+        onOpenMedia={(id) => setSelectedMediaId(id)}
       />
 
       {activeView === 'watchlist' ? (

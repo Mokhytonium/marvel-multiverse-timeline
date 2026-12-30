@@ -132,6 +132,7 @@ interface TimelineStore {
   spoilerCutoffId: string | null;
   isProgressOpen: boolean;
   isTourActive: boolean;
+  recOffset: number;
   notification: AppNotification | null;
 
   setActiveView: (view: AppViewMode) => void;
@@ -166,6 +167,7 @@ interface TimelineStore {
   setSpoilerCutoffId: (id: string | null) => void;
   setProgressOpen: (open: boolean) => void;
   setTourActive: (active: boolean) => void;
+  nextRecOffset: () => void;
   showNotification: (n: Omit<AppNotification, 'id'>) => void;
   clearNotification: () => void;
   resetAll: () => void;
@@ -214,6 +216,7 @@ export const useTimelineStore = create<TimelineStore>((set, get) => {
     spoilerCutoffId: initial.spoilerCutoffId,
     isProgressOpen: false,
     isTourActive: false,
+    recOffset: 0,
     notification: null,
 
     setActiveView: (activeView) =>
@@ -385,6 +388,7 @@ export const useTimelineStore = create<TimelineStore>((set, get) => {
         isLegendOpen: isProgressOpen ? false : s.isLegendOpen,
       })),
     setTourActive: (isTourActive) => set({ isTourActive }),
+    nextRecOffset: () => set((s) => ({ recOffset: s.recOffset + 1 })),
     showNotification: (n) => set({ notification: { ...n, id: Date.now() } }),
     clearNotification: () => set({ notification: null }),
 

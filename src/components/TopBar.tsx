@@ -20,6 +20,7 @@ import {
 import { countActiveFilters, useTimelineStore } from '../store';
 import { CANON_LABELS, SAGA_LABELS, STUDIO_LABELS, TYPE_LABELS } from '../lib/format';
 import type { CanonKey, MediaType, SagaKey, TravelFilter } from '../data/types';
+import { NotificationBell } from './NotificationBell';
 
 interface TopBarProps {
   totalMedia: number;
@@ -28,6 +29,7 @@ interface TopBarProps {
   watchedCount: number;
   watchedPct: number;
   onSearchStep?: (delta: 1 | -1) => void;
+  onOpenMedia?: (mediaId: string) => void;
 }
 
 const SAGA_OPTIONS: (SagaKey | 'all')[] = ['all', 'infinity', 'multiverse', 'legacy_fox', 'legacy_sony', 'none'];
@@ -50,6 +52,7 @@ export function TopBar({
   watchedCount,
   watchedPct,
   onSearchStep,
+  onOpenMedia,
 }: TopBarProps) {
   const {
     activeView,
@@ -435,6 +438,9 @@ export function TopBar({
             {theme === 'dark' ? <Sun size={14} strokeWidth={1.8} /> : <Moon size={14} strokeWidth={1.8} />}
           </button>
         )}
+
+        {/* Persistent Notifications & Rating Reminders Bell */}
+        <NotificationBell onOpenMedia={(id) => onOpenMedia?.(id)} />
 
         {/* Tiny ? Legend popover (collapsed by default) */}
         <div className="popover-anchor" ref={legendRef}>
