@@ -205,6 +205,17 @@ npm run validate  # Run schema, foreign-key, travel flag, and poster integrity c
 
 ---
 
+## Architecture & Engineering Case Study
+
+- **Why Pure HTML/CSS + SVG over WebGL:** Keeps initial load fast (~100 kB gzip), text razor-sharp at any DPI, and full DOM accessibility (`button`, `aria-label`, keyboard shortcuts).
+- **DAG Watch-Order Engine (`src/lib/watchGraph.ts`):**
+  - **Reverse BFS** computes transitive prerequisite closures for any target film (e.g., *Avengers: Doomsday*).
+  - **Kahn's Topological Sort** with priority tie-breaking (`chronological` vs. `release` order) guarantees valid watch ordering and identifies the **Next Ready Frontier** (`in-degree === 0`).
+  - **Critical Path DP** & **Transitive Reduction** distinguish essential direct edges from redundant indirect chains.
+- **122-Bit URL State Encoding (`src/lib/urlState.ts`):** Packs the entire 122-title watched checklist into a **16-byte Base64URL string (~22 characters)** (`?w=...`) so users can share progress with zero backend or database.
+- **Character Journey Splines (`src/lib/splines.ts`):** Converts discrete swimlane coordinates into smooth, overshoot-free **Centripetal Catmull-Rom → Cubic Bézier** SVG curves.
+- **Retina Share Card (`src/lib/shareCard.ts`):** Native HTML5 `<canvas>` renderer outputting `1080×1080` Square and `1080×1920` Story PNG cards in Swiss Light and Midnight Dark themes with zero extra library weight.
+
 ## Contributing & Community
 
 Contributions are welcome! Please review these documents before opening an issue or pull request:

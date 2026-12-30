@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Check, EyeOff } from 'lucide-react';
 import type { MediaRow } from '../data/types';
 import { formatShortCardYear, formatShortTitle } from '../lib/format';
 import type { CardMode } from '../lib/timelineLayout';
@@ -72,6 +73,9 @@ interface PosterCardProps {
   isPulsing?: boolean;
   isDimmed: boolean;
   isFilteredOut: boolean;
+  isWatched?: boolean;
+  isSpoilerHidden?: boolean;
+  onToggleWatched?: (mediaId: string) => void;
   overviewLabel?: string;
   overviewLabelRow?: 'top' | 'bottom' | 'top-far' | 'bottom-far' | null;
   onSelect: (mediaId: string) => void;
@@ -91,6 +95,9 @@ export function PosterCard({
   isPulsing = false,
   isDimmed,
   isFilteredOut,
+  isWatched = false,
+  isSpoilerHidden = false,
+  onToggleWatched,
   overviewLabel,
   overviewLabelRow = null,
   onSelect,
@@ -108,6 +115,8 @@ export function PosterCard({
     isPulsing && 'is-pulsing',
     isDimmed && 'is-dimmed',
     isFilteredOut && 'is-filtered-out',
+    isWatched && 'is-watched',
+    isSpoilerHidden && 'is-spoiler-hidden',
   ]
     .filter(Boolean)
     .join(' ');
@@ -137,7 +146,7 @@ export function PosterCard({
       {mode === 'dot' ? (
         <>
           <span
-            className={`overview-dot ${media.has_multiverse_travel ? 'has-multi' : media.has_time_travel ? 'has-time' : ''} ${media.type === 'movie' ? 'is-movie' : 'is-series'} ${overviewLabel ? 'is-anchor' : ''}`}
+            className={`overview-dot ${media.has_multiverse_travel ? 'has-multi' : media.has_time_travel ? 'has-time' : ''} ${media.type === 'movie' ? 'is-movie' : 'is-series'} ${overviewLabel ? 'is-anchor' : ''} ${isWatched ? 'is-watched-dot' : ''}`}
             aria-hidden="true"
           />
           {overviewLabel && overviewLabelRow && (
@@ -155,11 +164,45 @@ export function PosterCard({
             <span className="compact-title">{shortTitle}</span>
             <span className="compact-year">{yearText}</span>
           </div>
+          {onToggleWatched && (
+            <span
+              role="checkbox"
+              aria-checked={isWatched}
+              aria-label={isWatched ? `Mark ${media.title} unwatched` : `Mark ${media.title} watched`}
+              className={`card-watch-btn is-compact ${isWatched ? 'is-checked' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleWatched(media.id);
+              }}
+            >
+              <Check size={10} strokeWidth={3} />
+            </span>
+          )}
         </div>
       ) : (
         <>
           <div className="poster-frame">
             <PosterImage media={media} showVisitedChip={isVoid} />
+            {isSpoilerHidden && (
+              <div className="spoiler-card-mask" aria-hidden="true">
+                <EyeOff size={15} />
+                <span>Spoiler</span>
+              </div>
+            )}
+            {onToggleWatched && (
+              <span
+                role="checkbox"
+                aria-checked={isWatched}
+                aria-label={isWatched ? `Mark ${media.title} unwatched` : `Mark ${media.title} watched`}
+                className={`card-watch-btn ${isWatched ? 'is-checked' : ''}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onToggleWatched(media.id);
+                }}
+              >
+                <Check size={11} strokeWidth={3} />
+              </span>
+            )}
           </div>
           <div className="poster-caption">
             <span className="poster-title">{shortTitle}</span>

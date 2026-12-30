@@ -1,5 +1,20 @@
 import { useEffect, useRef } from 'react';
-import { Eye, EyeOff, HelpCircle, Maximize2, Minimize2, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  CheckCircle2,
+  Compass,
+  Eye,
+  EyeOff,
+  HelpCircle,
+  Maximize2,
+  Minimize2,
+  Moon,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+  Sun,
+  X,
+} from 'lucide-react';
 import { countActiveFilters, useTimelineStore } from '../store';
 import { CANON_LABELS, SAGA_LABELS, STUDIO_LABELS, TYPE_LABELS } from '../lib/format';
 import type { CanonKey, MediaType, SagaKey, TravelFilter } from '../data/types';
@@ -8,6 +23,8 @@ interface TopBarProps {
   totalMedia: number;
   totalEvents: number;
   minorEarthCount: number;
+  watchedCount: number;
+  watchedPct: number;
   onSearchStep?: (delta: 1 | -1) => void;
 }
 
@@ -24,7 +41,14 @@ const TRAVEL_OPTIONS: { value: TravelFilter; label: string }[] = [
   { value: 'none', label: 'No travel' },
 ];
 
-export function TopBar({ totalMedia, totalEvents, minorEarthCount, onSearchStep }: TopBarProps) {
+export function TopBar({
+  totalMedia,
+  totalEvents,
+  minorEarthCount,
+  watchedCount,
+  watchedPct,
+  onSearchStep,
+}: TopBarProps) {
   const {
     searchQuery,
     setSearchQuery,
@@ -43,6 +67,13 @@ export function TopBar({ totalMedia, totalEvents, minorEarthCount, onSearchStep 
     setFiltersOpen,
     isLegendOpen,
     setLegendOpen,
+    orderMode,
+    toggleOrderMode,
+    theme,
+    toggleTheme,
+    setProgressOpen,
+    isTourActive,
+    setTourActive,
     resetAll,
   } = useTimelineStore();
 
@@ -303,6 +334,51 @@ export function TopBar({ totalMedia, totalEvents, minorEarthCount, onSearchStep 
             <span>{overviewBoldPrereqs ? 'Prereqs: On' : '+ Prereqs'}</span>
           </button>
         )}
+
+        {/* Compact Multiverse Progress Checklist pill */}
+        <button
+          type="button"
+          className={`tb-btn tb-progress-pill ${watchedCount > 0 ? 'has-progress' : ''}`}
+          onClick={() => setProgressOpen(true)}
+          title="Open Multiverse Watch Checklist, Smart Watch-Order & Share Card"
+        >
+          <CheckCircle2 size={13} strokeWidth={2} />
+          <span>{watchedPct}%</span>
+          <span className="tb-progress-frac">{watchedCount}/{totalMedia}</span>
+        </button>
+
+        {/* Chronological vs Release order toggle */}
+        <button
+          type="button"
+          className={`tb-btn tb-order-btn ${orderMode === 'release' ? 'is-active' : ''}`}
+          onClick={toggleOrderMode}
+          title="Toggle between Chronological (in-universe) and Release order"
+        >
+          <ArrowLeftRight size={13} strokeWidth={1.8} />
+          <span>{orderMode === 'chronological' ? 'Story' : 'Release'}</span>
+        </button>
+
+        {/* Guided Story Tour button */}
+        <button
+          type="button"
+          className={`tb-btn tb-btn-icon ${isTourActive ? 'is-active' : ''}`}
+          onClick={() => setTourActive(!isTourActive)}
+          title="Start Guided Story Tour"
+          aria-label="Start Guided Story Tour"
+        >
+          <Compass size={14} strokeWidth={1.8} />
+        </button>
+
+        {/* Light / Dark theme toggle */}
+        <button
+          type="button"
+          className="tb-btn tb-btn-icon"
+          onClick={toggleTheme}
+          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          aria-label="Toggle color theme"
+        >
+          {theme === 'dark' ? <Sun size={14} strokeWidth={1.8} /> : <Moon size={14} strokeWidth={1.8} />}
+        </button>
 
         {/* Reset icon button */}
         <button

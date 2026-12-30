@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, Check, Clock, EyeOff, X } from 'lucide-react';
 import { eventsByCharacter, eventsByMedia, mediaById, mediaRows, prereqsByMedia } from '../data/loadData';
+import { formatDuration, getMediaRuntime } from '../data/runtimes';
 import {
   CANON_LABELS,
   SAGA_LABELS,
@@ -24,8 +25,17 @@ interface DetailDrawerProps {
 }
 
 export function DetailDrawer({ mediaId, onClose, onJumpToMedia, onJumpToEarth }: DetailDrawerProps) {
-  const { activeCharacter, setActiveCharacter } = useTimelineStore();
+  const {
+    activeCharacter,
+    setActiveCharacter,
+    watchedIds,
+    toggleWatched,
+    spoilerCutoffId,
+    setSpoilerCutoffId,
+  } = useTimelineStore();
   const media = mediaId ? mediaById.get(mediaId) ?? null : null;
+  const isWatched = media ? watchedIds.includes(media.id) : false;
+  const isSpoilerCutoff = media ? spoilerCutoffId === media.id : false;
   const events = media ? eventsByMedia.get(media.id) ?? [] : [];
   const prereq = media ? prereqsByMedia.get(media.id) ?? null : null;
 
@@ -103,10 +113,33 @@ export function DetailDrawer({ mediaId, onClose, onJumpToMedia, onJumpToEarth }:
                 <h2 className="drawer-title">{media.title}</h2>
                 <div className="drawer-badges">
                   <span className="meta-badge">{media.release_year}</span>
+                  <span className="meta-badge">
+                    <Clock size={10} style={{ marginRight: 3, verticalAlign: '-1px' }} />
+                    {formatDuration(getMediaRuntime(media))}
+                  </span>
                   <span className={`meta-badge ${media.date_certainty}`}>
                     {media.date_certainty === 'official' ? 'Official Date' : 'Estimated'}
                   </span>
                   <span className="meta-badge">{CANON_LABELS[media.canon_status]}</span>
+                </div>
+                <div className="drawer-quick-actions">
+                  <button
+                    type="button"
+                    className={`drawer-watch-btn ${isWatched ? 'is-watched' : ''}`}
+                    onClick={() => toggleWatched(media.id)}
+                  >
+                    <Check size={13} strokeWidth={2.5} />
+                    <span>{isWatched ? 'Watched' : 'Mark Watched'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`drawer-spoiler-btn ${isSpoilerCutoff ? 'is-active' : ''}`}
+                    onClick={() => setSpoilerCutoffId(isSpoilerCutoff ? null : media.id)}
+                    title="Hide titles after this in Spoiler-Free Mode"
+                  >
+                    <EyeOff size={12} />
+                    <span>{isSpoilerCutoff ? 'Cutoff Active' : 'Spoiler Cutoff'}</span>
+                  </button>
                 </div>
               </div>
             </div>

@@ -52,7 +52,11 @@ interface TimelineCanvasProps {
   hoveredMediaId: string | null;
   highlightedEventIds: Set<string> | null;
   focusedMediaIds: Set<string> | null;
+  watchedSet?: Set<string>;
+  spoilerHiddenIds?: Set<string>;
+  journeyPath?: string | null;
   onSelectMedia: (mediaId: string) => void;
+  onToggleWatched?: (mediaId: string) => void;
   onHoverMedia: (mediaId: string | null) => void;
   onJumpToX: (x: number) => void;
   onScrollChange?: (scrollLeft: number, clientWidth: number) => void;
@@ -70,7 +74,11 @@ export function TimelineCanvas({
   hoveredMediaId,
   highlightedEventIds,
   focusedMediaIds,
+  watchedSet,
+  spoilerHiddenIds,
+  journeyPath = null,
   onSelectMedia,
+  onToggleWatched,
   onHoverMedia,
   onJumpToX,
   onScrollChange,
@@ -359,6 +367,7 @@ export function TimelineCanvas({
             isOverview={layout.isOverview}
             overviewBoldLines={overviewBoldLines}
             overviewBoldPrereqs={overviewBoldPrereqs}
+            journeyPath={journeyPath}
           />
 
           {/* Poster Cards Layer */}
@@ -388,6 +397,9 @@ export function TimelineCanvas({
                   isPulsing={pulseMediaId === media.id}
                   isDimmed={isDimmed}
                   isFilteredOut={isFilteredOut}
+                  isWatched={watchedSet?.has(media.id) ?? false}
+                  isSpoilerHidden={spoilerHiddenIds?.has(media.id) ?? false}
+                  onToggleWatched={onToggleWatched}
                   overviewLabel={placement?.label}
                   overviewLabelRow={placement?.row ?? null}
                   onSelect={onSelectMedia}
@@ -420,6 +432,9 @@ export function TimelineCanvas({
                   isPulsing={pulseMediaId === media.id}
                   isDimmed={isDimmed}
                   isFilteredOut={isFilteredOut}
+                  isWatched={watchedSet?.has(media.id) ?? false}
+                  isSpoilerHidden={spoilerHiddenIds?.has(media.id) ?? false}
+                  onToggleWatched={onToggleWatched}
                   onSelect={onSelectMedia}
                   onHover={onHoverMedia}
                 />

@@ -10,6 +10,7 @@ interface TravelArcsLayerProps {
   isOverview?: boolean;
   overviewBoldLines?: boolean;
   overviewBoldPrereqs?: boolean;
+  journeyPath?: string | null;
 }
 
 const STROKE_COLORS: Record<ArcLayout['kind'], string> = {
@@ -30,6 +31,7 @@ export function TravelArcsLayer({
   isOverview = false,
   overviewBoldLines = false,
   overviewBoldPrereqs = false,
+  journeyPath = null,
 }: TravelArcsLayerProps) {
   // Collect matched stub arcs and deduplicate/stack their pill labels vertically so they NEVER overlap!
   const matchedStubs = arcs.filter((arc) => {
@@ -231,6 +233,30 @@ export function TravelArcsLayer({
           </g>
         );
       })}
+
+      {/* Character Journey Path (Catmull-Rom → Cubic Bézier spline) */}
+      {journeyPath && (
+        <g className="character-journey-layer">
+          <path
+            d={journeyPath}
+            fill="none"
+            stroke="#EC4899"
+            strokeWidth={isOverview ? 2 : 3}
+            strokeLinecap="round"
+            strokeOpacity={0.28}
+          />
+          <path
+            d={journeyPath}
+            fill="none"
+            stroke="#EC4899"
+            strokeWidth={isOverview ? 1.5 : 2.2}
+            strokeDasharray="6 5"
+            strokeLinecap="round"
+            strokeOpacity={0.92}
+            className="journey-path-animated"
+          />
+        </g>
+      )}
 
       {/* Clean, deduplicated, vertically stacked SVG pill badges for off-map destinations (ZERO overlap!) */}
       {[...uniqueStubsByMedia.entries()].map(([mediaId, pills]) => (

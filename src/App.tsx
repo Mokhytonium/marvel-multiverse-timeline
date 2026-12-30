@@ -9,8 +9,11 @@ import {
   prereqsByMedia,
   travelEventRows,
 } from './data/loadData';
-import { CORE_EARTH_RAILS, formatEarth, formatShortTitle } from './lib/format';
+import { CORE_EARTH_RAILS, SAGA_LABELS, TYPE_LABELS, formatEarth, formatShortTitle } from './lib/format';
+import { catmullRomToBezierPath } from './lib/splines';
 import { SIDEBAR_WIDTH, computeTimelineLayout, getAllMinorEarthIds } from './lib/timelineLayout';
+import { readInitialUrlState, syncUrlParams } from './lib/urlState';
+import { computeProgressStats } from './lib/watchGraph';
 import { countActiveFilters, useTimelineStore } from './store';
 import { CommandPalette } from './components/CommandPalette';
 import { ConnectionFocusMap } from './components/ConnectionFocusMap';
@@ -18,7 +21,11 @@ import { ConnectionNavigator, type ConnectionJumpItem } from './components/Conne
 import { CornerLegend } from './components/CornerLegend';
 import { DetailDrawer } from './components/DetailDrawer';
 import { EraJumpStrip } from './components/EraJumpStrip';
+import { MobileTimelineList } from './components/MobileTimelineList';
+import { ProgressDashboard } from './components/ProgressDashboard';
 import { SearchStepper } from './components/SearchStepper';
+import { ShareCardModal } from './components/ShareCardModal';
+import { StoryTourOverlay } from './components/StoryTourOverlay';
 import { TimelineCanvas } from './components/TimelineCanvas';
 import { TopBar } from './components/TopBar';
 
@@ -77,7 +84,92 @@ export default function App() {
     setHoveredMediaId,
     activeCharacter,
     setActiveCharacter,
+    watchedIds,
+    toggleWatched,
+    importWatched,
+    orderMode,
+    setOrderMode,
+    theme,
+    setTheme,
+    spoilerCutoffId,
+    setSpoilerCutoffId,
+    isProgressOpen,
+    setProgressOpen,
+    isShareModalOpen,
+    setShareModalOpen,
+    isTourActive,
+    setTourActive,
   } = useTimelineStore();
+
+  const orderedMediaIds = useMemo(
+    () => [...mediaRows].sort((a, b) => a.chronological_order - b.chronological_order).map((m) => m.id),
+    [],
+  );
+
+  // Hydrate initial state from URL query params (?w=, ?media=, ?char=, ?focus=, ?order=, ?theme=, ?spoiler=)
+  useEffect(() => {
+    const initialUrl = readInitialUrlState(orderedMediaIds);
+    if (initialUrl.watchedIds && initialUrl.watchedIds.size > 0) {
+      importWatched([...initialUrl.watchedIds]);
+    }
+    if (initialUrl.order) setOrderMode(initialUrl.order);
+    if (initialUrl.theme) setTheme(initialUrl.theme);
+    if (initialUrl.spoilerId && mediaById.has(initialUrl.spoilerId)) {
+      setSpoilerCutoffId(initialUrl.spoilerId);
+    }
+    if (initialUrl.char) setActiveCharacter(initialUrl.char);
+    if (initialUrl.focusId && mediaById.has(initialUrl.focusId)) {
+      setFocusMapMediaId(initialUrl.focusId);
+    } else if (initialUrl.mediaId && mediaById.has(initialUrl.mediaId)) {
+      setSelectedMediaId(initialUrl.mediaId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Apply light/dark theme attribute to root HTML element
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  // Keep shareable deep-link params in sync with current view state
+  useEffect(() => {
+    syncUrlParams({
+      media: selectedMediaId,
+      focus: focusMapMediaId,
+      char: activeCharacter,
+      order: orderMode === 'release' ? 'release' : null,
+      spoiler: spoilerCutoffId,
+    });
+  }, [selectedMediaId, focusMapMediaId, activeCharacter, orderMode, spoilerCutoffId]);
+
+  const watchedSet = useMemo(() => new Set(watchedIds), [watchedIds]);
+  const progressStats = useMemo(
+    () =>
+      computeProgressStats(watchedSet, mediaRows, {
+        saga: SAGA_LABELS,
+        type: TYPE_LABELS,
+        earth: formatEarth,
+      }),
+    [watchedSet],
+  );
+
+  const spoilerHiddenIds = useMemo(() => {
+    const hidden = new Set<string>();
+    if (!spoilerCutoffId) return hidden;
+    const cutoff = mediaById.get(spoilerCutoffId);
+    if (!cutoff) return hidden;
+    for (const m of mediaRows) {
+      const isAfter =
+        orderMode === 'release'
+          ? m.release_year > cutoff.release_year ||
+            (m.release_year === cutoff.release_year && m.chronological_order > cutoff.chronological_order)
+          : m.chronological_order > cutoff.chronological_order;
+      if (isAfter) hidden.add(m.id);
+    }
+    return hidden;
+  }, [spoilerCutoffId, orderMode]);
+
+  const isMobileView = viewportSize.w < 768;
 
   // Global keyboard shortcuts:
   // - Ctrl/Cmd + K or "/" opens Quick-Search Command Palette
@@ -213,9 +305,24 @@ export default function App() {
         viewportSize.h,
         forcedVisibleEarths,
         overviewStageWidth,
+        orderMode,
       ),
-    [showMinorEarths, viewportSize.h, forcedVisibleEarths, overviewStageWidth],
+    [showMinorEarths, viewportSize.h, forcedVisibleEarths, overviewStageWidth, orderMode],
   );
+
+  // Smooth Catmull-Rom → Cubic Bézier spline connecting all appearances of activeCharacter
+  const characterJourneyPath = useMemo(() => {
+    if (!activeCharacter) return null;
+    const charIds = mediaByCharacter.get(activeCharacter) ?? [];
+    if (charIds.length < 2) return null;
+    const pts = charIds
+      .map((id) => layout.primaryNodeById.get(id))
+      .filter((n): n is NonNullable<typeof n> => Boolean(n))
+      .sort((a, b) => a.x - b.x)
+      .map((n) => ({ x: n.x, y: n.y }));
+    if (pts.length < 2) return null;
+    return catmullRomToBezierPath(pts);
+  }, [activeCharacter, layout]);
 
   const smoothScrollTo = useCallback((left: number) => {
     const el = viewportRef.current;
@@ -512,35 +619,55 @@ export default function App() {
         totalMedia={mediaRows.length}
         totalEvents={travelEventRows.length}
         minorEarthCount={minorEarthIds.length}
+        watchedCount={progressStats.watchedCount}
+        watchedPct={progressStats.pct}
         onSearchStep={(delta) => glideToMatchAt(currentStepperIdx + delta, stepperMatches)}
       />
 
-      <EraJumpStrip
-        activeEraId={activeEraId}
-        onJumpEra={handleJumpEra}
-        matchCount={matchedMediaIds.size}
-        totalCount={mediaRows.length}
-        hasActiveQuery={hasSearchOrFilter}
-        activeCharacterEventCount={activeCharacterEvents.length}
-      />
+      {!isMobileView && (
+        <EraJumpStrip
+          activeEraId={activeEraId}
+          onJumpEra={handleJumpEra}
+          matchCount={matchedMediaIds.size}
+          totalCount={mediaRows.length}
+          hasActiveQuery={hasSearchOrFilter}
+          activeCharacterEventCount={activeCharacterEvents.length}
+        />
+      )}
 
-      <TimelineCanvas
-        viewportRef={viewportRef}
-        layout={layout}
-        matchedMediaIds={stepperMatches.length > 0 ? new Set(stepperMatches) : matchedMediaIds}
-        hasSearchOrFilter={hasSearchOrFilter || stepperMatches.length > 0}
-        selectedMediaId={selectedMediaId ?? activeStepperMediaId}
-        pulseMediaId={pulseMediaId}
-        hoveredMediaId={hoveredMediaId}
-        highlightedEventIds={highlightedEventIds}
-        focusedMediaIds={enrichedFocusedMediaIds}
-        onSelectMedia={handleSelectCard}
-        onHoverMedia={(id) => setHoveredMediaId(id)}
-        onJumpToX={(x) => smoothScrollTo(x)}
-        onScrollChange={(left, width) => setScrollState({ left, width })}
-        overviewBoldLines={overviewBoldLines}
-        overviewBoldPrereqs={overviewBoldPrereqs}
-      />
+      {isMobileView ? (
+        <MobileTimelineList
+          mediaRows={mediaRows}
+          matchedMediaIds={matchedMediaIds}
+          spoilerHiddenIds={spoilerHiddenIds}
+          stats={progressStats}
+          onSelectMedia={handleSelectCard}
+          onOpenProgress={() => setProgressOpen(true)}
+          onOpenShare={() => setShareModalOpen(true)}
+        />
+      ) : (
+        <TimelineCanvas
+          viewportRef={viewportRef}
+          layout={layout}
+          matchedMediaIds={stepperMatches.length > 0 ? new Set(stepperMatches) : matchedMediaIds}
+          hasSearchOrFilter={hasSearchOrFilter || stepperMatches.length > 0}
+          selectedMediaId={selectedMediaId ?? activeStepperMediaId}
+          pulseMediaId={pulseMediaId}
+          hoveredMediaId={hoveredMediaId}
+          highlightedEventIds={highlightedEventIds}
+          focusedMediaIds={enrichedFocusedMediaIds}
+          watchedSet={watchedSet}
+          spoilerHiddenIds={spoilerHiddenIds}
+          journeyPath={characterJourneyPath}
+          onSelectMedia={handleSelectCard}
+          onToggleWatched={toggleWatched}
+          onHoverMedia={(id) => setHoveredMediaId(id)}
+          onJumpToX={(x) => smoothScrollTo(x)}
+          onScrollChange={(left, width) => setScrollState({ left, width })}
+          overviewBoldLines={overviewBoldLines}
+          overviewBoldPrereqs={overviewBoldPrereqs}
+        />
+      )}
 
       {focusMapMediaId && (
         <ConnectionFocusMap
@@ -613,6 +740,45 @@ export default function App() {
         onJumpToMedia={handleJumpToMedia}
         onJumpToEarth={handleJumpToEarth}
       />
+
+      {isProgressOpen && (
+        <ProgressDashboard
+          stats={progressStats}
+          orderedMediaIds={orderedMediaIds}
+          onClose={() => setProgressOpen(false)}
+          onJumpToMedia={handleJumpToMedia}
+          onOpenShare={() => {
+            setProgressOpen(false);
+            setShareModalOpen(true);
+          }}
+        />
+      )}
+
+      {isShareModalOpen && (
+        <ShareCardModal
+          stats={progressStats}
+          orderedMediaIds={orderedMediaIds}
+          onClose={() => setShareModalOpen(false)}
+        />
+      )}
+
+      {isTourActive && !isMobileView && (
+        <StoryTourOverlay
+          onJumpToMedia={(id) => {
+            const node = layout.primaryNodeById.get(id);
+            const el = viewportRef.current;
+            if (node && el && !isOverviewMode) {
+              smoothScrollTo(node.x - (el.clientWidth - SIDEBAR_WIDTH) / 2 - 40);
+            }
+            triggerPulse(id);
+          }}
+          onOpenDetails={(id) => {
+            setTourActive(false);
+            handleSelectCard(id);
+          }}
+          onClose={() => setTourActive(false)}
+        />
+      )}
     </div>
   );
 }

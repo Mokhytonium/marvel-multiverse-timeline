@@ -146,8 +146,13 @@ export function computeTimelineLayout(
   viewportHeight: number,
   forcedVisibleEarths?: Set<string>,
   overviewStageWidth?: number | null,
+  orderMode: 'chronological' | 'release' = 'chronological',
 ): TimelineLayout {
-  const sorted = [...allMedia].sort((a, b) => a.chronological_order - b.chronological_order);
+  const sorted = [...allMedia].sort((a, b) =>
+    orderMode === 'release'
+      ? a.release_year - b.release_year || a.chronological_order - b.chronological_order
+      : a.chronological_order - b.chronological_order,
+  );
   const minorEarthIds = getAllMinorEarthIds(sorted);
   const visibleEarthIds = getVisibleEarthIds(sorted, showMinorEarths, forcedVisibleEarths);
   const visibleEarthSet = new Set(visibleEarthIds);
