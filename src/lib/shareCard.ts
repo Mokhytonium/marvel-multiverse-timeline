@@ -42,95 +42,142 @@ export function renderShareCardToCanvas(
   if (!ctx) return;
 
   const dark = opts.theme === 'dark';
-  const palette = dark
-    ? {
-        bg: '#09090B',
-        card: '#111114',
-        border: '#27272A',
-        text: '#FAFAFA',
-        muted: '#A1A1AA',
-        faint: '#52525B',
-        track: '#27272A',
-        chipBg: '#18181B',
-      }
-    : {
-        bg: '#F8FAFC',
-        card: '#FFFFFF',
-        border: '#E4E4E7',
-        text: '#18181B',
-        muted: '#52525B',
-        faint: '#A1A1AA',
-        track: '#E4E4E7',
-        chipBg: '#F4F4F5',
-      };
-
   const { stats } = opts;
   const accent = stats.rank.accent;
 
-  // Background
-  ctx.fillStyle = palette.bg;
+  const palette = dark
+    ? {
+        bgTop: '#0B0D14',
+        bgBottom: '#070709',
+        surface: 'rgba(24, 24, 30, 0.86)',
+        surfaceBorder: 'rgba(255, 255, 255, 0.10)',
+        tileBg: 'rgba(255, 255, 255, 0.04)',
+        tileBorder: 'rgba(255, 255, 255, 0.08)',
+        text: '#FAFAFA',
+        muted: '#A1A1AA',
+        faint: '#71717A',
+        track: 'rgba(255, 255, 255, 0.10)',
+        dotGrid: 'rgba(255, 255, 255, 0.04)',
+      }
+    : {
+        bgTop: '#F8FAFC',
+        bgBottom: '#EEF2F7',
+        surface: 'rgba(255, 255, 255, 0.94)',
+        surfaceBorder: 'rgba(24, 24, 27, 0.08)',
+        tileBg: '#F8FAFC',
+        tileBorder: 'rgba(24, 24, 27, 0.07)',
+        text: '#0F172A',
+        muted: '#475569',
+        faint: '#94A3B8',
+        track: 'rgba(15, 23, 42, 0.08)',
+        dotGrid: 'rgba(15, 23, 42, 0.04)',
+      };
+
+  // Gradient canvas background
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0, palette.bgTop);
+  bgGrad.addColorStop(1, palette.bgBottom);
+  ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
-  // Subtle top transit lines motif
-  ctx.save();
-  ctx.globalAlpha = dark ? 0.25 : 0.35;
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = '#2563EB';
-  ctx.beginPath();
-  ctx.moveTo(0, isStory ? 160 : 90);
-  ctx.bezierCurveTo(W * 0.32, isStory ? 260 : 150, W * 0.65, isStory ? 60 : 20, W, isStory ? 140 : 80);
-  ctx.stroke();
-
-  ctx.strokeStyle = '#D97706';
-  ctx.setLineDash([12, 10]);
-  ctx.beginPath();
-  ctx.moveTo(0, isStory ? 190 : 112);
-  ctx.bezierCurveTo(W * 0.4, isStory ? 120 : 60, W * 0.72, isStory ? 240 : 140, W, isStory ? 175 : 102);
-  ctx.stroke();
-  ctx.restore();
-
-  // Inner Card
-  const pad = 64;
-  const cardX = pad;
-  const cardY = isStory ? 110 : 64;
-  const cardW = W - pad * 2;
-  const cardH = H - cardY * 2;
-  drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 36);
-  ctx.fillStyle = palette.card;
-  ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = palette.border;
-  ctx.stroke();
-
-  // Header brand
-  ctx.fillStyle = palette.muted;
-  ctx.font = '700 22px "Space Grotesk Variable", "Manrope Variable", system-ui, sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText('MARVEL MULTIVERSE TIMELINE', cardX + 56, cardY + 74);
-
-  const cleanName = opts.displayName?.trim();
-  if (cleanName) {
-    ctx.fillStyle = accent;
-    ctx.textAlign = 'right';
-    ctx.font = '700 24px "Manrope Variable", system-ui, sans-serif';
-    ctx.fillText(cleanName.slice(0, 26), cardX + cardW - 56, cardY + 74);
+  // Subtle architectural dot grid
+  ctx.fillStyle = palette.dotGrid;
+  const gridGap = 44;
+  for (let gx = gridGap; gx < W; gx += gridGap) {
+    for (let gy = gridGap; gy < H; gy += gridGap) {
+      ctx.beginPath();
+      ctx.arc(gx, gy, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 
-  // Main headline
+  // Luminous radial accent aura behind the progress ring
+  const auraCY = isStory ? 620 : 415;
+  const aura = ctx.createRadialGradient(W / 2, auraCY, 20, W / 2, auraCY, isStory ? 460 : 380);
+  aura.addColorStop(0, `${accent}${dark ? '38' : '22'}`);
+  aura.addColorStop(0.55, `${accent}${dark ? '12' : '0A'}`);
+  aura.addColorStop(1, 'transparent');
+  ctx.fillStyle = aura;
+  ctx.fillRect(0, 0, W, H);
+
+  // Main outer frame card
+  const pad = 54;
+  const cardY = isStory ? 96 : 54;
+  const cardW = W - pad * 2;
+  const cardH = H - cardY * 2;
+  drawRoundedRect(ctx, pad, cardY, cardW, cardH, 34);
+  ctx.fillStyle = palette.surface;
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = palette.surfaceBorder;
+  ctx.stroke();
+
+  // Top Swiss transit-map emblem + header line
+  const headY = cardY + 66;
+  ctx.save();
+  ctx.strokeStyle = palette.muted;
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(pad + 54, headY - 8);
+  ctx.lineTo(pad + 94, headY - 8);
+  ctx.stroke();
+  ctx.strokeStyle = accent;
+  ctx.beginPath();
+  ctx.moveTo(pad + 60, headY - 8);
+  ctx.quadraticCurveTo(pad + 74, headY - 26, pad + 88, headY - 8);
+  ctx.stroke();
+  ctx.fillStyle = accent;
+  ctx.beginPath();
+  ctx.arc(pad + 60, headY - 8, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = palette.text;
+  ctx.beginPath();
+  ctx.arc(pad + 88, headY - 8, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = palette.muted;
+  ctx.font = '700 20px "Space Grotesk Variable", "Manrope Variable", system-ui, sans-serif';
+  ctx.fillText('MARVEL MULTIVERSE TIMELINE', pad + 112, headY);
+
+  const cleanName = opts.displayName?.trim();
+  ctx.textAlign = 'right';
+  ctx.fillStyle = accent;
+  ctx.font = '700 20px "Manrope Variable", system-ui, sans-serif';
+  ctx.fillText(cleanName ? `@${cleanName.slice(0, 22)}` : '2026 EDITION', W - pad - 54, headY);
+
+  // Thin divider
+  ctx.strokeStyle = palette.surfaceBorder;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(pad + 54, headY + 32);
+  ctx.lineTo(W - pad - 54, headY + 32);
+  ctx.stroke();
+
+  // Headline
   ctx.textAlign = 'center';
   ctx.fillStyle = palette.text;
-  ctx.font = `700 ${isStory ? 54 : 44}px "Space Grotesk Variable", "Manrope Variable", system-ui, sans-serif`;
+  ctx.font = `800 ${isStory ? 56 : 44}px "Space Grotesk Variable", "Manrope Variable", system-ui, sans-serif`;
   ctx.fillText(
-    cleanName ? `${cleanName}'s Multiverse` : 'My Multiverse Progress',
+    cleanName ? `${cleanName}'s Journey` : 'Multiverse Status',
     W / 2,
-    cardY + (isStory ? 175 : 146),
+    headY + (isStory ? 128 : 96),
   );
 
   // Radial Progress Ring
   const ringCX = W / 2;
-  const ringCY = isStory ? cardY + 465 : cardY + 355;
-  const radius = isStory ? 190 : 148;
-  const lineW = isStory ? 28 : 24;
+  const ringCY = isStory ? headY + 410 : headY + 292;
+  const radius = isStory ? 196 : 142;
+  const lineW = isStory ? 26 : 22;
+
+  // Outer subtle hairline ring
+  ctx.beginPath();
+  ctx.arc(ringCX, ringCY, radius + 24, 0, Math.PI * 2);
+  ctx.strokeStyle = palette.tileBorder;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
 
   // Track
   ctx.beginPath();
@@ -143,109 +190,116 @@ export function renderShareCardToCanvas(
   if (stats.pct > 0) {
     const startAngle = -Math.PI / 2;
     const endAngle = startAngle + (Math.PI * 2 * Math.min(100, stats.pct)) / 100;
+    ctx.save();
+    ctx.shadowColor = accent;
+    ctx.shadowBlur = dark ? 24 : 12;
     ctx.beginPath();
     ctx.arc(ringCX, ringCY, radius, startAngle, endAngle);
     ctx.strokeStyle = accent;
     ctx.lineWidth = lineW;
     ctx.lineCap = 'round';
     ctx.stroke();
+    ctx.restore();
   }
 
-  // Center % label
+  // Center percentage
   ctx.fillStyle = palette.text;
-  ctx.font = `800 ${isStory ? 104 : 84}px "Space Grotesk Variable", "Manrope Variable", system-ui, sans-serif`;
-  ctx.fillText(`${stats.pct}%`, ringCX, ringCY + (isStory ? 26 : 22));
+  ctx.font = `800 ${isStory ? 108 : 82}px "Space Grotesk Variable", "Manrope Variable", system-ui, sans-serif`;
+  ctx.fillText(`${stats.pct}%`, ringCX, ringCY + (isStory ? 26 : 20));
 
   ctx.fillStyle = palette.muted;
-  ctx.font = `600 ${isStory ? 28 : 23}px "Manrope Variable", system-ui, sans-serif`;
-  ctx.fillText(`${stats.watchedCount} of ${stats.totalCount} titles`, ringCX, ringCY + (isStory ? 72 : 60));
+  ctx.font = `600 ${isStory ? 26 : 21}px "Manrope Variable", system-ui, sans-serif`;
+  ctx.fillText(`${stats.watchedCount} / ${stats.totalCount} titles watched`, ringCX, ringCY + (isStory ? 72 : 58));
 
-  // Rank Badge pill
-  const badgeY = ringCY + radius + (isStory ? 62 : 42);
-  const badgeText = stats.rank.label.toUpperCase();
-  ctx.font = '800 22px "Space Grotesk Variable", "Manrope Variable", system-ui, sans-serif';
-  const badgeW = Math.max(220, ctx.measureText(badgeText).width + 58);
-  const badgeH = 50;
-  drawRoundedRect(ctx, W / 2 - badgeW / 2, badgeY - badgeH / 2, badgeW, badgeH, 25);
-  ctx.fillStyle = accent;
+  // Rank Badge
+  const badgeY = ringCY + radius + (isStory ? 76 : 56);
+  const badgeLabel = `★  ${stats.rank.label.toUpperCase()}`;
+  ctx.font = '800 20px "Space Grotesk Variable", "Manrope Variable", system-ui, sans-serif';
+  const badgeW = Math.max(240, ctx.measureText(badgeLabel).width + 58);
+  const badgeH = 48;
+  drawRoundedRect(ctx, W / 2 - badgeW / 2, badgeY - badgeH / 2, badgeW, badgeH, 24);
+  ctx.fillStyle = `${accent}${dark ? '26' : '14'}`;
   ctx.fill();
-  ctx.fillStyle = '#FFFFFF';
-  ctx.textAlign = 'center';
-  ctx.fillText(badgeText, W / 2, badgeY + 8);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = accent;
+  ctx.stroke();
+  ctx.fillStyle = dark ? '#FFFFFF' : accent;
+  ctx.fillText(badgeLabel, W / 2, badgeY + 7);
 
-  // Subtitle
   ctx.fillStyle = palette.muted;
-  ctx.font = `500 ${isStory ? 25 : 20}px "Manrope Variable", system-ui, sans-serif`;
-  ctx.fillText(stats.rank.subtitle, W / 2, badgeY + (isStory ? 62 : 52));
+  ctx.font = `500 ${isStory ? 24 : 19}px "Manrope Variable", system-ui, sans-serif`;
+  ctx.fillText(stats.rank.subtitle, W / 2, badgeY + (isStory ? 62 : 48));
 
   // 3 Stat Tiles
-  const statY = badgeY + (isStory ? 108 : 84);
-  const tileGap = 20;
-  const tileW = (cardW - 112 - tileGap * 2) / 3;
-  const tileH = isStory ? 136 : 110;
+  const tileY = badgeY + (isStory ? 106 : 74);
+  const tileGap = 18;
+  const innerW = cardW - 108;
+  const tileW = (innerW - tileGap * 2) / 3;
+  const tileH = isStory ? 140 : 104;
   const tiles = [
-    { label: 'WATCHED', value: formatHoursShort(stats.watchedMinutes) },
-    { label: 'REMAINING', value: formatHoursShort(stats.remainingMinutes) },
-    { label: 'EARTHS 100%', value: `${stats.earthsCompleted}/${stats.earthsTotal}` },
+    { value: formatHoursShort(stats.watchedMinutes), label: 'HOURS WATCHED' },
+    { value: formatHoursShort(stats.remainingMinutes), label: 'HOURS LEFT' },
+    { value: `${stats.earthsCompleted}/${stats.earthsTotal}`, label: 'EARTHS 100%' },
   ];
 
   tiles.forEach((tile, idx) => {
-    const tx = cardX + 56 + idx * (tileW + tileGap);
-    drawRoundedRect(ctx, tx, statY, tileW, tileH, 20);
-    ctx.fillStyle = palette.chipBg;
+    const tx = pad + 54 + idx * (tileW + tileGap);
+    drawRoundedRect(ctx, tx, tileY, tileW, tileH, 20);
+    ctx.fillStyle = palette.tileBg;
     ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = palette.tileBorder;
+    ctx.stroke();
 
     ctx.textAlign = 'center';
     ctx.fillStyle = palette.text;
-    ctx.font = `800 ${isStory ? 38 : 32}px "Space Grotesk Variable", "Manrope Variable", system-ui, sans-serif`;
-    ctx.fillText(tile.value, tx + tileW / 2, statY + (isStory ? 64 : 52));
+    ctx.font = `800 ${isStory ? 42 : 34}px "Space Grotesk Variable", "Manrope Variable", system-ui, sans-serif`;
+    ctx.fillText(tile.value, tx + tileW / 2, tileY + (isStory ? 66 : 50));
 
-    ctx.fillStyle = palette.muted;
-    ctx.font = `700 ${isStory ? 16 : 14}px "Manrope Variable", system-ui, sans-serif`;
-    ctx.fillText(tile.label, tx + tileW / 2, statY + (isStory ? 100 : 84));
+    ctx.fillStyle = palette.faint;
+    ctx.font = `700 ${isStory ? 15 : 13}px "Space Grotesk Variable", "Manrope Variable", system-ui, sans-serif`;
+    ctx.fillText(tile.label, tx + tileW / 2, tileY + (isStory ? 104 : 80));
   });
 
-  // Saga Breakdown bars
-  const sagaStartY = statY + tileH + (isStory ? 72 : 44);
+  // Saga Breakdown Bars
+  const sagaY = tileY + tileH + (isStory ? 78 : 42);
   ctx.textAlign = 'left';
-  ctx.fillStyle = palette.muted;
-  ctx.font = `700 ${isStory ? 20 : 16}px "Space Grotesk Variable", system-ui, sans-serif`;
-  ctx.fillText('SAGA BREAKDOWN', cardX + 56, sagaStartY);
+  ctx.fillStyle = palette.faint;
+  ctx.font = `700 ${isStory ? 18 : 14}px "Space Grotesk Variable", "Manrope Variable", system-ui, sans-serif`;
+  ctx.fillText('SAGA PROGRESS', pad + 54, sagaY);
 
-  const sagaBars = stats.bySaga.slice(0, isStory ? 5 : 4);
-  const barW = cardW - 112;
-  const rowStep = isStory ? 86 : 48;
   const barColors = ['#2563EB', '#7C3AED', '#D97706', '#059669', '#64748B'];
+  const sagaRows = stats.bySaga.slice(0, isStory ? 5 : 4);
+  const stepY = isStory ? 92 : 48;
 
-  sagaBars.forEach((g, idx) => {
-    const ry = sagaStartY + (isStory ? 44 : 30) + idx * rowStep;
+  sagaRows.forEach((g, idx) => {
+    const ry = sagaY + (isStory ? 46 : 30) + idx * stepY;
+    ctx.textAlign = 'left';
     ctx.fillStyle = palette.text;
     ctx.font = `600 ${isStory ? 24 : 18}px "Manrope Variable", system-ui, sans-serif`;
-    ctx.textAlign = 'left';
-    ctx.fillText(g.label, cardX + 56, ry);
+    ctx.fillText(g.label, pad + 54, ry);
 
-    ctx.fillStyle = palette.muted;
     ctx.textAlign = 'right';
+    ctx.fillStyle = palette.muted;
     ctx.font = `700 ${isStory ? 22 : 17}px "Space Grotesk Variable", system-ui, sans-serif`;
-    ctx.fillText(`${g.watched}/${g.total} (${g.pct}%)`, cardX + cardW - 56, ry);
+    ctx.fillText(`${g.watched}/${g.total} · ${g.pct}%`, W - pad - 54, ry);
 
-    const trackY = ry + (isStory ? 16 : 10);
-    const trackH = isStory ? 14 : 10;
-    drawRoundedRect(ctx, cardX + 56, trackY, barW, trackH, trackH / 2);
+    const trackY = ry + (isStory ? 18 : 10);
+    const trackH = isStory ? 14 : 9;
+    drawRoundedRect(ctx, pad + 54, trackY, innerW, trackH, trackH / 2);
     ctx.fillStyle = palette.track;
     ctx.fill();
 
     if (g.pct > 0) {
-      drawRoundedRect(ctx, cardX + 56, trackY, Math.max(trackH, (barW * g.pct) / 100), trackH, trackH / 2);
+      drawRoundedRect(ctx, pad + 54, trackY, Math.max(trackH, (innerW * g.pct) / 100), trackH, trackH / 2);
       ctx.fillStyle = barColors[idx % barColors.length];
       ctx.fill();
     }
   });
 
-  // Footer watermark
-  const footerY = cardY + cardH - 42;
+  // Footer
   ctx.textAlign = 'center';
   ctx.fillStyle = palette.faint;
-  ctx.font = `600 ${isStory ? 22 : 18}px "Manrope Variable", system-ui, sans-serif`;
-  ctx.fillText('mokhytonium.github.io/marvel-multiverse-timeline', W / 2, footerY);
+  ctx.font = `600 ${isStory ? 21 : 17}px "Manrope Variable", system-ui, sans-serif`;
+  ctx.fillText('mokhytonium.github.io/marvel-multiverse-timeline', W / 2, cardY + cardH - 36);
 }

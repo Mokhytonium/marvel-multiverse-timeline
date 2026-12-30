@@ -196,7 +196,7 @@ export function TravelArcsLayer({
               />
             )}
             {isMatched && arc.routeType !== 'stub' && (
-              <circle r={3.2} fill={stroke} stroke="#FFFFFF" strokeWidth={1.3}>
+              <circle r={3.2} fill={stroke} stroke="var(--bg)" strokeWidth={1.3}>
                 <animateMotion dur={animDur} repeatCount="indefinite" path={arc.pathD} />
               </circle>
             )}
@@ -215,7 +215,7 @@ export function TravelArcsLayer({
                 cx={arc.x2}
                 cy={arc.y2}
                 r={isMatched ? 4.2 : 2.8}
-                fill="#FFFFFF"
+                fill="var(--bg)"
                 stroke={stroke}
                 strokeWidth={isMatched ? 1.8 : 1.2}
               />
@@ -225,7 +225,7 @@ export function TravelArcsLayer({
                 cx={arc.x1}
                 cy={arc.y1}
                 r={3.2}
-                fill="#FFFFFF"
+                fill="var(--bg)"
                 stroke={stroke}
                 strokeWidth={1.6}
               />
@@ -272,7 +272,7 @@ export function TravelArcsLayer({
                   width={approxW}
                   height={17}
                   rx={8.5}
-                  fill="#FFFFFF"
+                  fill="var(--bg)"
                   stroke={pill.color}
                   strokeWidth={1}
                 />

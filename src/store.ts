@@ -31,13 +31,10 @@ interface PersistedSlice {
 }
 
 function loadPersisted(): PersistedSlice {
-  const prefersDark =
-    typeof window !== 'undefined' &&
-    window.matchMedia?.('(prefers-color-scheme: dark)').matches;
   const fallback: PersistedSlice = {
     watchedIds: [],
     orderMode: 'chronological',
-    theme: prefersDark ? 'dark' : 'light',
+    theme: 'light',
     spoilerCutoffId: null,
   };
   if (typeof window === 'undefined') return fallback;
