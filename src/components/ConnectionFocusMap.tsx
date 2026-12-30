@@ -439,12 +439,8 @@ export function ConnectionFocusMap({
                       stroke="#D97706"
                       strokeWidth={isHovered ? 1.5 : 1.2}
                       strokeDasharray="5 5"
-                      className="is-flow-dash"
                     />
                   )}
-                  <circle r="3.2" fill={stroke} stroke="var(--bg)" strokeWidth="1.4">
-                    <animateMotion dur="2.1s" repeatCount="indefinite" path={pathD} />
-                  </circle>
                 </g>
               );
             })}

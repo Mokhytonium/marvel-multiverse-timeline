@@ -5158,3 +5158,41 @@ img.is-logo-fit,
   padding: 12% 10% !important;
   background: #09090B !important;
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v4.2 — ConnectionFocusMap 60 FPS Performance Fix
+   Removes expensive full-viewport backdrop-filter blur over 122 posters
+   and isolates modal compositing on its own GPU layer.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.focus-map-backdrop {
+  background: rgba(24, 24, 27, 0.44);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:root[data-theme="dark"] .focus-map-backdrop {
+  background: rgba(0, 0, 0, 0.74);
+}
+
+.focus-map-shell {
+  contain: layout style paint;
+  transform: translateZ(0);
+}
+
+.focus-center-card,
+.focus-orbit-node {
+  will-change: transform, opacity;
+  transition-duration: 240ms;
+}
+
+.modal-backdrop {
+  background: rgba(9, 9, 11, 0.62);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.arc-path.is-flow-dash {
+  animation: none;
+}
