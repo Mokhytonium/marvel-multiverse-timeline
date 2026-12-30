@@ -1,6 +1,6 @@
-# Contributing to Marvel Multiverse Timeline
+# Contributing to Marvel Multiverse Watchlist & Timeline
 
-Thank you for your interest in contributing to **Marvel Multiverse Timeline**! Whether you're fixing a canon detail in the CSV datasets, improving the SVG swimlane layout, or reporting a bug, your help is appreciated.
+Thank you for your interest in contributing to **Marvel Multiverse Watchlist & Timeline**! Whether you're fixing a canon detail in the CSV datasets, improving the Watchlist or SVG swimlane timeline UI, or reporting a bug, your help is appreciated.
 
 Before participating, please read our [Code of Conduct](CODE_OF_CONDUCT.md).
 

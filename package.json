@@ -1,9 +1,9 @@
 {
-  "name": "marvel-multiverse-timeline",
+  "name": "marvel-multiverse-watchlist",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "An ultra-minimal, light-mode 2D horizontal Marvel Multiverse timeline built with pure HTML/CSS and SVG, powered by four validated CSV datasets.",
+  "description": "A minimal Swiss-styled Marvel Multiverse Watchlist & 2D horizontal Timeline built with pure HTML/CSS and SVG, supporting Light & Dark themes and four validated CSV datasets.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

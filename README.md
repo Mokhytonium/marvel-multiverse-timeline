@@ -10,7 +10,7 @@ Track **122 movies, series, specials, and one-shots**, **65 time & multiverse tr
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-18181B?style=flat-square&logo=typescript&logoColor=3178C6)
 ![Vite](https://img.shields.io/badge/Vite-5.4-18181B?style=flat-square&logo=vite&logoColor=646CFF)
 ![Pure SVG](https://img.shields.io/badge/Rendering-HTML%2FCSS%20%2B%20SVG-2563EB?style=flat-square)
-![Bundle](https://img.shields.io/badge/Bundle-~96%20kB%20gzip-059669?style=flat-square)
+![Bundle](https://img.shields.io/badge/Bundle-~110%20kB%20gzip-059669?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/License-MIT-0EA5E9?style=flat-square)
 
 ---
@@ -175,7 +175,7 @@ npm run validate  # Run schema, foreign-key, travel flag, and poster integrity c
     ├── main.tsx
     ├── App.tsx                   # App state orchestration, search stepper, shortcuts
     ├── store.ts                  # Zustand UI store (filters, overview, focus)
-    ├── index.css                 # Pure light-mode Swiss transit design system
+    ├── index.css                 # Swiss minimal Light & Dark design system
     ├── data/
     │   ├── types.ts              # Strict TypeScript interfaces
     │   └── loadData.ts           # CSV loader, normalizer, and relational lookup maps
@@ -183,7 +183,8 @@ npm run validate  # Run schema, foreign-key, travel flag, and poster integrity c
     │   ├── format.ts             # Display formatters for Earths, years, sagas, titles
     │   └── timelineLayout.ts     # Adaptive 2D swimlane layout & strict SVG arc routing
     └── components/
-        ├── TopBar.tsx            # Sticky header, search, Filters, Fit All, Bold Lines
+        ├── WatchlistView.tsx     # Primary local-first Watchlist (Grid/List, ratings, Queue, Up Next)
+        ├── TopBar.tsx            # Sticky header with Watchlist | Timeline switcher & controls
         ├── EraJumpStrip.tsx      # Quick era jump pills & active character chip
         ├── TimelineCanvas.tsx    # Sticky sidebar, ruler, Saga bands, lanes & tooltips
         ├── PosterCard.tsx        # Vertical / compact / circular overview dot modes

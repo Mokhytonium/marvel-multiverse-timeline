@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Because **Marvel Multiverse Timeline** is a static client-side application deployed directly from `main` to GitHub Pages, only the latest version on the `main` branch is actively maintained and receives security updates.
+Because **Marvel Multiverse Watchlist & Timeline** is a static client-side application deployed directly from `main` to GitHub Pages, only the latest version on the `main` branch is actively maintained and receives security updates.
 
 | Version | Supported |
 |---|---|
