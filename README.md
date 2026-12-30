@@ -15,6 +15,14 @@ Track **122 movies, series, specials, and one-shots**, **65 time & multiverse tr
 
 ---
 
+## Promo Video
+
+<video src="img/promo.mp4" controls width="100%" poster="img/watchlist-light.png"></video>
+
+[Watch / Download the 30s Promo Video (MP4, 1080p)](img/promo.mp4)
+
+---
+
 ## Screenshots
 
 ### Watchlist — Light Mode (Poster Grid & Up Next)
