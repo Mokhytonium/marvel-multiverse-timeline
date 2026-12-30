@@ -1,10 +1,10 @@
-# Marvel Multiverse Timeline
+# Marvel Multiverse Watchlist & Timeline
 
 **[Live Demo → mokhytonium.github.io/marvel-multiverse-timeline](https://mokhytonium.github.io/marvel-multiverse-timeline/)**
 
-An ultra-minimal, light-mode **2D horizontal swimlane map** of the Marvel Multiverse — engineered with pure **HTML/CSS and SVG** (zero 3D/WebGL overhead) for crisp, fast 60 FPS exploration inspired by Swiss transit diagrams and Linear/Apple design clarity.
+A minimal, Swiss-styled **Marvel Watchlist** paired with an interactive **2D horizontal multiverse timeline** — built with pure **HTML/CSS and SVG** (zero 3D/WebGL overhead) for crisp, fast 60 FPS tracking and exploration in both **Light** and **Dark** mode.
 
-Explore **122 movies, series, specials, and one-shots**, **65 time & multiverse travel events**, **79 direct prerequisite chains**, and **554 curated characters** across Earth rails and outside-time realms — all driven by four validated CSV files.
+Track **122 movies, series, specials, and one-shots**, **65 time & multiverse travel events**, **79 direct prerequisite chains**, and **554 curated characters** across Earth rails and outside-time realms — all stored locally in your browser and driven by four validated CSV datasets.
 
 ![React](https://img.shields.io/badge/React-18.3-18181B?style=flat-square&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-18181B?style=flat-square&logo=typescript&logoColor=3178C6)
@@ -35,6 +35,14 @@ Explore **122 movies, series, specials, and one-shots**, **65 time & multiverse 
 ---
 
 ## Highlights & Features
+
+### 0. Watchlist-First Tracker (Default View)
+- **Editorial Swiss header:** Flat monochrome progress readout (`%`, watched count, hours watched/total, average rating, queued, saved) with a razor-thin `2px` progress rail.
+- **Poster Grid & List views:** Toggle between a crisp `2:3` poster grid and a compact diary list with inline 1–5 star ratings.
+- **3-status local tracking:** Mark titles as **Watched**, add to **Queue**, or **Save** (favorite), plus automatic watched-date logging and personal notes/reviews in the detail drawer — all persisted locally in `localStorage`.
+- **Up Next rail:** Automatically surfaces unwatched titles whose prerequisites are satisfied.
+- **Search, filter & sort:** Filter by Saga, Type, or Earth; sort by Story Order, Release Year, Rating, Runtime, or A–Z; bulk-mark or clear visible items; and export/import local `JSON` backups.
+- **Seamless Timeline switch:** Jump from any watchlist title straight to its exact spot on the 2D multiverse timeline.
 
 ### 1. Pure Horizontal-Only Swimlane Canvas
 - **All realities visible at a single glance** with **strictly horizontal scrolling** (`overflow-y: hidden`) — lane heights adapt automatically to your viewport via `ResizeObserver`.
@@ -205,16 +213,13 @@ npm run validate  # Run schema, foreign-key, travel flag, and poster integrity c
 
 ---
 
-## Architecture & Engineering Case Study
+## Architecture & Engineering Notes
 
-- **Why Pure HTML/CSS + SVG over WebGL:** Keeps initial load fast (~100 kB gzip), text razor-sharp at any DPI, and full DOM accessibility (`button`, `aria-label`, keyboard shortcuts).
-- **DAG Watch-Order Engine (`src/lib/watchGraph.ts`):**
-  - **Reverse BFS** computes transitive prerequisite closures for any target film (e.g., *Avengers: Doomsday*).
-  - **Kahn's Topological Sort** with priority tie-breaking (`chronological` vs. `release` order) guarantees valid watch ordering and identifies the **Next Ready Frontier** (`in-degree === 0`).
-  - **Critical Path DP** & **Transitive Reduction** distinguish essential direct edges from redundant indirect chains.
-- **122-Bit URL State Encoding (`src/lib/urlState.ts`):** Packs the entire 122-title watched checklist into a **16-byte Base64URL string (~22 characters)** (`?w=...`) so users can share progress with zero backend or database.
-- **Character Journey Splines (`src/lib/splines.ts`):** Converts discrete swimlane coordinates into smooth, overshoot-free **Centripetal Catmull-Rom → Cubic Bézier** SVG curves.
-- **Retina Share Card (`src/lib/shareCard.ts`):** Native HTML5 `<canvas>` renderer outputting `1080×1080` Square and `1080×1920` Story PNG cards in Swiss Light and Midnight Dark themes with zero extra library weight.
+- **Why Pure HTML/CSS + SVG over WebGL:** Keeps initial load fast (~110 kB gzip), text razor-sharp at any DPI, and full DOM accessibility (`button`, `aria-label`, keyboard shortcuts).
+- **Local-First Watchlist (`src/store.ts`):** Persists watched status, queue, favorites, ratings, notes, watched dates, theme, and spoiler cutoff directly in `localStorage` with `JSON` export/import backup — zero backend and spotless URLs.
+- **DAG Prerequisite Engine (`src/lib/watchGraph.ts`):** Reverse BFS, Kahn's topological sort, critical path DP, and transitive reduction power the **Up Next** frontier and **Full Watch Chain** traversal.
+- **Character Journey Splines (`src/lib/splines.ts`):** Converts discrete swimlane coordinates into smooth **Centripetal Catmull-Rom → Cubic Bézier** SVG curves.
+- **Light & Dark Themes:** Full CSS custom-property theming across the Watchlist, Timeline, Sidebar, Ruler, Drawers, and SVG arcs.
 
 ## Contributing & Community
 

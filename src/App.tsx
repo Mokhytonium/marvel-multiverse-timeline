@@ -599,7 +599,6 @@ export default function App() {
             setActiveView('timeline');
             requestAnimationFrame(() => handleJumpToMedia(id));
           }}
-          onOpenPlanner={() => setProgressOpen(true)}
         />
       ) : (
         <>

@@ -7,7 +7,6 @@ import {
   Heart,
   LayoutGrid,
   List,
-  ListOrdered,
   Map,
   Search,
   Star,
@@ -27,7 +26,6 @@ interface WatchlistViewProps {
   spoilerHiddenIds: Set<string>;
   onOpenDetails: (mediaId: string) => void;
   onJumpToTimeline: (mediaId: string) => void;
-  onOpenPlanner: () => void;
 }
 
 type StatusTab = 'all' | 'unwatched' | 'watched' | 'queue' | 'favorites';
@@ -39,7 +37,6 @@ export function WatchlistView({
   spoilerHiddenIds,
   onOpenDetails,
   onJumpToTimeline,
-  onOpenPlanner,
 }: WatchlistViewProps) {
   const {
     watchedIds,
@@ -191,10 +188,6 @@ export function WatchlistView({
             </div>
 
             <div className="wl-head-actions">
-              <button type="button" className="wl-quiet-btn" onClick={onOpenPlanner}>
-                <ListOrdered size={13} strokeWidth={1.8} />
-                <span>Watch Order</span>
-              </button>
               <button
                 type="button"
                 className="wl-quiet-icon-btn"
