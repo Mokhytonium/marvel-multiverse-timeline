@@ -31,6 +31,25 @@ const DEFAULT_FILTERS: FilterState = {
 };
 
 const STORAGE_KEY = 'mmt:state:v1';
+const ONBOARDING_KEY = 'mmt:onboarding:v1';
+
+function loadHasSeenOnboarding(): boolean {
+  if (typeof window === 'undefined') return true;
+  try {
+    return window.localStorage.getItem(ONBOARDING_KEY) === '1';
+  } catch {
+    return true;
+  }
+}
+
+function markOnboardingSeen(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(ONBOARDING_KEY, '1');
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 export interface PersistedSlice {
   watchedIds: string[];
@@ -132,6 +151,7 @@ interface TimelineStore {
   spoilerCutoffId: string | null;
   isProgressOpen: boolean;
   isTourActive: boolean;
+  isOnboardingOpen: boolean;
   recOffset: number;
   notification: AppNotification | null;
 
@@ -167,6 +187,8 @@ interface TimelineStore {
   setSpoilerCutoffId: (id: string | null) => void;
   setProgressOpen: (open: boolean) => void;
   setTourActive: (active: boolean) => void;
+  setOnboardingOpen: (open: boolean) => void;
+  completeOnboarding: () => void;
   nextRecOffset: () => void;
   showNotification: (n: Omit<AppNotification, 'id'>) => void;
   clearNotification: () => void;
@@ -216,6 +238,7 @@ export const useTimelineStore = create<TimelineStore>((set, get) => {
     spoilerCutoffId: initial.spoilerCutoffId,
     isProgressOpen: false,
     isTourActive: false,
+    isOnboardingOpen: !loadHasSeenOnboarding(),
     recOffset: 0,
     notification: null,
 
@@ -388,6 +411,16 @@ export const useTimelineStore = create<TimelineStore>((set, get) => {
         isLegendOpen: isProgressOpen ? false : s.isLegendOpen,
       })),
     setTourActive: (isTourActive) => set({ isTourActive }),
+    setOnboardingOpen: (isOnboardingOpen) =>
+      set((s) => ({
+        isOnboardingOpen,
+        isLegendOpen: isOnboardingOpen ? false : s.isLegendOpen,
+        isFiltersOpen: isOnboardingOpen ? false : s.isFiltersOpen,
+      })),
+    completeOnboarding: () => {
+      markOnboardingSeen();
+      set({ isOnboardingOpen: false });
+    },
     nextRecOffset: () => set((s) => ({ recOffset: s.recOffset + 1 })),
     showNotification: (n) => set({ notification: { ...n, id: Date.now() } }),
     clearNotification: () => set({ notification: null }),

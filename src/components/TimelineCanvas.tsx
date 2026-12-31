@@ -183,6 +183,7 @@ export function TimelineCanvas({
   return (
     <div
       ref={viewportRef}
+      data-tour="timeline-canvas"
       className={`timeline-viewport ${isDragging ? 'is-dragging' : ''} ${isDense ? 'is-dense' : ''} ${layout.isOverview ? 'is-overview' : ''}`}
       onScroll={(e) => {
         if (onScrollChange) {

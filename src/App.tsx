@@ -21,6 +21,7 @@ import { CornerLegend } from './components/CornerLegend';
 import { DetailDrawer } from './components/DetailDrawer';
 import { EraJumpStrip } from './components/EraJumpStrip';
 import { MobileTimelineList } from './components/MobileTimelineList';
+import { OnboardingTour } from './components/OnboardingTour';
 import { ProgressDashboard } from './components/ProgressDashboard';
 import { SearchStepper } from './components/SearchStepper';
 import { StoryTourOverlay } from './components/StoryTourOverlay';
@@ -97,6 +98,8 @@ export default function App() {
     setProgressOpen,
     isTourActive,
     setTourActive,
+    isOnboardingOpen,
+    completeOnboarding,
   } = useTimelineStore();
 
   // Keep browser URL spotless (no query params or share state)
@@ -767,6 +770,14 @@ export default function App() {
             handleSelectCard(id);
           }}
           onClose={() => setTourActive(false)}
+        />
+      )}
+
+      {isOnboardingOpen && !focusMapMediaId && !selectedMediaId && (
+        <OnboardingTour
+          activeView={activeView}
+          onChangeView={setActiveView}
+          onFinish={completeOnboarding}
         />
       )}
     </div>

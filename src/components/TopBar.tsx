@@ -81,6 +81,7 @@ export function TopBar({
     setProgressOpen,
     isTourActive,
     setTourActive,
+    setOnboardingOpen,
     resetAll,
   } = useTimelineStore();
 
@@ -125,7 +126,7 @@ export function TopBar({
           </svg>
         </span>
         <h1 className="brand-title">Marvel Multiverse</h1>
-        <div className="view-switcher" role="tablist" aria-label="Primary view">
+        <div className="view-switcher" role="tablist" aria-label="Primary view" data-tour="view-switcher">
           <button
             type="button"
             role="tab"
@@ -427,6 +428,7 @@ export function TopBar({
           </button>
         )}
 
+        <div className="tb-tour-group" data-tour="bell-theme" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
         {activeView === 'watchlist' && (
           <button
             type="button"
@@ -441,6 +443,7 @@ export function TopBar({
 
         {/* Persistent Notifications & Rating Reminders Bell */}
         <NotificationBell onOpenMedia={(id) => onOpenMedia?.(id)} />
+        </div>
 
         {/* Tiny ? Legend popover (collapsed by default) */}
         <div className="popover-anchor" ref={legendRef}>
@@ -507,6 +510,14 @@ export function TopBar({
                   Hover any poster to highlight its arcs. Click a poster to inspect details or click a
                   character pill to trace every jump they made. Drag or scroll to pan horizontally.
                 </p>
+                <button
+                  type="button"
+                  className="onboard-replay-btn"
+                  onClick={() => setOnboardingOpen(true)}
+                >
+                  <Compass size={12} />
+                  <span>Replay 30s quick tour</span>
+                </button>
               </div>
             </div>
           )}

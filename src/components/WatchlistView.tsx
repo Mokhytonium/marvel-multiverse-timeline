@@ -241,7 +241,7 @@ export function WatchlistView({
               </div>
             </div>
 
-            <div className="wl-head-actions">
+            <div className="wl-head-actions" data-tour="csv-backup">
               <button
                 type="button"
                 className="wl-quiet-btn"
@@ -283,7 +283,7 @@ export function WatchlistView({
 
         {/* Smart Hybrid Recommendations Row */}
         {visibleRecs.length > 0 && (
-          <section className="wl-upnext">
+          <section className="wl-upnext" data-tour="recs">
             <div className="wl-section-head">
               <h3>{hasSignals ? 'Recommended for you' : 'Recommended starting points'}</h3>
               <span>
@@ -448,7 +448,7 @@ export function WatchlistView({
           filteredItems.length === 0 ? (
             <div className="planner-empty">No titles match these filters.</div>
           ) : (
-            <section className="wl-grid">
+            <section className="wl-grid" data-tour="grid">
               {filteredItems.map((m) => {
                 const isWatched = watchedSet.has(m.id);
                 const isQueued = queueSet.has(m.id);
